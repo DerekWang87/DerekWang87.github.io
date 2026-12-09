@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cedeno Technologies</title>
+    <link rel="canonical" href="https://cedeno-tech.de/en/" />
+    <meta http-equiv="refresh" content="0; url=/en/" />
+    <meta name="robots" content="noindex,follow" />
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('cedeno-lang'); } catch (e) {}
+        var isDe = saved === 'de' || (!saved && navigator.language && navigator.language.toLowerCase().indexOf('de') === 0);
+        window.location.replace((isDe ? '/de/' : '/en/') + window.location.hash);
+      })();
+    </script>
+  </head>
+  <body><p>Redirecting to <a href="/en/">cedeno-tech.de/en/</a>&hellip;</p></body>
+</html>

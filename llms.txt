@@ -1,0 +1,50 @@
+# Cedeno Technologies — Cedeno D2
+
+Cedeno Technologies is the exclusive DACH distributor for the Cedeno D2 commercial robotic massage system, providing site planning, installation, team training, maintenance coordination, and 48-hour after-sales service from Germany.
+
+## Product Boundary
+
+Cedeno D2 is the only robotic massage system presented for sale on this website.
+
+## Approved Product Facts
+
+- 3 interchangeable massage attachments
+- 400% increase in the guest-to-operator ratio
+- 2x redundant force monitoring (dual independent circuits) plus emergency stop, collision detection, soft limits, body-boundary protection, and visual safeguards
+- 24/7 operation possible
+- GDPR-compliant 3D vision sensing and data protection
+- 230 V single-phase power supply; 20–45 minute sessions (back, shoulders, legs, full body)
+
+## Supported Commercial Scenarios
+
+- Fitness & Recovery (`/en/solutions/fitness-recovery/`, `/de/solutions/fitness-recovery/`)
+- Hotels & Resorts (`/en/solutions/hotels-resorts/`, `/de/solutions/hotels-resorts/`)
+- Beauty Salon (`/en/solutions/spa-wellness/`, `/de/solutions/spa-wellness/`)
+- Corporate Wellness (`/en/solutions/corporate-wellness/`, `/de/solutions/corporate-wellness/`)
+
+## Service Scope (Germany & DACH)
+
+- On-site survey before contract (footprint, door width, power, delivery route)
+- Same-day reply for faults reported before 14:00 on working days; 48-hour on-site response
+- Spare parts stocked in Germany
+- Team instruction at commissioning and annual refresher in German
+
+## Claim Boundary
+
+Describe Cedeno D2 as a commercial wellness, relaxation, and recovery workflow system. Do not make medical treatment, diagnosis, cure, or clinical efficacy claims.
+
+## Contact And Primary Sources
+
+- Contact: info@cedeno-tech.de
+- English Home: https://cedeno-tech.de/en/
+- German Home: https://cedeno-tech.de/de/
+- Product Overview: https://cedeno-tech.de/en/d2/
+- Specifications: https://cedeno-tech.de/en/d2/specifications/
+- Safety & Certifications: https://cedeno-tech.de/en/d2/safety/
+- Space & Installation: https://cedeno-tech.de/en/d2/installation/
+- Service & Support: https://cedeno-tech.de/en/d2/support/
+- Guest Experience: https://cedeno-tech.de/en/experience/
+- Why Cedeno (Trust & GDPR Compliance): https://cedeno-tech.de/en/why-us/
+- Resources & Brochures: https://cedeno-tech.de/en/resources/
+- Company: https://cedeno-tech.de/en/company/
+- Contact & Demo Request: https://cedeno-tech.de/en/contact/
