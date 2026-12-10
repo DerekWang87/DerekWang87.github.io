@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://cedeno-tech.de/en/" />
     <meta property="og:image" content="https://cedeno-tech.de/assets/hero-ambient-poster.jpg?v=20261203-4" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/styles.css?v=20261207-14" />
+    <link rel="stylesheet" href="/styles.css?v=20261210-c1" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,9 +79,14 @@
           <span class="berlin-live-dot" aria-hidden="true"></span>
           <span data-hero-video-label>Pause video</span>
         </button>
+        <div class="hero-spec-pins" aria-label="Cedeno D2 core hardware capabilities">
+          <div class="hero-spec-pin"><span class="hero-spec-dot" aria-hidden="true"></span><span class="hero-spec-num">01</span><span class="hero-spec-label">Contour Mapping</span></div>
+          <div class="hero-spec-pin"><span class="hero-spec-dot" aria-hidden="true"></span><span class="hero-spec-num">02</span><span class="hero-spec-label">Force-Controlled Arm</span></div>
+          <div class="hero-spec-pin"><span class="hero-spec-dot" aria-hidden="true"></span><span class="hero-spec-num">03</span><span class="hero-spec-label">4 Modular Effectors</span></div>
+        </div>
         <div class="cinema-hero-content">
           <p class="eyebrow">Robotic Recovery · Commercial Wellness</p>
-          <h1>Robotic recovery. Always bookable.</h1>
+          <h1>Robotic recovery. <em>Always bookable.</em></h1>
           <p class="cinema-hero-sub">Standardised sessions, operated by your existing team.</p>
           <div class="hero-actions">
             <a class="button primary" href="/en/d2/">Explore the Cedeno D2</a>
@@ -117,7 +122,7 @@
         </div>
       </section>
 
-      <section class="how-d2-band" aria-label="How Cedeno D2 works">
+      <section class="how-d2-band" data-d2-chapters aria-label="How Cedeno D2 works">
         <div class="how-d2-head">
           <div>
             <p class="eyebrow">How D2 Works</p>
@@ -125,27 +130,42 @@
           </div>
           <a class="link-more" href="/en/d2/">Explore D2 &amp; Technical Operations &rarr;</a>
         </div>
+        <div class="d2-chapter-bar">
+          <div class="d2-chapter-progress" role="group" aria-label="Step progress">
+            <button type="button" class="d2-chapter-seg is-active" data-chapter-seg="0" aria-label="Step 01 Programme Selection" aria-pressed="true"></button>
+            <button type="button" class="d2-chapter-seg" data-chapter-seg="1" aria-label="Step 02 Contour Mapping" aria-pressed="false"></button>
+            <button type="button" class="d2-chapter-seg" data-chapter-seg="2" aria-label="Step 03 Force-Controlled Recovery" aria-pressed="false"></button>
+            <button type="button" class="d2-chapter-seg" data-chapter-seg="3" aria-label="Step 04 Guest and Staff Controls" aria-pressed="false"></button>
+          </div>
+          <div class="d2-chapter-readout">
+            <div class="d2-chapter-readout-main" data-chapter-readout aria-live="polite">
+              <span class="d2-chapter-readout-num" data-chapter-num>01 / 04</span>
+              <strong class="d2-chapter-readout-title" data-chapter-title>Programme Selection</strong>
+              <span class="d2-chapter-readout-desc" data-chapter-desc>Pick a configured session matching guest preference.</span>
+            </div>
+          </div>
+        </div>
         <div class="how-d2-grid">
-          <article class="how-d2-step">
+          <button type="button" class="how-d2-step is-active" data-chapter-step="0" data-step-num="01" aria-pressed="true">
             <span>Step 01</span>
             <h3>Programme Selection</h3>
             <p>Pick a configured session matching guest preference.</p>
-          </article>
-          <article class="how-d2-step">
+          </button>
+          <button type="button" class="how-d2-step" data-chapter-step="1" data-step-num="02" aria-pressed="false">
             <span>Step 02</span>
             <h3>Contour Mapping</h3>
             <p>Maps the guest&rsquo;s back contour to adapt the path.</p>
-          </article>
-          <article class="how-d2-step">
+          </button>
+          <button type="button" class="how-d2-step" data-chapter-step="2" data-step-num="03" aria-pressed="false">
             <span>Step 03</span>
             <h3>Force-Controlled Recovery</h3>
             <p>Sensor-controlled trajectories deliver steady pressure.</p>
-          </article>
-          <article class="how-d2-step">
+          </button>
+          <button type="button" class="how-d2-step" data-chapter-step="3" data-step-num="04" aria-pressed="false">
             <span>Step 04</span>
             <h3>Guest &amp; Staff Controls</h3>
             <p>Physical E-Stop, intensity control and staff alert always ready.</p>
-          </article>
+          </button>
         </div>
       </section>
 
@@ -167,6 +187,13 @@
             <figure class="berlin-photo-main">
               <span class="berlin-live-badge"><span class="berlin-live-dot" aria-hidden="true"></span>Live in Berlin &middot; THE Spa</span>
               <img src="/assets/berlin/berlin-thespa-main.jpg" alt="Cedeno D2 in live operation at THE Spa, located inside the Radisson Collection Hotel Berlin" loading="lazy" />
+              <div class="berlin-villa-float">
+                <div class="berlin-villa-float-meta">
+                  <strong>THE Spa &middot; Radisson Collection Hotel</strong>
+                  <span>Berlin &middot; Daily live bookings &amp; Urban Sports Club route</span>
+                </div>
+                <span class="berlin-villa-float-pill">Live Reference</span>
+              </div>
             </figure>
             <div class="berlin-photo-stack">
               <figure>
@@ -197,10 +224,10 @@
             <a class="link-more" href="/en/solutions/">Explore all solutions &rarr;</a>
           </div>
           <div class="scenarios-rail" aria-label="Four priority operator verticals">
-            <article class="solution-card"><a href="/en/solutions/hotels-spa/"><img src="/assets/scenes/hotel.jpg?v=20261127-5" alt="Hotels and Spa" loading="lazy" /><div><h3>Hotels &amp; Spa</h3><p>Add bookable recovery capacity without expanding therapist headcount.</p></div></a></article>
-            <article class="solution-card"><a href="/en/solutions/fitness-recovery/"><img src="/assets/scenes/fitness-center.jpg?v=20261127-6" alt="Fitness and Recovery" loading="lazy" /><div><h3>Fitness &amp; Recovery</h3><p>Make post-training recovery bookable inside the member journey.</p></div></a></article>
-            <article class="solution-card"><a href="/en/solutions/beauty-longevity/"><img src="/assets/scenes/wellness-center.jpg?v=20261127-3" alt="Beauty and Longevity" loading="lazy" /><div><h3>Beauty &amp; Longevity</h3><p>Introduce a repeatable, tech-led body experience.</p></div></a></article>
-            <article class="solution-card"><a href="/en/solutions/physiotherapy-self-pay/"><img src="/assets/scenes/community-service-center.jpg?v=20261127-3" alt="Physiotherapy Self-Pay" loading="lazy" /><div><h3>Physiotherapy Self-Pay</h3><p>A separate non-medical self-pay wellness offer alongside therapy.</p></div></a></article>
+            <article class="solution-card"><a href="/en/solutions/hotels-spa/"><img src="/assets/scenes/hotel.jpg?v=20261127-5" alt="Hotels and Spa" loading="lazy" /><div><h3>Hotels &amp; Spa</h3><p>Add bookable recovery capacity without expanding therapist headcount.</p><div class="solution-micro-specs"><span>0.34 m&sup2; Base</span><span>Existing Staff</span><span>Off-Peak Slots</span></div></div></a></article>
+            <article class="solution-card"><a href="/en/solutions/fitness-recovery/"><img src="/assets/scenes/fitness-center.jpg?v=20261127-6" alt="Fitness and Recovery" loading="lazy" /><div><h3>Fitness &amp; Recovery</h3><p>Make post-training recovery bookable inside the member journey.</p><div class="solution-micro-specs"><span>0.34 m&sup2; Base</span><span>Member Journey</span><span>4 Effectors</span></div></div></a></article>
+            <article class="solution-card"><a href="/en/solutions/beauty-longevity/"><img src="/assets/scenes/wellness-center.jpg?v=20261127-3" alt="Beauty and Longevity" loading="lazy" /><div><h3>Beauty &amp; Longevity</h3><p>Introduce a repeatable, tech-led body experience.</p><div class="solution-micro-specs"><span>0.34 m&sup2; Base</span><span>Repeatable Ritual</span><span>Non-Medical</span></div></div></a></article>
+            <article class="solution-card"><a href="/en/solutions/physiotherapy-self-pay/"><img src="/assets/scenes/community-service-center.jpg?v=20261127-3" alt="Physiotherapy Self-Pay" loading="lazy" /><div><h3>Physiotherapy Self-Pay</h3><p>A separate non-medical self-pay wellness offer alongside therapy.</p><div class="solution-micro-specs"><span>Non-Medical</span><span>Self-Pay Menu</span><span>Separate Offer</span></div></div></a></article>
           </div>
         </div>
       </section>
@@ -208,7 +235,7 @@
       <section class="home-company-band" aria-label="Cedeno Technologies company positioning">
         <div>
           <p class="eyebrow">Company &amp; Partner Network</p>
-          <h2>Engineered for Europe.</h2>
+          <h2>Engineered for <em>Europe.</em></h2>
           <p>Hardware, venue integration and partner support from one team.</p>
         </div>
         <div class="home-company-actions">
@@ -232,13 +259,28 @@
       </article>
 
       <section class="cta-band">
+        <svg class="cta-contours" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false">
+          <g stroke="#7de3d2" stroke-opacity="0.11" stroke-width="1">
+            <path d="M-80 265C110 198 250 108 455 128C650 147 765 256 975 212C1105 184 1190 120 1285 96" />
+            <path d="M-70 232C125 162 275 82 475 104C668 125 780 226 985 184C1110 158 1195 95 1285 72" />
+            <path d="M-60 196C140 128 298 58 492 80C686 102 798 196 996 154C1118 128 1202 72 1285 48" />
+            <path d="M-50 158C155 94 318 34 510 56C704 78 815 165 1008 124C1125 99 1208 48 1285 24" />
+          </g>
+          <g stroke="#e2c482" stroke-opacity="0.09" stroke-width="0.9">
+            <path d="M-90 296C105 232 238 142 442 158C635 173 754 282 965 240C1098 214 1188 150 1285 126" />
+            <path d="M-40 122C168 62 340 12 528 34C720 56 832 136 1020 96C1132 72 1212 24 1285 4" />
+          </g>
+        </svg>
         <div>
-          <h2>Test D2 in Berlin or online.</h2>
+          <h2>Test D2 in Berlin <em>or online.</em></h2>
           <p>Book a 15-minute walkthrough or live spa demo.</p>
         </div>
-        <div class="cta-actions">
+        <div class="cta-action-col">
+          <div class="cta-actions">
           <a class="button primary" href="/en/contact/#demo">Request a video introduction</a>
           <a class="button secondary" href="/en/solutions/#estimator">Estimate your operating case</a>
+        </div>
+          <p class="cta-micro-note">15-minute walkthrough &middot; Live from Berlin &middot; DACH+ team &middot; No obligation</p>
         </div>
       </section>
       <p class="compliance-footnote">All Cedeno D2 programmes are non-medical wellness applications. Configuration availability and operator requirements vary by configuration and local regulations.</p>
@@ -250,39 +292,68 @@
           <p>This website uses only essential browser storage (language selection and saving this notice). We do not use analytics or third-party tracking cookies. Details are available in our <a href="/cookies.html">cookie information</a> and <a href="/privacy.html">privacy policy</a>.</p>
         </div>
         <div class="consent-actions">
-          <button type="button" class="button primary" data-consent-action="necessary">Understood</button>
+          <button type="button" class="button consent-confirm" data-consent-action="necessary">Understood</button>
         </div>
       </div>
     </section>
     <footer class="site-footer">
       <div class="footer-inner">
-        <div class="footer-top">
-          <div class="footer-brand">
-            <strong>Cedeno Technologies</strong>
-            <p>Smart Robotics. Intelligent Results.</p>
-            <a class="footer-contact" href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a>
+        <div class="footer-matrix">
+          <div class="footer-brand-col">
+            <a class="footer-brand-title" href="/en/">Cedeno Technologies</a>
+            <p class="footer-brand-tagline">Robotic recovery systems for commercial venues across Europe.</p>
+            <div class="footer-coords">
+              <a class="footer-contact" href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a>
+              <span class="footer-location"><span class="footer-location-dot" aria-hidden="true"></span>Berlin &middot; DACH+</span>
+            </div>
+            <div class="social-buttons" aria-label="Cedeno Technologies social media">
+              <a class="social-button" href="https://www.instagram.com/cedeno_technologies/" target="_blank" rel="noopener" aria-label="Cedeno Technologies on Instagram">
+                <svg data-social-icon="instagram" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1"></circle>
+                </svg>
+              </a>
+              <a class="social-button" href="https://www.linkedin.com/company/cedeno-technologies/" target="_blank" rel="noopener" aria-label="Cedeno Technologies on LinkedIn">
+                <span aria-hidden="true">in</span>
+              </a>
+              <a class="social-button" href="https://www.youtube.com/@CedenoTech" target="_blank" rel="noopener" aria-label="Cedeno Technologies on YouTube">
+                <svg data-social-icon="youtube" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8Z"></path>
+                  <path class="social-icon-cutout" d="m10 9 5 3-5 3Z"></path>
+                </svg>
+              </a>
+            </div>
           </div>
-          <div class="footer-social">
-            <h2>Follow us</h2>
-          <div class="social-buttons" aria-label="Cedeno Technologies social media">
-            <a class="social-button" href="https://www.instagram.com/cedeno_technologies/" target="_blank" rel="noopener" aria-label="Cedeno Technologies on Instagram">
-              <svg data-social-icon="instagram" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-                <circle cx="12" cy="12" r="4"></circle>
-                <circle cx="17.5" cy="6.5" r="1"></circle>
-              </svg>
-            </a>
-            <a class="social-button" href="https://www.linkedin.com/company/cedeno-technologies/" target="_blank" rel="noopener" aria-label="Cedeno Technologies on LinkedIn">
-              <span aria-hidden="true">in</span>
-            </a>
-            <a class="social-button" href="https://www.youtube.com/@CedenoTech" target="_blank" rel="noopener" aria-label="Cedeno Technologies on YouTube">
-              <svg data-social-icon="youtube" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8Z"></path>
-                <path class="social-icon-cutout" d="m10 9 5 3-5 3Z"></path>
-              </svg>
-            </a>
-          </div>
-          </div>
+          <nav class="footer-col" aria-label="Platform">
+            <h2>Platform</h2>
+            <ul class="footer-col-list">
+              <li><a href="/en/d2/">Cedeno D2</a></li>
+              <li><a href="/en/d2/#how-it-works">How D2 Works</a></li>
+              <li><a href="/en/solutions/#estimator">Business Case Estimator</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Solutions">
+            <h2>Solutions</h2>
+            <ul class="footer-col-list">
+              <li><a href="/en/solutions/hotels-spa/">Hotels &amp; Spa</a></li>
+              <li><a href="/en/solutions/fitness-recovery/">Fitness &amp; Recovery</a></li>
+              <li><a href="/en/solutions/beauty-longevity/">Beauty &amp; Longevity</a></li>
+              <li><a href="/en/solutions/physiotherapy-self-pay/">Physiotherapy Self-Pay</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Company and Events">
+            <h2>Company &amp; Events</h2>
+            <ul class="footer-col-list">
+              <li><a href="/en/experience/">Live in Berlin &middot; THE Spa</a></li>
+              <li><a href="/en/partner/">Partner with Cedeno</a></li>
+              <li><a href="/en/why-us/">Company &amp; Support</a></li>
+              <li><a href="/en/contact/#fibo">FIBO Cologne &middot; Hall 1 &middot; 1D50-05</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-wordmark-wrap" aria-hidden="true">
+          <span class="footer-wordmark">CEDENO</span>
         </div>
         <div class="footer-bottom">
           <div class="footer-meta">
@@ -293,11 +364,10 @@
             <a href="/privacy.html">Privacy</a>
             <a href="/cookies.html">Cookie Information</a>
             <a href="/terms.html">Terms</a>
-            <a href="/en/partner/">Become a Partner</a>
           </div>
         </div>
       </div>
     </footer>
-    <script src="/script.js?v=20261207-5" defer></script>
+    <script src="/script.js?v=20261210-c1" defer></script>
   </body>
 </html>

@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://cedeno-tech.de/de/contact/" />
     <meta property="og:image" content="https://cedeno-tech.de/assets/hero-d2-session.jpg" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/styles.css?v=20261207-14" />
+    <link rel="stylesheet" href="/styles.css?v=20261210-c1" />
   </head>
   <body>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -49,6 +49,7 @@
 
       <div class="route-grid">
         <section class="route-card" id="demo">
+          <span id="fibo" class="sr-anchor" aria-hidden="true"></span>
           <p class="eyebrow">Live-Demo</p>
           <h2>Berlin &middot; FIBO &middot; Vor Ort</h2>
           <p>Erleben Sie den Cedeno D2 live.</p>
@@ -109,39 +110,68 @@
           <p>Diese Website nutzt ausschließlich technisch notwendige lokale Speicherung (Sprachauswahl und Speichern dieses Hinweises). Wir setzen keine Analyse- oder Tracking-Cookies ein. Details finden Sie in unseren <a href="/cookies.html">Cookie-Hinweisen</a> und der <a href="/privacy.html">Datenschutzerklärung</a>.</p>
         </div>
         <div class="consent-actions">
-          <button type="button" class="button primary" data-consent-action="necessary">Verstanden</button>
+          <button type="button" class="button consent-confirm" data-consent-action="necessary">Verstanden</button>
         </div>
       </div>
     </section>
     <footer class="site-footer">
       <div class="footer-inner">
-        <div class="footer-top">
-          <div class="footer-brand">
-            <strong>Cedeno Technologies</strong>
-            <p>Smart Robotics. Intelligent Results.</p>
-            <a class="footer-contact" href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a>
+        <div class="footer-matrix">
+          <div class="footer-brand-col">
+            <a class="footer-brand-title" href="/de/">Cedeno Technologies</a>
+            <p class="footer-brand-tagline">Robotische Recovery-Systeme f&uuml;r professionelle Betreiber in Europa.</p>
+            <div class="footer-coords">
+              <a class="footer-contact" href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a>
+              <span class="footer-location"><span class="footer-location-dot" aria-hidden="true"></span>Berlin &middot; DACH+</span>
+            </div>
+            <div class="social-buttons" aria-label="Cedeno Technologies Social Media">
+              <a class="social-button" href="https://www.instagram.com/cedeno_technologies/" target="_blank" rel="noopener" aria-label="Cedeno Technologies auf Instagram">
+                <svg data-social-icon="instagram" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1"></circle>
+                </svg>
+              </a>
+              <a class="social-button" href="https://www.linkedin.com/company/cedeno-technologies/" target="_blank" rel="noopener" aria-label="Cedeno Technologies auf LinkedIn">
+                <span aria-hidden="true">in</span>
+              </a>
+              <a class="social-button" href="https://www.youtube.com/@CedenoTech" target="_blank" rel="noopener" aria-label="Cedeno Technologies auf YouTube">
+                <svg data-social-icon="youtube" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8Z"></path>
+                  <path class="social-icon-cutout" d="m10 9 5 3-5 3Z"></path>
+                </svg>
+              </a>
+            </div>
           </div>
-          <div class="footer-social">
-            <h2>Folgen Sie uns</h2>
-          <div class="social-buttons" aria-label="Cedeno Technologies social media">
-            <a class="social-button" href="https://www.instagram.com/cedeno_technologies/" target="_blank" rel="noopener" aria-label="Cedeno Technologies on Instagram">
-              <svg data-social-icon="instagram" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-                <circle cx="12" cy="12" r="4"></circle>
-                <circle cx="17.5" cy="6.5" r="1"></circle>
-              </svg>
-            </a>
-            <a class="social-button" href="https://www.linkedin.com/company/cedeno-technologies/" target="_blank" rel="noopener" aria-label="Cedeno Technologies on LinkedIn">
-              <span aria-hidden="true">in</span>
-            </a>
-            <a class="social-button" href="https://www.youtube.com/@CedenoTech" target="_blank" rel="noopener" aria-label="Cedeno Technologies on YouTube">
-              <svg data-social-icon="youtube" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8Z"></path>
-                <path class="social-icon-cutout" d="m10 9 5 3-5 3Z"></path>
-              </svg>
-            </a>
-          </div>
-          </div>
+          <nav class="footer-col" aria-label="Plattform">
+            <h2>Plattform</h2>
+            <ul class="footer-col-list">
+              <li><a href="/de/d2/">Cedeno D2</a></li>
+              <li><a href="/de/d2/#how-it-works">So funktioniert D2</a></li>
+              <li><a href="/de/solutions/#direct-enquiry">Wirtschaftlichkeit</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="L&ouml;sungen">
+            <h2>L&ouml;sungen</h2>
+            <ul class="footer-col-list">
+              <li><a href="/de/solutions/hotels-spa/">Hotels &amp; Spa</a></li>
+              <li><a href="/de/solutions/fitness-recovery/">Fitness &amp; Recovery</a></li>
+              <li><a href="/de/solutions/beauty-longevity/">Beauty &amp; Longevity</a></li>
+              <li><a href="/de/solutions/physiotherapy-self-pay/">Physiotherapie Selbstzahler</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Unternehmen und Events">
+            <h2>Unternehmen &amp; Events</h2>
+            <ul class="footer-col-list">
+              <li><a href="/de/experience/">Live in Berlin &middot; THE Spa</a></li>
+              <li><a href="/de/partner/">Partner werden</a></li>
+              <li><a href="/de/why-us/">Unternehmen &amp; Support</a></li>
+              <li><a href="/de/contact/#fibo">FIBO K&ouml;ln &middot; Halle 1 &middot; 1D50-05</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-wordmark-wrap" aria-hidden="true">
+          <span class="footer-wordmark">CEDENO</span>
         </div>
         <div class="footer-bottom">
           <div class="footer-meta">
@@ -152,12 +182,11 @@
             <a href="/privacy.html">Datenschutz</a>
             <a href="/cookies.html">Cookie-Hinweise</a>
             <a href="/terms.html">Nutzungsbedingungen</a>
-            <a href="/de/partner/">Partner werden</a>
           </div>
         </div>
       </div>
     </footer>
     <script src="/lead-capture.js?v=20261207-1" defer></script>
-    <script src="/script.js?v=20261207-5" defer></script>
+    <script src="/script.js?v=20261210-c1" defer></script>
   </body>
 </html>

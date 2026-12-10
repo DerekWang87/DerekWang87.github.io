@@ -1,3 +1,36 @@
+/* ── Phase C: Zero-Clutter Option 1 vs Option 2 Typography Switcher (?type=option1|option2) ── */
+(function initTypographyOption() {
+  const storageKey = "cedeno-typography";
+  const valid = new Set(["option1", "option2"]);
+  const params = new URLSearchParams(window.location.search);
+  const queryOpt = (params.get("type") || "").toLowerCase();
+  let active = "option2";
+
+  if (valid.has(queryOpt)) {
+    active = queryOpt;
+    try {
+      sessionStorage.setItem(storageKey, active);
+    } catch {}
+  } else {
+    try {
+      const saved = sessionStorage.getItem(storageKey);
+      if (valid.has(saved)) active = saved;
+    } catch {}
+  }
+
+  document.documentElement.dataset.typography = active;
+
+  if (active === "option1") {
+    document.querySelectorAll('a[href^="/"]').forEach((a) => {
+      const raw = a.getAttribute("href");
+      if (!raw || raw.startsWith("//") || raw.includes("type=")) return;
+      const [pathAndQuery, hash = ""] = raw.split("#");
+      const sep = pathAndQuery.includes("?") ? "&" : "?";
+      a.setAttribute("href", `${pathAndQuery}${sep}type=option1${hash ? "#" + hash : ""}`);
+    });
+  }
+})();
+
 const body = document.body;
 const navToggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector(".site-nav");
@@ -35,7 +68,7 @@ const revealObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.12, rootMargin: "0px 0px -48px 0px" }
+  { threshold: 0.02, rootMargin: "0px 0px -12px 0px" }
 );
 
 (function initScrollReveal() {
@@ -48,7 +81,6 @@ const revealObserver = new IntersectionObserver(
     ".airy-head",
     ".wide-figure",
     ".d2-overview-showcase",
-    ".d2-hotspot-hero",
     ".effector-carousel",
     ".home-video-showcase",
     ".berlin-live-card",
@@ -63,8 +95,7 @@ const revealObserver = new IntersectionObserver(
     ".table-wrap",
     ".note-block",
     ".quote-form",
-    ".cta-band",
-    ".site-footer"
+    ".cta-band"
   ];
 
   // Staggered child groups (cards, metrics, steps, FAQs)
@@ -503,7 +534,8 @@ langButtons.forEach((button) => {
     if (pathLangMatch) {
       const nextPath = window.location.pathname.replace(/^\/(en|de)(?=\/|$)/, `/${targetLang}`);
       if (nextPath !== window.location.pathname) {
-        window.location.href = nextPath + window.location.hash;
+        const typeSuffix = document.documentElement.dataset.typography === "option1" ? "?type=option1" : "";
+        window.location.href = nextPath + typeSuffix + window.location.hash;
         return;
       }
     }
@@ -628,7 +660,8 @@ applyLanguage(currentLang);
           desc: "RF deep warmth, contact heat and gentle EMS in one contoured glide — our #1 commercial signature ritual.",
           img: "/assets/effectors/multiheat-head.png",
           pills: ["RF · Heat · EMS Combined", "Deep, Even Warmth", "Made for Oil Recovery"],
-          cta: "Explore full Multiheat workflow ↓"
+          venues: "Hotels & Spa · Beauty & Longevity",
+          cta: "See how D2 works ↓"
         },
         {
           num: "02",
@@ -638,7 +671,8 @@ applyLanguage(currentLang);
           desc: "Rapid mechanical pulses that reach deep into tight muscles — ideal after training or long desk days.",
           img: "/assets/effectors/shockwave-head.png",
           pills: ["Loosens Tight Spots", "Post-Workout Relaxation", "Revitalising Feel"],
-          cta: "Explore full Shockwave workflow ↓"
+          venues: "Fitness & Recovery · Hotels & Spa",
+          cta: "See how D2 works ↓"
         },
         {
           num: "03",
@@ -648,7 +682,8 @@ applyLanguage(currentLang);
           desc: "Fingertip-inspired pressure, kneading and tapping along every contour of the back.",
           img: "/assets/effectors/acupoint-head.png",
           pills: ["Releases Tension", "Eases Everyday Fatigue", "Deep Relaxation"],
-          cta: "Explore full Acupoint workflow ↓"
+          venues: "Hotels & Spa · Physiotherapy Self-Pay",
+          cta: "See how D2 works ↓"
         },
         {
           num: "04",
@@ -658,7 +693,8 @@ applyLanguage(currentLang);
           desc: "Rhythmic suction cupping, gua sha and gliding in one end effector — with sensor-controlled suction and release.",
           img: "/assets/effectors/vitacup-head.png",
           pills: ["Sensor-Controlled Vacuum", "Rhythmic Gliding", "Soothing Release"],
-          cta: "Explore full VitaCup workflow ↓"
+          venues: "Beauty & Longevity · Hotels & Spa",
+          cta: "See how D2 works ↓"
         }
       ];
 
@@ -675,6 +711,7 @@ applyLanguage(currentLang);
   const zonesEl = hero.querySelector("[data-inspector-zones]");
   const descEl = hero.querySelector("[data-inspector-desc]");
   const pillsEl = hero.querySelector("[data-inspector-pills]");
+  const venuesEl = hero.querySelector("[data-inspector-venues]");
   const jumpBtn = hero.querySelector("[data-inspector-jump]");
 
   let current = 0;
@@ -714,6 +751,9 @@ applyLanguage(currentLang);
             .map((p) => `<span class="d2-inspector-pill">${p}</span>`)
             .join("");
         }
+        if (venuesEl && item.venues) {
+          venuesEl.textContent = item.venues;
+        }
         if (jumpBtn) {
           jumpBtn.textContent = item.cta;
           jumpBtn.setAttribute("data-inspector-jump", String(current));
@@ -740,6 +780,16 @@ applyLanguage(currentLang);
 
   prevBtn?.addEventListener("click", () => selectHotspot(current - 1, true));
   nextBtn?.addEventListener("click", () => selectHotspot(current + 1, true));
+
+  hero.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      selectHotspot(current + 1, true);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      selectHotspot(current - 1, true);
+    }
+  });
 
   jumpBtn?.addEventListener("click", () => {
     const idx = Number(jumpBtn.getAttribute("data-inspector-jump") || 0);
@@ -1023,6 +1073,8 @@ leadForm?.addEventListener("submit", async (event) => {
 
   if (button) {
     button.disabled = true;
+    button.classList.remove("is-confirmed");
+    button.classList.add("is-submitting");
     button.textContent = copy.formSubmitting;
   }
   if (formNote) {
@@ -1036,6 +1088,10 @@ leadForm?.addEventListener("submit", async (event) => {
       formNote.dataset.state = "success";
       formNote.textContent = copy.leadSaved(payload.name);
     }
+    if (button) {
+      button.classList.remove("is-submitting");
+      button.classList.add("is-confirmed");
+    }
     leadForm.reset();
     leadForm.classList.add("submitted");
   } catch (error) {
@@ -1044,9 +1100,13 @@ leadForm?.addEventListener("submit", async (event) => {
       formNote.dataset.state = "error";
       formNote.innerHTML = copy.leadErrorHtml;
     }
+    if (button) {
+      button.classList.remove("is-submitting", "is-confirmed");
+    }
   } finally {
     if (button) {
       button.disabled = false;
+      button.classList.remove("is-submitting");
       button.textContent = leadForm.dataset.submitLabel || copy.formButton;
     }
   }
@@ -1389,17 +1449,46 @@ leadForm?.addEventListener("submit", async (event) => {
       };
     }
 
-    function render() {
+    function syncSliderVisuals() {
+      const sliderPairs = [
+        { el: priceEl, out: root.querySelector('[data-slider-val="est_price"]'), fmt: (v) => `€${v}` },
+        { el: sessionsEl, out: root.querySelector('[data-slider-val="est_sessions"]'), fmt: (v) => `${v} / day` },
+        { el: daysEl, out: root.querySelector('[data-slider-val="est_days"]'), fmt: (v) => `${v} days` },
+        { el: unitsEl, out: root.querySelector('[data-slider-val="est_units"]'), fmt: (v) => `${v} ${Number(v) === 1 ? "unit" : "units"}` },
+      ];
+      sliderPairs.forEach(({ el, out, fmt }) => {
+        if (!el) return;
+        const min = Number(el.min || 0);
+        const max = Number(el.max || 100);
+        const val = Number(el.value || min);
+        const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+        el.style.setProperty("--slider-pct", `${Math.max(0, Math.min(100, pct)).toFixed(2)}%`);
+        if (out) out.textContent = fmt(val);
+      });
+    }
+
+    function pulseMetric(el) {
+      if (!el) return;
+      el.classList.add("is-updating");
+      window.clearTimeout(el._pulseTimer);
+      el._pulseTimer = window.setTimeout(() => el.classList.remove("is-updating"), 200);
+    }
+
+    function render(isInteractive = false) {
+      syncSliderVisuals();
       const s = getSnapshot();
       if (monthlyOut) monthlyOut.textContent = formatEuro(s.monthlyGross);
       if (annualOut) annualOut.textContent = formatEuro(s.annualGross);
       if (dailyOut) dailyOut.textContent = `${s.dailyUsage} / day`;
       if (utilOut) utilOut.textContent = `${s.utilisation}%`;
+      if (isInteractive) {
+        [monthlyOut, annualOut, dailyOut, utilOut].forEach(pulseMetric);
+      }
     }
 
     [venueEl, priceEl, sessionsEl, daysEl, unitsEl, modelEl].forEach((el) => {
-      el?.addEventListener("input", render);
-      el?.addEventListener("change", render);
+      el?.addEventListener("input", () => render(true));
+      el?.addEventListener("change", () => render(true));
     });
 
     expandBtn?.addEventListener("click", () => {
@@ -1445,6 +1534,8 @@ leadForm?.addEventListener("submit", async (event) => {
       const copy = dictionary[currentLang];
       if (btn) {
         btn.disabled = true;
+        btn.classList.remove("is-confirmed");
+        btn.classList.add("is-submitting");
         btn.textContent = copy.formSubmitting;
       }
       if (stage2Note) {
@@ -1458,6 +1549,10 @@ leadForm?.addEventListener("submit", async (event) => {
           stage2Note.dataset.state = "success";
           stage2Note.textContent = copy.leadSaved(payload.name);
         }
+        if (btn) {
+          btn.classList.remove("is-submitting");
+          btn.classList.add("is-confirmed");
+        }
         stage2Form.reset();
       } catch (err) {
         console.error("Estimator lead submission failed", err);
@@ -1465,14 +1560,136 @@ leadForm?.addEventListener("submit", async (event) => {
           stage2Note.dataset.state = "error";
           stage2Note.innerHTML = copy.leadErrorHtml;
         }
+        if (btn) {
+          btn.classList.remove("is-submitting", "is-confirmed");
+        }
       } finally {
         if (btn) {
           btn.disabled = false;
+          btn.classList.remove("is-submitting");
           btn.textContent = stage2Form.dataset.submitLabel || "Request Tailored Operating Case";
         }
       }
     });
 
-    render();
+    render(false);
+  });
+})();
+
+/* ── Phase B: 60fps 076 Segmented Chapter Progress (How D2 Works) ── */
+(function initD2ChapterProgress() {
+  const containers = document.querySelectorAll("[data-d2-chapters]");
+  if (!containers.length) return;
+
+  containers.forEach((root) => {
+    const steps = Array.from(root.querySelectorAll("[data-chapter-step]"));
+    const segs = Array.from(root.querySelectorAll("[data-chapter-seg]"));
+    const mainReadout = root.querySelector("[data-chapter-readout]");
+    const numOut = root.querySelector("[data-chapter-num]");
+    const titleOut = root.querySelector("[data-chapter-title]");
+    const descOut = root.querySelector("[data-chapter-desc]");
+    if (!steps.length) return;
+
+    let activeIdx = 0;
+
+    function activate(idx, animate = true) {
+      activeIdx = (idx + steps.length) % steps.length;
+      const activeStep = steps[activeIdx];
+
+      steps.forEach((step, i) => {
+        const isCurrent = i === activeIdx;
+        step.classList.toggle("is-active", isCurrent);
+        step.setAttribute("aria-pressed", isCurrent ? "true" : "false");
+      });
+
+      segs.forEach((seg, i) => {
+        seg.classList.toggle("is-active", i === activeIdx);
+        seg.classList.toggle("is-complete", i < activeIdx);
+        seg.setAttribute("aria-pressed", i === activeIdx ? "true" : "false");
+      });
+
+      const stepNum = activeStep.getAttribute("data-step-num") || `0${activeIdx + 1}`;
+      const stepTitle = activeStep.querySelector("h3")?.textContent?.trim() || "";
+      const stepDesc = activeStep.querySelector("p")?.textContent?.trim() || "";
+
+      if (mainReadout && animate) {
+        mainReadout.classList.add("is-transitioning");
+        window.setTimeout(() => {
+          if (numOut) numOut.textContent = `${stepNum} / 0${steps.length}`;
+          if (titleOut) titleOut.textContent = stepTitle;
+          if (descOut) descOut.textContent = stepDesc;
+          mainReadout.classList.remove("is-transitioning");
+        }, 120);
+      } else {
+        if (numOut) numOut.textContent = `${stepNum} / 0${steps.length}`;
+        if (titleOut) titleOut.textContent = stepTitle;
+        if (descOut) descOut.textContent = stepDesc;
+      }
+    }
+
+    steps.forEach((step, i) => {
+      step.addEventListener("click", () => activate(i, true));
+      step.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          activate(activeIdx + 1, true);
+          steps[(activeIdx) % steps.length]?.focus();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          activate(activeIdx - 1, true);
+          steps[(activeIdx) % steps.length]?.focus();
+        }
+      });
+    });
+
+    segs.forEach((seg, i) => {
+      seg.addEventListener("click", () => activate(i, true));
+    });
+
+    activate(0, false);
+  });
+})();
+
+/* ── Phase B: .d2-subnav GPU Sliding Pill Indicator ── */
+(function initD2SubnavPill() {
+  const navGroups = document.querySelectorAll(".d2-subnav-links");
+  if (!navGroups.length) return;
+
+  navGroups.forEach((group) => {
+    const links = Array.from(group.querySelectorAll("a"));
+    if (!links.length) return;
+
+    const pill = document.createElement("span");
+    pill.className = "d2-subnav-pill";
+    pill.setAttribute("aria-hidden", "true");
+    group.insertBefore(pill, group.firstChild);
+
+    let currentLink = group.querySelector("a.is-current") || links[0];
+
+    function movePill(target) {
+      if (!target) return;
+      const x = target.offsetLeft;
+      const w = target.offsetWidth;
+      pill.style.width = `${w}px`;
+      pill.style.transform = `translateX(${x}px)`;
+      pill.classList.add("is-ready");
+    }
+
+    links.forEach((link) => {
+      link.addEventListener("mouseenter", () => movePill(link));
+      link.addEventListener("focus", () => movePill(link));
+      link.addEventListener("click", () => {
+        currentLink = link;
+        movePill(link);
+      });
+    });
+
+    group.addEventListener("mouseleave", () => movePill(currentLink));
+    window.addEventListener("resize", () => movePill(currentLink));
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => movePill(currentLink));
+    }
+    movePill(currentLink);
   });
 })();
