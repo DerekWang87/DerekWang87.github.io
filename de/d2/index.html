@@ -3,20 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cedeno D2 Robotisches Recovery-System | Übersicht & Funktionsweise</title>
-    <meta name="description" content="So funktioniert der Cedeno D2: Körperpunkt-Erkennung, redundante Kraftkontrolle, Sicherheitsebenen und Tablet-Bedienung in unter zwei Stunden erlernbar." />
-    <meta name="robots" content="noindex, nofollow" />
+    <title>Cedeno D2 Robotisches Recovery-System | Überblick, Ablauf &amp; Technik-Hub</title>
+    <meta name="description" content="So funktioniert Cedeno D2: 6-DOF kollaborativer Roboterarm, lokale RAM-Rückenkonturerfassung, vier modulare Endeffektoren (Multiheat EU-Kontaktwärme-Standard) und geführter Tablet-Workflow." />
+    <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://cedeno-tech.de/de/d2/" />
     <link rel="alternate" hreflang="en" href="https://cedeno-tech.de/en/d2/" />
     <link rel="alternate" hreflang="de" href="https://cedeno-tech.de/de/d2/" />
     <link rel="alternate" hreflang="x-default" href="https://cedeno-tech.de/en/d2/" />
-    <meta property="og:title" content="Cedeno D2 Robotisches Recovery-System | Übersicht & Funktionsweise" />
-    <meta property="og:description" content="So funktioniert der Cedeno D2: Körperpunkt-Erkennung, redundante Kraftkontrolle, Sicherheitsebenen und Tablet-Bedienung in unter zwei Stunden erlernbar." />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:site_name" content="Cedeno Technologies" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cedeno-tech.de/de/d2/" />
+    <meta property="og:title" content="Cedeno D2 Robotisches Recovery-System | Überblick, Ablauf &amp; Technik-Hub" />
+    <meta property="og:description" content="So funktioniert Cedeno D2: 6-DOF kollaborativer Roboterarm, lokale RAM-Rückenkonturerfassung, vier modulare Endeffektoren (Multiheat EU-Kontaktwärme-Standard) und geführter Tablet-Workflow." />
     <meta property="og:image" content="https://cedeno-tech.de/assets/hero-d2-session.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/styles.css?v=20261210-c1" />
+    <link rel="stylesheet" href="/styles.css?v=20261213-w3" />
   </head>
   <body>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -32,25 +36,38 @@
         <a href="/de/experience/">Live in Berlin</a>
         <a href="/de/partner/">Partner werden</a>
         <a href="/de/why-us/">Unternehmen &amp; Support</a>
-        <a href="/de/contact/#demo" class="nav-cta">Demo anfragen</a>
+        <a href="/de/contact/?intent=berlin-demo#enquiry" class="nav-cta">Demo anfragen</a>
       </nav>
       <div class="language-switch" aria-label="Sprachauswahl">
         <button type="button" class="lang-button" data-lang="en" aria-pressed="false">EN</button>
         <button type="button" class="lang-button active" data-lang="de" aria-pressed="true">DE</button>
       </div>
     </header>
+    <nav class="d2-subnav" aria-label="Cedeno D2 Navigation">
+      <div class="d2-subnav-inner">
+        <a class="d2-subnav-title" href="/de/d2/">Cedeno D2</a>
+        <div class="d2-subnav-links">
+          <a href="/de/d2/" class="is-current">Überblick</a>
+          <a href="/de/d2/specifications/">Spezifikationen</a>
+          <a href="/de/d2/safety/">Sicherheit</a>
+          <a href="/de/d2/installation/">Installation</a>
+          <a href="/de/d2/support/">Support</a>
+        </div>
+      </div>
+    </nav>
     <main class="subpage subpage-flush">
-      <section class="d2-hotspot-hero" data-d2-hotspot-hero aria-label="Produktübersicht: Ein System, vier Endeffektoren">
+      <section class="d2-hotspot-hero" id="end-effectors" data-d2-hotspot-hero aria-label="Produktüberblick: Vier modulare Endeffektoren des Cedeno D2">
         <div class="d2-hotspot-topbar">
           <div class="d2-hotspot-title-group">
-            <span class="d2-model-pill">01 / Cedeno D2 &middot; 4 Modulare Endeffektoren</span>
-            <h1>Ein System, <em>vier</em> Endeffektoren.</h1>
+            <span class="d2-model-pill">Cedeno D2 &middot; 6-DOF-Arm &middot; 4 Modulare Endeffektoren</span>
+            <h1>Ein System. <em>Vier</em> modulare Aufsätze.</h1>
+            <p class="d2-hotspot-sub">Kraftgeregelte kollaborative 6-DOF-Robotik für den täglichen gewerblichen Betrieb.</p>
           </div>
           <div class="d2-hotspot-nav" aria-label="Endeffektor-Hotspot-Navigation">
             <span class="d2-hotspot-counter" data-hotspot-counter>01 / 04</span>
             <div class="d2-hotspot-arrows">
-              <button type="button" class="d2-hotspot-arrow" data-hotspot-prev aria-label="Vorheriger Aufsatz">&larr;</button>
-              <button type="button" class="d2-hotspot-arrow is-primary" data-hotspot-next aria-label="Nächster Aufsatz">&rarr;</button>
+              <button type="button" class="d2-hotspot-arrow" data-hotspot-prev aria-label="Vorheriger Endeffektor">&larr;</button>
+              <button type="button" class="d2-hotspot-arrow is-primary" data-hotspot-next aria-label="Nächster Endeffektor">&rarr;</button>
             </div>
           </div>
         </div>
@@ -59,243 +76,295 @@
           <div class="d2-stage-watermark" aria-hidden="true">CEDENO D2</div>
 
           <div class="d2-robot-canvas">
-            <img class="d2-robot-figure" src="/assets/effectors/d2-side-hero-crop.png?v=20261207-1" alt="Cedeno D2 Recovery-Roboter mit modularen Endeffektoren" />
+            <img class="d2-robot-figure" src="/assets/effectors/d2-side-hero-crop.png?v=20261207-1" alt="Cedeno D2 robotisches Recovery-System mit modularen Endeffektoren" />
 
-            <!-- Hotspot 01: Multiheat (Flaggschiff-Hauptaufsatz) -->
             <button type="button" class="d2-hotspot-node pos-multiheat align-left is-active" data-hotspot-node="0" aria-pressed="true">
               <span class="d2-hotspot-label">
                 <span class="d2-hotspot-tier-tag">&#9733; I</span>
-                <span>Multiheat &middot; RF + EMS</span>
+                <span>Multiheat &middot; Konturierte Kontaktwärme</span>
               </span>
               <span class="d2-hotspot-plus" aria-hidden="true"><span>+</span></span>
             </button>
 
-            <!-- Hotspot 02: Shockwave (Tiefen-Recovery) -->
             <button type="button" class="d2-hotspot-node pos-shockwave align-right" data-hotspot-node="1" aria-pressed="false">
               <span class="d2-hotspot-label">
                 <span class="d2-hotspot-tier-tag">II</span>
-                <span>Shockwave &middot; Tiefenimpuls</span>
+                <span>Shockwave &middot; Tiefen-Impuls</span>
               </span>
               <span class="d2-hotspot-plus" aria-hidden="true"><span>+</span></span>
             </button>
 
-            <!-- Hotspot 03: Acupoint (Präzisionsdruck) -->
             <button type="button" class="d2-hotspot-node pos-acupoint align-left" data-hotspot-node="2" aria-pressed="false">
               <span class="d2-hotspot-label">
                 <span class="d2-hotspot-tier-tag">III</span>
-                <span>Acupoint &middot; Knettechnik</span>
+                <span>Acupoint &middot; Präzisionsdruck</span>
               </span>
               <span class="d2-hotspot-plus" aria-hidden="true"><span>+</span></span>
             </button>
 
-            <!-- Hotspot 04: VitaCup · Cupping (Spezial-Upgrade) -->
             <button type="button" class="d2-hotspot-node pos-vitacup align-right" data-hotspot-node="3" aria-pressed="false">
               <span class="d2-hotspot-label">
                 <span class="d2-hotspot-tier-tag">IV</span>
-                <span>VitaCup &middot; Cupping</span>
+                <span>VitaCup &middot; Schröpfen</span>
               </span>
               <span class="d2-hotspot-plus" aria-hidden="true"><span>+</span></span>
             </button>
           </div>
 
-          <!-- Animated Floating Inspector Card -->
           <article class="d2-hotspot-inspector" data-hotspot-inspector aria-live="polite">
-            <div class="d2-inspector-top">
-              <div class="d2-inspector-thumb">
-                <img data-inspector-img src="/assets/effectors/multiheat-head.png" alt="Multiheat Aufsatz" />
-              </div>
-              <div class="d2-inspector-head">
-                <span class="d2-inspector-badge" data-inspector-badge>&#9733; Flaggschiff-Hauptaufsatz &middot; I</span>
-                <h2 data-inspector-title>Multiheat</h2>
-                <span class="d2-inspector-kicker" data-inspector-zones>Schultern &middot; Oberer Rücken &middot; Unterer Rücken &middot; Bauch</span>
-              </div>
+            <div class="d2-stage-head-frame">
+              <img data-inspector-img src="/assets/effectors/multiheat-head.png" alt="Multiheat Endeffektor" />
             </div>
-            <p class="d2-inspector-desc" data-inspector-desc>RF-Tiefenwärme, Kontaktwärme und sanfte EMS-Impulse in einem konturgenauen Gleiten &mdash; unser wichtigstes Signature-Ritual.</p>
+            <div class="d2-inspector-head">
+              <span class="d2-inspector-badge" data-inspector-badge>&#9733; Flaggschiff-Hauptaufsatz &middot; I</span>
+              <h2 data-inspector-title>Multiheat &middot; Konturierte Kontaktwärme</h2>
+              <span class="d2-inspector-kicker" data-inspector-zones>Schultern &middot; Oberer Rücken &middot; Unterer Rücken &middot; Bauch</span>
+            </div>
+            <p class="d2-inspector-desc" data-inspector-desc>Konturierte Kontaktwärme und gleichmäßiges mechanisches Gleiten für Öl-Anwendungen &mdash; konfiguriert für europäische Gewerbestandorte ohne strahlenrechtliche Zulassungshürden.</p>
             <div class="d2-inspector-pills" data-inspector-pills>
-              <span class="d2-inspector-pill">RF &middot; Wärme &middot; EMS kombiniert</span>
-              <span class="d2-inspector-pill">Tiefe, gleichmäßige Wärme</span>
-              <span class="d2-inspector-pill">Optimal für Öl-Recoveryn</span>
+              <span class="d2-inspector-pill">Konturierte Kontaktwärme</span>
+              <span class="d2-inspector-pill">EU-Standardkonfiguration</span>
+              <span class="d2-inspector-pill">Für Öl-Anwendungen</span>
             </div>
-            <button type="button" class="d2-inspector-link" data-inspector-jump="0">Multiheat im Detail ansehen &darr;</button>
+            <div class="d2-inspector-venues">
+              <span class="d2-inspector-venues-label">Standort-Fit</span>
+              <span data-inspector-venues>Hotels &amp; Spa &middot; Beauty &amp; Longevity</span>
+            </div>
+            <a class="d2-inspector-link" href="#how-it-works">So funktioniert D2 &darr;</a>
           </article>
         </div>
 
-        <div class="d2-hotspot-bottombar">
-          <div class="d2-bottom-selector">
-            <div class="d2-selector-dots" role="tablist" aria-label="Endeffektor auswählen">
-              <button type="button" class="d2-selector-dot is-active" data-hotspot-dot="0" aria-label="01 Multiheat" aria-selected="true"></button>
-              <button type="button" class="d2-selector-dot" data-hotspot-dot="1" aria-label="02 Shockwave" aria-selected="false"></button>
-              <button type="button" class="d2-selector-dot" data-hotspot-dot="2" aria-label="03 Acupoint" aria-selected="false"></button>
-              <button type="button" class="d2-selector-dot" data-hotspot-dot="3" aria-label="04 VitaCup Cupping" aria-selected="false"></button>
-            </div>
-            <div class="d2-selector-meta">
-              <strong data-bottom-name>01 &middot; Multiheat</strong>
-              <span>4 Wechselbare Endeffektoren</span>
-            </div>
-          </div>
-
-          <div class="d2-bottom-specs" aria-label="Cedeno D2 Kernparameter">
-            <span class="d2-bottom-spec-item"><small>&#9678;</small> 3s 3D-Scan</span>
-            <span class="d2-bottom-spec-item"><small>&#9889;</small> 1000 Hz Kraftregelung</span>
-            <span class="d2-bottom-spec-item"><small>&#9635;</small> 0,34 m&sup2; Standfläche</span>
+        <div class="d2-hotspot-bottombar d2-vanta-bottombar">
+          <div class="d2-vanta-rail" role="tablist" aria-label="Endeffektor auswählen">
+            <button type="button" class="d2-vanta-tab is-active" data-hotspot-dot="0" role="tab" aria-selected="true">
+              <span class="d2-vanta-tab-top"><span class="d2-vanta-tab-dot" aria-hidden="true"></span>01</span>
+              <strong>Multiheat &middot; Konturierte Kontaktwärme</strong>
+              <small>Kontaktwärme + Gleiten</small>
+            </button>
+            <button type="button" class="d2-vanta-tab" data-hotspot-dot="1" role="tab" aria-selected="false">
+              <span class="d2-vanta-tab-top"><span class="d2-vanta-tab-dot" aria-hidden="true"></span>02</span>
+              <strong>Shockwave</strong>
+              <small>Nicht-medizinische Perkussion</small>
+            </button>
+            <button type="button" class="d2-vanta-tab" data-hotspot-dot="2" role="tab" aria-selected="false">
+              <span class="d2-vanta-tab-top"><span class="d2-vanta-tab-dot" aria-hidden="true"></span>03</span>
+              <strong>Acupoint</strong>
+              <small>Myofasziales Ausstreichen</small>
+            </button>
+            <button type="button" class="d2-vanta-tab" data-hotspot-dot="3" role="tab" aria-selected="false">
+              <span class="d2-vanta-tab-top"><span class="d2-vanta-tab-dot" aria-hidden="true"></span>04</span>
+              <strong>VitaCup &middot; Schröpfen</strong>
+              <small>Sensorgesteuertes Vakuum</small>
+            </button>
           </div>
 
           <div class="d2-bottom-cta">
             <div class="d2-bottom-cta-copy">
-              <strong>Live in Berlin &amp; FIBO</strong>
-              <span>Halle 1 &middot; Stand 1D50-05</span>
+              <strong data-bottom-name>01 &middot; Multiheat &middot; Konturierte Kontaktwärme</strong>
+              <span>580 &times; 580 mm (0,34 m&sup2;) &middot; 240 W &middot; 6-DOF &middot; FIBO Halle 1 &middot; Stand <span class="nowrap">1D50-05</span></span>
             </div>
-            <a class="button primary" href="/de/contact/#demo">Demo buchen &rarr;</a>
+            <a class="button primary" href="/de/contact/?intent=video-intro#enquiry">Video-Vorstellung anfragen &rarr;</a>
           </div>
         </div>
       </section>
-      <section class="page-section" id="end-effectors">
-        <div class="effector-carousel" data-effector-carousel aria-label="Cedeno D2 Endeffektoren">
-          <div class="effector-carousel-bar">
-            <div class="effector-tabs" role="tablist" aria-label="Endeffektor auswählen">
-              <button type="button" class="effector-tab is-active" role="tab" aria-selected="true" data-effector-tab="0"><span>01</span> Multiheat</button>
-              <button type="button" class="effector-tab" role="tab" aria-selected="false" data-effector-tab="1"><span>02</span> Shockwave</button>
-              <button type="button" class="effector-tab" role="tab" aria-selected="false" data-effector-tab="2"><span>03</span> Acupoint</button>
-              <button type="button" class="effector-tab" role="tab" aria-selected="false" data-effector-tab="3"><span>04</span> VitaCup &middot; Cupping</button>
-            </div>
-            <div class="effector-controls">
-              <button type="button" class="effector-arrow" data-effector-prev aria-label="Vorheriger Aufsatz">&larr;</button>
-              <button type="button" class="effector-arrow" data-effector-next aria-label="Nächster Aufsatz">&rarr;</button>
-            </div>
-          </div>
 
-          <!-- Slide 01: Multiheat (Flagship Primary) -->
-          <article class="effector-slide is-active" data-effector-slide="0" aria-hidden="false">
-            <div class="effector-visual">
-              <img class="effector-scene-img" src="/assets/effectors/multiheat-scene.jpg" alt="Cedeno D2 Multiheat Aufsatz für wohltuende Wärmebehandlung" />
-              <div class="effector-head-card">
-                <img src="/assets/effectors/multiheat-head.png" alt="Multiheat Aufsatz" />
-                <small>Multiheat</small>
-              </div>
-            </div>
-            <div class="effector-body">
-              <p class="effector-zones">Schultern &middot; Oberer Rücken &middot; Unterer Rücken &middot; Bauch</p>
-              <p class="effector-kicker">End Effector I &mdash; Multiheat &middot; Flaggschiff</p>
-              <h3 class="effector-title">Sanfte Wärme, <em>konturgenaue</em> Ruhe.</h3>
-              <p class="effector-desc">RF-Tiefenwärme, Kontaktwärme und sanftes EMS mit 3D-Konturführung für Ölrituale.</p>
-              <div class="effector-pills">
-                <div class="effector-pill">RF &middot; Wärme &middot; EMS kombiniert</div>
-                <div class="effector-pill">Tiefe, gleichmäßige Wärme</div>
-                <div class="effector-pill">Optimal für Öl-Recoveryn</div>
-              </div>
-              <div class="effector-footer">
-                <span>Wellness-Anwendung &ndash; keine medizinische Behandlung.</span>
-                <span>01 / 04</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Slide 02: Shockwave -->
-          <article class="effector-slide" data-effector-slide="1" aria-hidden="true">
-            <div class="effector-visual">
-              <img class="effector-scene-img" src="/assets/effectors/shockwave-scene.jpg" alt="Cedeno D2 Shockwave Aufsatz für tiefe Muskelpartien" loading="lazy" />
-              <div class="effector-head-card">
-                <img src="/assets/effectors/shockwave-head.png" alt="Shockwave Aufsatz" loading="lazy" />
-                <small>Shockwave</small>
-              </div>
-            </div>
-            <div class="effector-body">
-              <p class="effector-zones">Schultern &middot; Oberer Rücken &middot; Unterer Rücken</p>
-              <p class="effector-kicker">End Effector II &mdash; Shockwave &middot; Tiefen-Recovery</p>
-              <h3 class="effector-title">Tiefe Impulse für <em>beanspruchte</em> Muskeln.</h3>
-              <p class="effector-desc">Schnelle Impulse lösen tiefe Verspannungen &mdash; ideal nach dem Sport oder Bürotag.</p>
-              <div class="effector-pills">
-                <div class="effector-pill">Lockert feste Zonen</div>
-                <div class="effector-pill">Entspannung nach dem Sport</div>
-                <div class="effector-pill">Vitalisierendes Gefühl</div>
-              </div>
-              <div class="effector-footer">
-                <span>Wellness-Anwendung &ndash; keine medizinische Behandlung.</span>
-                <span>02 / 04</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Slide 03: Acupoint -->
-          <article class="effector-slide" data-effector-slide="2" aria-hidden="true">
-            <div class="effector-visual">
-              <img class="effector-scene-img" src="/assets/effectors/acupoint-scene.jpg" alt="Cedeno D2 Acupoint Aufsatz am oberen Rücken" loading="lazy" />
-              <div class="effector-head-card">
-                <img src="/assets/effectors/acupoint-head.png" alt="Acupoint Aufsatz" loading="lazy" />
-                <small>Acupoint</small>
-              </div>
-            </div>
-            <div class="effector-body">
-              <p class="effector-zones">Schultern &middot; Oberer Rücken &middot; Unterer Rücken</p>
-              <p class="effector-kicker">End Effector III &mdash; Acupoint &middot; Präzisionsdruck</p>
-              <h3 class="effector-title">Präzise Grifftechnik, wie <em>von Hand</em>.</h3>
-              <p class="effector-desc">Fingerspitzen-inspiriertes Klopfen, Kneten und Gleiten entlang jeder Rückenkontur.</p>
-              <div class="effector-pills">
-                <div class="effector-pill">Löst Spannungen</div>
-                <div class="effector-pill">Mildert Alltagsbelastung</div>
-                <div class="effector-pill">Tiefe Entspannung</div>
-              </div>
-              <div class="effector-footer">
-                <span>Wellness-Anwendung &ndash; keine medizinische Behandlung.</span>
-                <span>03 / 04</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Slide 04: Vitacup / Cupping -->
-          <article class="effector-slide" data-effector-slide="3" aria-hidden="true">
-            <div class="effector-visual">
-              <img class="effector-scene-img" src="/assets/effectors/vitacup-scene.jpg" alt="Cedeno D2 Vitacup rhythmisches Schröpfen und Gleiten" loading="lazy" />
-              <div class="effector-head-card">
-                <img src="/assets/effectors/vitacup-head.png" alt="Vitacup Aufsatz" loading="lazy" />
-                <small>VitaCup &middot; Cupping</small>
-              </div>
-            </div>
-            <div class="effector-body">
-              <p class="effector-zones">Schultern &middot; Oberer Rücken &middot; Unterer Rücken</p>
-              <p class="effector-kicker">End Effector IV &mdash; VitaCup &middot; Cupping</p>
-              <h3 class="effector-title">Rhythmisches Schröpfen, <em>spürbare</em> Entlastung.</h3>
-              <p class="effector-desc">Unterdruck-Cupping, Gua-Sha-Technik und rhythmisches Gleiten in einem Aufsatz &ndash; mit sensorgesteuertem Ansaugen und Lösen.</p>
-              <div class="effector-steps-4">
-                <div class="effector-step-item"><strong>01 &middot; Spannung</strong><span>Lange Tage hinterlassen ein festes Muskelgefühl.</span></div>
-                <div class="effector-step-item"><strong>02 &middot; Anheben</strong><span>Sanfter Unterdruck hebt und entlastet das Gewebe.</span></div>
-                <div class="effector-step-item"><strong>03 &middot; Gleiten</strong><span>Der Aufsatz gleitet entlang der Muskellinie.</span></div>
-                <div class="effector-step-item"><strong>04 &middot; Leichtigkeit</strong><span>Sie stehen spürbar entspannter auf.</span></div>
-              </div>
-              <div class="effector-footer">
-                <span>Wellness-Anwendung &ndash; keine medizinische Behandlung.</span>
-                <span>04 / 04</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="page-section" id="how-it-works">
+      <section class="page-section" id="effector-comparison" aria-label="Vergleich der vier modularen Endeffektoren">
         <div class="section-head">
-          <p class="eyebrow">Master Techniques</p>
-          <h2>AI-Powered Imitation Learning, Recreating the Touch of a Master</h2>
-          <p class="section-lede">Reproduziert Druck, Tempo und Bewegungsbahnen mit konstanter Präzision.</p>
+          <p class="eyebrow">Modularer Angebotsvergleich</p>
+          <h2>Vier Endeffektoren im Überblick.</h2>
+          <p class="section-lede">Wählen Sie die Aufsätze passend zu Ihrem Anwendungsmenü, Ihrer Abdeckroutine und den regionalen Vorgaben.</p>
+        </div>
+        <div class="effector-compare-grid">
+          <article class="effector-compare-card">
+            <span class="effector-compare-num">01 &middot; Flaggschiff-Hauptaufsatz</span>
+            <h3>Multiheat</h3>
+            <dl>
+              <div><dt>Anwendungsstil</dt><dd>Konturierte Kontaktwärme und gleichmäßiges mechanisches Gleiten für Öl-Anwendungen (EU-Standard ohne RF/EMS; optionales RF/EMS nur bei nachgewiesener nationaler Fachkunde).</dd></div>
+              <div><dt>Haut / Medium</dt><dd>Direkter Hautkontakt auf dem Rücken mit geeignetem Öl/Medium und klassischer Spa-Abdeckung.</dd></div>
+              <div><dt>Sitzungsprofil</dt><dd>20&ndash;45 Min. Kontaktwärme-Anwendung &amp; tiefe Entspannung; 10&ndash;15 Min. Rüstzeit bei Öl.</dd></div>
+              <div><dt>Team-Vorbereitung</dt><dd>Vorab-Screening, Ölvorbereitung, Konturerfassung und werkzeugloser Schnellwechsel.</dd></div>
+            </dl>
+          </article>
+          <article class="effector-compare-card">
+            <span class="effector-compare-num">02 &middot; Kern-Recovery</span>
+            <h3>Shockwave</h3>
+            <dl>
+              <div><dt>Anwendungsstil</dt><dd>Nicht-medizinische mechanische Perkussionsimpulse (keine medizinische ESWT oder Ultraschallanwendung).</dd></div>
+              <div><dt>Haut / Medium</dt><dd>Trockenanwendung über leichter Sportkleidung oder Einweg-Vliestuch.</dd></div>
+              <div><dt>Sitzungsprofil</dt><dd>15&ndash;30 Min. Recovery nach dem Training oder Bürotag; 5&ndash;8 Min. Trocken-Rüstzeit.</dd></div>
+              <div><dt>Team-Vorbereitung</dt><dd>Schnellster Raumwechsel bei minimalem Vorbereitungsaufwand; ideal für hochfrequente Club-Slots.</dd></div>
+            </dl>
+          </article>
+          <article class="effector-compare-card">
+            <span class="effector-compare-num">03 &middot; Präzisionsdruck</span>
+            <h3>Acupoint</h3>
+            <dl>
+              <div><dt>Anwendungsstil</dt><dd>Den Fingerspitzen nachempfundener Druck, Kneten und myofasziales Ausstreichen entlang der Rückenkontur.</dd></div>
+              <div><dt>Haut / Medium</dt><dd>Trocken über leichter Kleidung/Tuch oder mit leichtem Öl je nach Standortprotokoll.</dd></div>
+              <div><dt>Sitzungsprofil</dt><dd>20&ndash;45 Min. ruhige Entspannung oder nicht-medizinische Selbstzahler-Kontinuität.</dd></div>
+              <div><dt>Team-Vorbereitung</dt><dd>Check-in, Konturerfassung und stufenlose Intensitätssteuerung per Tablet.</dd></div>
+            </dl>
+          </article>
+          <article class="effector-compare-card">
+            <span class="effector-compare-num">04 &middot; Spezial-Erweiterung</span>
+            <h3>VitaCup</h3>
+            <dl>
+              <div><dt>Anwendungsstil</dt><dd>Sensorgesteuertes Unterdruck-Schröpfen, myofasziales Ausstreichen &amp; gezielte Faszien-Anwendung.</dd></div>
+              <div><dt>Haut / Medium</dt><dd>Direkter Hautkontakt auf dem Rücken mit geeignetem Öl und klassischer Spa-Abdeckung.</dd></div>
+              <div><dt>Sitzungsprofil</dt><dd>20&ndash;30 Min. Spezial-Erweiterung; 10&ndash;15 Min. Rüstzeit bei Öl.</dd></div>
+              <div><dt>Team-Vorbereitung</dt><dd>Verpflichtender Gasthinweis vorab: Kann vorübergehende Schröpfmale (Cupping Marks) hinterlassen.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-section" id="category-positioning" aria-label="Kategorie-Positionierung und modulare Bauweise">
+        <div class="section-head">
+          <p class="eyebrow">Kategorie-Positionierung</p>
+          <h2>Für echte Räume gebaut, nicht für Messe-Ecken.</h2>
+          <p class="section-lede">Wo sich Cedeno D2 im Vergleich zu passiven Hydrojet-Liegen, geschlossenen Kabinen und manuellen Fachkräften einordnet.</p>
+        </div>
+        <div class="airy-grid-3">
+          <article class="airy-minimal-card">
+            <h3>Vs. Hydrojet &amp; Massagesessel</h3>
+            <p>Wasserbetten und Sessel arbeiten mit starren Bahnen durch Polster hindurch. Cedeno D2 erfasst jede Rückenkontur lokal im RAM und führt kraftgeregelte 6-DOF-Bewegungen mit wechselbaren Endeffektoren präzise entlang definierter Weichteilzonen aus.</p>
+          </article>
+          <article class="airy-minimal-card">
+            <h3>Vs. Manuelle Fachkräfte</h3>
+            <p>D2 ersetzt weder geschulte Therapeuten noch individuelle fachliche Beurteilung. Das System übernimmt reproduzierbare, körperlich fordernde Wellnessanwendungen, damit Teams buchbare Stunden ausbauen und ihre Belastung reduzieren.</p>
+          </article>
+          <article class="airy-minimal-card">
+            <h3>Modulare Säule vs. Geschlossene Kabine</h3>
+            <p>Statt einer wuchtigen, einengenden Kabine mit Umbauaufwand passt die kompakte 0,34-m&sup2;-Basis durch Türen ab &ge; 800 mm und arbeitet direkt neben Ihrer bestehenden Wellnessliege (bzw. Massageliege) &mdash; ganz ohne Wasseranschluss.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="footprint-blueprint-band" id="room-footprint" aria-label="Maßstabsgetreue Raumskizze von oben">
+        <div class="footprint-copy">
+          <p class="eyebrow">Raumintegration &middot; Flächen-Blueprint</p>
+          <h2>Kompakte Basis. Klare Raumgeometrie.</h2>
+          <p>Positioniert mittig an der Längsseite einer bestehenden Wellnessliege (bzw. Massageliege) mit freiem Gastzugang, eigenem 220&ndash;230-V-AC-Stromkreis (240 W Nennleistung, lokaler FI-Schutzschalter / RCD) sowie kabellosem Stopp-Taster an der Liege und physischem Not-Halt-Taster direkt am System.</p>
+          <div class="footprint-facts">
+            <div class="footprint-fact"><strong>580 &times; 580 mm</strong><span>0,34 m&sup2; System-Standfläche</span></div>
+            <div class="footprint-fact"><strong>&ge; 800 mm</strong><span>Türbreite für Einbringung</span></div>
+            <div class="footprint-fact"><strong>240 W &middot; 220&ndash;230 V</strong><span>Eigener FI-/RCD-Stromkreis</span></div>
+            <div class="footprint-fact"><strong>6-DOF &middot; &le; 55 dB(A)</strong><span>Kollaborativer Arm &middot; IPX4</span></div>
+          </div>
+        </div>
+        <div class="footprint-svg-frame">
+          <svg viewBox="0 0 640 380" role="img" aria-label="Maßstabsgetreue Draufsicht eines Anwendungsraums: Cedeno D2 Basis 580 mal 580 mm mittig an der Längsseite einer Wellnessliege 2000 mal 800 mm, Armreichweite über Schulter und Rücken, kabelloser Stopp-Taster, System-Not-Halt und Türöffnung mindestens 800 mm">
+            <defs>
+              <pattern id="fp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(125,227,210,0.06)" stroke-width="0.7" />
+              </pattern>
+            </defs>
+            <rect x="16" y="16" width="608" height="348" rx="6" fill="url(#fp-grid)" stroke="rgba(247,245,240,0.22)" stroke-width="1.4" stroke-dasharray="7 5" />
+            <rect x="368" y="16" width="30" height="10" rx="2" fill="#7de3d2" fill-opacity="0.38" stroke="#7de3d2" stroke-width="1.2" />
+            <text x="410" y="38" fill="#7de3d2" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" letter-spacing="0.4">220&ndash;230 V AC (FI / RCD)</text>
+            <circle cx="383" cy="108" r="142" fill="rgba(125,227,210,0.06)" stroke="rgba(125,227,210,0.42)" stroke-width="1.2" stroke-dasharray="5 4" />
+            <rect x="342" y="66" width="83" height="83" rx="5" fill="rgba(226,196,130,0.18)" stroke="#e2c482" stroke-width="2" />
+            <circle cx="383" cy="108" r="15" fill="rgba(125,227,210,0.18)" stroke="#7de3d2" stroke-width="1.4" />
+            <circle cx="383" cy="108" r="4.5" fill="#7de3d2" />
+            <line x1="234" y1="92" x2="340" y2="92" stroke="rgba(226,196,130,0.6)" stroke-width="1.2" />
+            <text x="224" y="84" text-anchor="end" fill="#f7f5f0" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">CEDENO D2 BASIS</text>
+            <text x="224" y="102" text-anchor="end" fill="#f5e2b5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">580 &times; 580 mm (0,34 m&sup2;)</text>
+            <text x="224" y="119" text-anchor="end" fill="#cfe0da" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Längsseite mittig an Liege</text>
+            <line x1="42" y1="168" x2="210" y2="168" stroke="rgba(183,201,194,0.5)" stroke-width="1.2" stroke-dasharray="4 3" />
+            <text x="126" y="158" text-anchor="middle" fill="#cfe0da" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.4">GASTZUGANG &amp; FREIFLÄCHE</text>
+            <line x1="16" y1="226" x2="16" y2="341" stroke="#091512" stroke-width="5" />
+            <path d="M 16 226 A 115 115 0 0 1 131 341" fill="none" stroke="#e2c482" stroke-width="1.4" stroke-dasharray="5 4" />
+            <line x1="16" y1="341" x2="131" y2="341" stroke="#e2c482" stroke-width="2" />
+            <text x="28" y="214" fill="#f5e2b5" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" letter-spacing="0.5">&ge; 800 MM TÜRBREITE</text>
+            <rect x="240" y="162" width="286" height="114" rx="10" fill="rgba(25,55,47,0.82)" stroke="rgba(247,245,240,0.42)" stroke-width="1.6" />
+            <rect x="486" y="182" width="30" height="74" rx="6" fill="rgba(247,245,240,0.12)" stroke="rgba(247,245,240,0.28)" stroke-width="1.1" />
+            <line x1="383" y1="108" x2="368" y2="192" stroke="#7de3d2" stroke-width="2.2" />
+            <circle cx="368" cy="192" r="5.5" fill="#e2c482" />
+            <text x="364" y="218" text-anchor="middle" fill="#f7f5f0" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">WELLNESSLIEGE (~2000 &times; 800 mm)</text>
+            <text x="364" y="238" text-anchor="middle" fill="#7de3d2" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="500">Schulter- &middot; Rücken- &middot; Lenden-Reichweite</text>
+            <rect x="240" y="294" width="286" height="34" rx="5" fill="rgba(11,25,21,0.94)" stroke="rgba(125,227,210,0.42)" stroke-width="1.2" />
+            <circle cx="258" cy="311" r="4.5" fill="#e2c482" />
+            <text x="272" y="315" fill="#f7f5f0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.4">FUNK-STOPP &middot; SYSTEM-NOT-HALT &middot; TABLET</text>
+            <text x="612" y="354" text-anchor="end" fill="#b7c9c2" font-family="Plus Jakarta Sans, sans-serif" font-size="11">MAßSTABS-SCHEMA &middot; TYPISCH CA. 8&ndash;10 m&sup2;+ SUITE</text>
+          </svg>
+          <p class="footprint-caption">Indikative maßstabsgetreue Draufsicht &middot; Der genaue Raumbedarf (ca. 8&ndash;10 m&sup2;+), Liegenabstände und Einbringungswege werden vor Auslieferung im Standort-Dossier verifiziert.</p>
+        </div>
+      </section>
+
+      <section class="page-section" id="how-it-works" data-d2-chapters>
+        <div class="section-head">
+          <p class="eyebrow">So funktioniert D2 &middot; Vier Schritte</p>
+          <h2>Präzision in jedem Durchgang.</h2>
+          <p class="section-lede">Konturerfassung trifft auf kraftgeregelte Roboterbewegung.</p>
+        </div>
+        <div class="d2-chapter-bar">
+          <div class="d2-chapter-progress" role="group" aria-label="D2 Ablauf-Schrittfortschritt">
+            <button type="button" class="d2-chapter-seg is-active" data-chapter-seg="0" aria-label="Schritt 01 Programmauswahl" aria-pressed="true"></button>
+            <button type="button" class="d2-chapter-seg" data-chapter-seg="1" aria-label="Schritt 02 Konturerfassung" aria-pressed="false"></button>
+            <button type="button" class="d2-chapter-seg" data-chapter-seg="2" aria-label="Schritt 03 Kraftgeregelte Recovery" aria-pressed="false"></button>
+            <button type="button" class="d2-chapter-seg" data-chapter-seg="3" aria-label="Schritt 04 Steuerung für Gast und Team" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="how-d2-grid">
+          <button type="button" class="how-d2-step is-active" data-chapter-step="0" data-step-num="01" aria-pressed="true">
+            <span>Schritt 01</span>
+            <h3>Programmauswahl</h3>
+            <p>Wählen Sie ein konfiguriertes Programm passend zum Gastwunsch.</p>
+          </button>
+          <button type="button" class="how-d2-step" data-chapter-step="1" data-step-num="02" aria-pressed="false">
+            <span>Schritt 02</span>
+            <h3>Konturerfassung</h3>
+            <p>Erfasst die Rückenkontur des Gastes lokal im RAM zur Bahnanpassung.</p>
+          </button>
+          <button type="button" class="how-d2-step" data-chapter-step="2" data-step-num="03" aria-pressed="false">
+            <span>Schritt 03</span>
+            <h3>Kraftgeregelte Recovery</h3>
+            <p>Sensorgesteuerte Bewegungsbahnen sorgen für gleichmäßigen Druck.</p>
+          </button>
+          <button type="button" class="how-d2-step" data-chapter-step="3" data-step-num="04" aria-pressed="false">
+            <span>Schritt 04</span>
+            <h3>Gast- &amp; Team-Steuerung</h3>
+            <p>Kabelloser Stopp-Taster an der Liege, physischer Not-Halt am System und Tablet jederzeit griffbereit.</p>
+          </button>
         </div>
         <div class="imitation-grid">
-          <div class="imitation-media">
-            <img src="/assets/effectors/imitation-1.jpg" alt="Master recovery technique" loading="lazy" />
-          </div>
-          <div class="imitation-media">
-            <video autoplay loop muted playsinline poster="/assets/effectors/imitation-2.jpg" aria-label="3D motion trajectory capture">
+          <figure class="imitation-media">
+            <img src="/assets/effectors/imitation-1.jpg" alt="Erfasste Referenzbewegungen manueller Körperarbeit" loading="lazy" />
+            <figcaption><strong>01 &middot; Manuelle Bewegungsreferenz</strong><span>Erfahrene Körperarbeits-Rhythmen als Basis für reproduzierbare Bewegungskurven.</span></figcaption>
+          </figure>
+          <figure class="imitation-media">
+            <video autoplay loop muted playsinline poster="/assets/effectors/imitation-2.jpg" aria-label="3D-Bahnplanung der Rückenkontur">
               <source src="/assets/effectors/learning2.mp4" type="video/mp4" />
             </video>
-          </div>
-          <div class="imitation-media">
-            <video autoplay loop muted playsinline poster="/assets/effectors/imitation-3.jpg" aria-label="Robotic arm replicating trajectory">
+            <figcaption><strong>02 &middot; Konturbasierte Bahnplanung</strong><span>Die 3D-Oberflächenbahn passt sich jeder Schulter- und Rückengeometrie an.</span></figcaption>
+          </figure>
+          <figure class="imitation-media">
+            <video autoplay loop muted playsinline poster="/assets/effectors/imitation-3.jpg" aria-label="Kraftgeregelte Ausführung des Roboterarms">
               <source src="/assets/effectors/learning3.mp4" type="video/mp4" />
             </video>
-          </div>
+            <figcaption><strong>03 &middot; Kraftgeregelte Ausführung</strong><span>Geschlossene Kraftregelung sorgt für gleichmäßigen, ruhigen Kontakt.</span></figcaption>
+          </figure>
         </div>
       </section>
-      <section class="spec-showcase" id="specifications" aria-label="Cedeno D2 Maßzeichnung und Grundspezifikationen">
+
+      <section class="page-section" id="experience-suite">
+        <div class="experience-suite-card">
+          <div>
+            <p class="eyebrow">Optionale Suite</p>
+            <h2>Ambiente, synchronisiert.</h2>
+            <p class="section-lede">Optionales Licht, Klang und Aroma abgestimmt auf jede Sitzung.</p>
+          </div>
+          <ul class="doc-list">
+            <li><strong>Gast-Ritual</strong><span>Raumambiente auf Knopfdruck synchron zum aktiven Programm.</span></li>
+            <li><strong>Modularer Umfang</strong><span>Standortindividuell konfigurierbar für unterstützte Licht-, Audio- und Aromasysteme.</span></li>
+            <li><strong>Nach Branche entdecken</strong><span><a href="/de/solutions/hotels-spa/">Hotels &amp; Spa &rarr;</a> &middot; <a href="/de/solutions/beauty-longevity/">Beauty &amp; Longevity &rarr;</a></span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="spec-showcase" id="specifications" aria-label="Cedeno D2 Maßzeichnung und Kernspezifikationen">
         <div class="spec-blueprint">
-          <svg viewBox="0 0 540 720" role="img" aria-label="Cedeno D2 technische Strichzeichnung mit Maßen: Höhe 1600 mm, Grundfläche 580 x 580 mm">
+          <svg viewBox="0 0 540 720" role="img" aria-label="Technische Linienzeichnung Cedeno D2 mit Maßen: Höhe 1600 mm, Standfläche 580 mal 580 mm">
             <defs>
               <marker id="d2-arrow-start" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                 <path d="M 10 1 L 2 5 L 10 9 z" fill="#c6a96c" />
@@ -316,23 +385,23 @@
             <line x1="88" y1="606" x2="165" y2="606" stroke="rgba(198,169,108,0.45)" stroke-width="1" />
             <line x1="104" y1="42" x2="104" y2="600" stroke="#c6a96c" stroke-width="1.2" marker-start="url(#d2-arrow-start)" marker-end="url(#d2-arrow-end)" />
             <rect x="46" y="294" width="116" height="52" rx="2" fill="#08110f" stroke="rgba(198,169,108,0.45)" />
-            <text x="104" y="317" text-anchor="middle" fill="#ede8de" font-family="Outfit, Plus Jakarta Sans, sans-serif" font-size="21">1600 mm</text>
+            <text x="104" y="317" text-anchor="middle" fill="#ede8de" font-family="Switzer, Plus Jakarta Sans, sans-serif" font-size="21">1600 mm</text>
             <text x="104" y="335" text-anchor="middle" fill="#8fcfc4" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="2">HÖHE (160 CM)</text>
 
             <line x1="176" y1="652" x2="384" y2="652" stroke="#c6a96c" stroke-width="1.2" marker-start="url(#d2-arrow-start)" marker-end="url(#d2-arrow-end)" />
             <rect x="205" y="628" width="150" height="48" rx="2" fill="#08110f" stroke="rgba(198,169,108,0.45)" />
-            <text x="280" y="649" text-anchor="middle" fill="#ede8de" font-family="Outfit, Plus Jakarta Sans, sans-serif" font-size="20">580 &times; 580 mm</text>
+            <text x="280" y="649" text-anchor="middle" fill="#ede8de" font-family="Switzer, Plus Jakarta Sans, sans-serif" font-size="20">580 &times; 580 mm</text>
             <text x="280" y="666" text-anchor="middle" fill="#8fcfc4" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="2">BASIS (B &times; T)</text>
 
             <circle cx="336" cy="148" r="3" fill="#8fcfc4" />
             <line x1="336" y1="148" x2="412" y2="148" stroke="rgba(143,207,196,0.5)" stroke-width="1" />
             <text x="418" y="145" fill="#ede8de" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="500">4 Endeffektoren</text>
-            <text x="418" y="160" fill="#8e9b97" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5">&lt; 3 s Schnellwechsel</text>
+            <text x="418" y="160" fill="#8e9b97" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5">Werkzeugloser Schnellwechsel</text>
 
             <circle cx="322" cy="360" r="3" fill="#8fcfc4" />
             <line x1="322" y1="360" x2="412" y2="360" stroke="rgba(143,207,196,0.5)" stroke-width="1" />
             <text x="418" y="357" fill="#ede8de" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="500">&le; 55 dB(A)</text>
-            <text x="418" y="372" fill="#8e9b97" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5">IPX4 Spritzwasserschutz</text>
+            <text x="418" y="372" fill="#8e9b97" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5">IPX4 spritzwassergeschützt</text>
 
             <circle cx="368" cy="566" r="3" fill="#8fcfc4" />
             <line x1="368" y1="566" x2="412" y2="566" stroke="rgba(143,207,196,0.5)" stroke-width="1" />
@@ -343,46 +412,45 @@
 
         <div class="spec-basic-panel">
           <div class="spec-basic-head">
-            <p class="eyebrow">Technische Daten</p>
-            <h2>Grundparameter der Gesamtmaschine</h2>
+            <p class="eyebrow">Spezifikationen</p>
+            <h2>Zentrale Systemparameter.</h2>
           </div>
           <dl class="spec-dl">
-            <div class="spec-row"><dt>Abmessungen (ausgeschaltet)</dt><dd>580 &times; 580 &times; 1600 mm (58 &times; 58 &times; 160 cm)</dd></div>
-            <div class="spec-row"><dt>Gewicht</dt><dd>140 kg</dd></div>
-            <div class="spec-row"><dt>Material</dt><dd>Metalltragrahmen, ABS-Kunststoff</dd></div>
-            <div class="spec-row"><dt>Betriebsgeräusch</dt><dd>&le; 55 dB</dd></div>
-            <div class="spec-row"><dt>Schutzart</dt><dd>Gesamtgerät IPX4 (spritzwassergeschützt)</dd></div>
-            <div class="spec-row"><dt>Nennspannung &amp; Frequenz</dt><dd>220 &ndash; 230 V AC &middot; 50 Hz</dd></div>
-            <div class="spec-row"><dt>Nennleistung</dt><dd>240 W</dd></div>
+            <div class="spec-row"><dt>Standfläche &amp; Höhe</dt><dd>580 &times; 580 mm (0,34 m&sup2; System-Standfläche) &middot; 1600 mm Höhe</dd></div>
+            <div class="spec-row"><dt>Kinematik</dt><dd>6-DOF kollaborativer Roboterarm</dd></div>
+            <div class="spec-row"><dt>Gewicht</dt><dd>ca. 140 kg netto</dd></div>
+            <div class="spec-row"><dt>Material</dt><dd>Metallrahmen, technischer ABS-Kunststoff</dd></div>
+            <div class="spec-row"><dt>Betriebsgeräusch</dt><dd>&le; 55 dB(A) (Standard-Gleitmodus)</dd></div>
+            <div class="spec-row"><dt>Schutzart</dt><dd>Gesamtsystem IPX4 (spritzwassergeschützt)</dd></div>
+            <div class="spec-row"><dt>Nennleistung &amp; Elektrik</dt><dd>240 W &middot; 220&ndash;230 V AC, 50 Hz (eigener Stromkreis mit lokalem FI-Schutzschalter / RCD)</dd></div>
           </dl>
           <div class="spec-actions">
-            <a class="button primary" href="/de/contact/#brochure">Broschüre &amp; ROI-Blatt herunterladen</a>
-            <a class="button secondary" href="/de/contact/#demo">Demo in Berlin / vor Ort buchen</a>
+            <a class="button primary" href="/de/d2/specifications/">Alle Technik- &amp; Raumdaten</a>
+            <a class="button secondary" href="/de/contact/?intent=video-intro#enquiry">Video-Vorstellung anfragen</a>
           </div>
         </div>
       </section>
 
       <section class="page-section os-safety-section" id="intelligent-safety">
-        <!-- Block 1: 3s 3D Scan, Tablet One-Tap Launch & Unified Control Platform -->
         <div class="os-split-block">
           <div class="os-split-visual">
             <div class="os-visual-frame">
-              <img src="/assets/r2-guided-operation.jpg" alt="Bedienerin startet eine Cedeno D2 Sitzung per Fingertipp auf dem Tablet" loading="lazy" />
-              <span class="os-visual-tag"><span class="berlin-live-dot" aria-hidden="true"></span>Eine Plattform &middot; Einfach für Gäste &amp; Betreiber</span>
+              <img src="/assets/experience/step-04-finish.jpg?v=20261213-w2" alt="Cedeno D2 6-DOF Roboterarm im Einsatz in einer Berliner Spa-Suite mit klassischer Spa-Abdeckung" loading="lazy" />
+              <span class="os-visual-tag"><span class="berlin-live-dot" aria-hidden="true"></span>Eine Plattform &middot; Einfach für Gäste &amp; Teams</span>
             </div>
             <div class="os-visual-subgrid">
               <div class="os-subcard">
-                <img src="/assets/effectors/d2-1to4-floorplan.jpg" alt="1 Fachkraft betreut bis zu 4 Cedeno D2 Kabinen gleichzeitig" loading="lazy" />
+                <img src="/assets/effectors/d2-1to4-floorplan.jpg" alt="Mehrraum-Betreiberkonzept in geschlossenen Anwendungsräumen" loading="lazy" />
                 <div>
-                  <strong>1 Fachkraft &rarr; 4 Systeme</strong>
-                  <span>Armband-Rufmeldung für mühelose Mehrraum-Betreuung.</span>
+                  <strong>Zeitversetzte 1:4-Betreuung</strong>
+                  <span>Bis zu 1:4-Betreuung in geschlossenen oder akustisch getrennten Anwendungsräumen mit zeitversetzten Startintervallen (10&ndash;15 Min.) und 3&ndash;5 Min. Team-Touchpoints (Check-in/Screening, Abdeckung/Start, Parkposition/Rüstzeit).</span>
                 </div>
               </div>
               <div class="os-subcard">
-                <img class="os-scan-img" src="/assets/effectors/d2-3d-scan.jpg?v=20261127-7" alt="3-Sekunden-3D-Tiefenscan der Rückenkontur" loading="lazy" />
+                <img class="os-scan-img" src="/assets/effectors/d2-3d-scan.jpg?v=20261127-7" alt="Rückenkonturerfassung vor Sitzungsbeginn" loading="lazy" />
                 <div>
-                  <strong>3-Sekunden-3D-Scan</strong>
-                  <span>74 Rückenpunkte in 3 Sekunden erfasst &mdash;<br />vollständig DSGVO-konform.</span>
+                  <strong>Rückenkonturerfassung (nur im RAM)</strong>
+                  <span>Ausschließlich lokale Berechnung im flüchtigen Arbeitsspeicher (RAM) mit sofortiger Löschung bei Sitzungsende &mdash; keine Bildspeicherung, keine biometrische Vorlage, kein Cloud-Upload.</span>
                 </div>
               </div>
             </div>
@@ -390,93 +458,69 @@
 
           <div class="os-split-copy">
             <div class="os-split-head">
-              <p class="eyebrow">01 &middot; Intelligenter Workflow</p>
-              <h3>3-Sekunden-Scan. <em>Ein-Tipp-Start</em>.</h3>
-              <p>Keine Spezialkleidung. Kontur in 3 Sekunden scannen und per Tablet starten.</p>
+              <p class="eyebrow">01 &middot; Geführter Ablauf</p>
+              <h3>Erfasste Kontur. <em>Geführte</em> Steuerung.</h3>
+              <p>Kein Spezialanzug erforderlich &mdash; ob leichte Kleidung/Abdeckung oder direkte Öl-Anwendung auf dem Rücken hängt vom gewählten Endeffektor ab (Multiheat und VitaCup arbeiten mit direktem Hautkontakt, geeignetem Öl/Medium und klassischer Spa-Abdeckung).</p>
             </div>
 
             <div class="os-steps-rail">
               <div class="os-step-card">
-                <span class="os-step-num">01 &middot; 3s Scan</span>
-                <h4>3D-Konturmodell</h4>
-                <p>74 Punkte, DSGVO-konform.</p>
+                <span class="os-step-num">01 &middot; Erfassung</span>
+                <h4>Rückenkontur-Scan</h4>
+                <p>Passt die Bewegungsbahn an jeden Gast an.</p>
               </div>
               <div class="os-step-card">
-                <span class="os-step-num">02 &middot; Ein Tipp</span>
-                <h4>Tablet-Steuerung</h4>
-                <p>Zonen &amp; Druck live steuern.</p>
+                <span class="os-step-num">02 &middot; Tablet</span>
+                <h4>Live-Steuerung</h4>
+                <p>Zonen &amp; Intensität stufenlos anpassen.</p>
               </div>
               <div class="os-step-card">
-                <span class="os-step-num">03 &middot; 1-zu-4</span>
-                <h4>Sofort-Ruf</h4>
-                <p>1 Person betreut bis zu 4 Räume.</p>
+                <span class="os-step-num">03 &middot; Ablauf</span>
+                <h4>Team-Rufsystem</h4>
+                <p>Rufsignale halten geschultes Personal in geschlossenen Suiten sofort erreichbar.</p>
               </div>
             </div>
 
             <div class="os-deep-links">
               <a href="/de/d2/installation/">Installation &amp; Hygiene &rarr;</a>
-              <a href="/de/d2/support/">48h Service in Deutschland &rarr;</a>
+              <a href="/de/d2/support/">Service &amp; Support &rarr;</a>
             </div>
           </div>
         </div>
 
-        <!-- Block 2: 1000 Hz Force Control + 5-Layer Safety + EN 60204-1 Physical Stop -->
         <div class="os-split-block reverse">
           <div class="os-split-visual">
             <div class="os-visual-frame">
-              <img src="/assets/effectors/d2-safety-xray.jpg" alt="Röntgenansicht des Cedeno D2 Roboterarms mit 0,1 Nm Sensoren und 1 mm Doppelbremse" loading="lazy" />
-              <span class="os-visual-tag"><span class="berlin-live-dot" aria-hidden="true"></span>PL d / Kat. 3 &middot; EN 60204-1</span>
+              <img src="/assets/effectors/d2-safety-xray.jpg" alt="Technische Ansicht der internen Sicherheitssensoren und Doppelbremsen im Cedeno D2 Roboterarm" loading="lazy" />
+              <span class="os-visual-tag"><span class="berlin-live-dot" aria-hidden="true"></span>Dokumentierte Sicherheitsfunktionen</span>
             </div>
           </div>
 
           <div class="os-split-copy">
             <div class="os-split-head">
-              <p class="eyebrow">02 &middot; Sicherheitsarchitektur</p>
-              <h3>Mehrschichtiger Schutz, <em>entwickelt für Sicherheit.</em></h3>
-              <p>Zertifiziert nach internationalen Mensch-Roboter-Sicherheitsstandards (PL d / Kat. 3) für verlässlichen Schutz während der gesamten Anwendung.</p>
+              <p class="eyebrow">02 &middot; Mehrschichtige Sicherheit</p>
+              <h3>Sicherheit, <em>mehrstufig konstruiert.</em></h3>
+              <p>Drehmomentsensorik, Doppelbremsen, kabelloser Stopp-Taster an der Liege und physischer Not-Halt-Taster direkt am System.</p>
             </div>
 
-            <div class="os-safety-metrics" aria-label="Sicherheits-Kernparameter">
+            <div class="os-safety-metrics" aria-label="Zentrale Bausteine der Sicherheitsarchitektur">
               <div class="os-safety-metric">
-                <strong>0,1 Nm</strong>
-                <span>Integrierter Drehmomentsensor</span>
-              </div>
-              <div class="os-safety-metric">
-                <strong>1 mm</strong>
-                <span>Doppelbremse bei Stromausfall</span>
+                <strong>Drehmoment</strong>
+                <span>Gelenk-Drehmomentsensorik &amp; Reaktion</span>
               </div>
               <div class="os-safety-metric">
-                <strong>1 kHz</strong>
-                <span>Hochdynamische Kraftregelung</span>
+                <strong>Doppelbremse</strong>
+                <span>Mechanisches Halten bei Stromverlust</span>
               </div>
-            </div>
-
-            <div class="os-layers-grid">
-              <div class="os-layer-item">
-                <small>Ebene I</small>
-                <h4>Knochenschutz</h4>
-                <p>Wirbelsäulen- &amp; Soft-Limits.</p>
-              </div>
-              <div class="os-layer-item">
-                <small>Ebene II</small>
-                <h4>Haltungserkennung</h4>
-                <p>Pausiert bei Bewegung sofort.</p>
-              </div>
-              <div class="os-layer-item">
-                <small>Ebene III</small>
-                <h4>3D-Vision-Schutz</h4>
-                <p>Zonen- &amp; Handerkennung.</p>
-              </div>
-              <div class="os-layer-item">
-                <small>Ebene IV &amp; V</small>
-                <h4>Doppelbremse + Not-Halt</h4>
-                <p>EN 60204-1 in Griffweite.</p>
+              <div class="os-safety-metric">
+                <strong>Kraftregelung</strong>
+                <span>Hochdynamische Druckanpassung</span>
               </div>
             </div>
 
             <div class="os-deep-links">
-              <a href="/de/d2/safety/">Sicherheits- &amp; CE-Dossier &rarr;</a>
-              <a href="/de/d2/specifications/">Alle Spezifikationen &rarr;</a>
+              <a href="/de/d2/safety/">Sicherheit &amp; Konformität &rarr;</a>
+              <a href="/de/d2/specifications/">Alle Raum- &amp; Technikdaten &rarr;</a>
             </div>
           </div>
         </div>
@@ -496,35 +540,25 @@
           </g>
         </svg>
         <div>
-          <h2>Erleben Sie das System im realen Einsatz.</h2>
-          <p>Testen Sie den D2 in Berlin, auf der FIBO (Halle 1 &middot; 1D50-05) oder vor Ort.</p>
+          <h2>Testen Sie D2 in Berlin oder online.</h2>
+          <p>Buchen Sie einen 15-minütigen Walkthrough oder modellieren Sie Ihren Standort-Case.</p>
         </div>
         <div class="cta-action-col">
           <div class="cta-actions">
-          <a class="button primary" href="/de/contact/#demo">Demo in Berlin / vor Ort buchen</a>
-          <a class="button secondary" href="/de/contact/#brochure">Broschüre &amp; ROI-Blatt herunterladen</a>
-        </div>
-          <p class="cta-micro-note">15-min&uuml;tige Einf&uuml;hrung &middot; Live aus Berlin &middot; DACH+-Team &middot; Unverbindlich</p>
+            <a class="button primary" href="/de/contact/?intent=video-intro#enquiry">Video-Vorstellung anfragen</a>
+            <a class="button secondary" href="/de/solutions/#estimator">Wirtschaftlichkeit schätzen</a>
+          </div>
+          <p class="cta-micro-note">15-Min.-Walkthrough &middot; Live aus Berlin &middot; DACH+-Team &middot; Unverbindlich</p>
         </div>
       </section>
+      <p class="compliance-footnote">Alle Programme von Cedeno D2 sind nicht-medizinische Wellnessanwendungen. Europäische Standardkonfigurationen arbeiten ausschließlich mit externer Kontaktwärme (RF/EMS deaktiviert). Optionale RF/EMS-Konfigurationen werden ausschließlich an Betreiber geliefert, die alle geltenden nationalen Qualifikations-, Anzeige- und Dokumentationspflichten erfüllen (z. B. deutsche NiSV-Fachkunde). VitaCup-Vakuumanwendungen erfordern eine vorherige Information der Gäste über mögliche vorübergehende Schröpfmale (Cupping Marks).</p>
     </main>
-    <section class="cookie-consent" id="data-protection" aria-label="Technisch notwendige Speicherung">
-      <div class="consent-shell">
-        <div class="consent-copy">
-          <h2>Technisch notwendige Speicherung</h2>
-          <p>Diese Website nutzt ausschließlich technisch notwendige lokale Speicherung (Sprachauswahl und Speichern dieses Hinweises). Wir setzen keine Analyse- oder Tracking-Cookies ein. Details finden Sie in unseren <a href="/cookies.html">Cookie-Hinweisen</a> und der <a href="/privacy.html">Datenschutzerklärung</a>.</p>
-        </div>
-        <div class="consent-actions">
-          <button type="button" class="button consent-confirm" data-consent-action="necessary">Verstanden</button>
-        </div>
-      </div>
-    </section>
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-matrix">
           <div class="footer-brand-col">
             <a class="footer-brand-title" href="/de/">Cedeno Technologies</a>
-            <p class="footer-brand-tagline">Robotische Recovery-Systeme f&uuml;r professionelle Betreiber in Europa.</p>
+            <p class="footer-brand-tagline">Robotische Recovery-Systeme für professionelle Betreiber in Europa.</p>
             <div class="footer-coords">
               <a class="footer-contact" href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a>
               <span class="footer-location"><span class="footer-location-dot" aria-hidden="true"></span>Berlin &middot; DACH+</span>
@@ -553,11 +587,12 @@
             <ul class="footer-col-list">
               <li><a href="/de/d2/">Cedeno D2</a></li>
               <li><a href="/de/d2/#how-it-works">So funktioniert D2</a></li>
-              <li><a href="/de/solutions/#direct-enquiry">Wirtschaftlichkeit</a></li>
+              <li><a href="/de/solutions/#estimator">Wirtschaftlichkeitsrechner</a></li>
+              <li><a href="/de/resources/">Ressourcen &amp; FAQ</a></li>
             </ul>
           </nav>
-          <nav class="footer-col" aria-label="L&ouml;sungen">
-            <h2>L&ouml;sungen</h2>
+          <nav class="footer-col" aria-label="Lösungen">
+            <h2>Lösungen</h2>
             <ul class="footer-col-list">
               <li><a href="/de/solutions/hotels-spa/">Hotels &amp; Spa</a></li>
               <li><a href="/de/solutions/fitness-recovery/">Fitness &amp; Recovery</a></li>
@@ -571,7 +606,7 @@
               <li><a href="/de/experience/">Live in Berlin &middot; THE Spa</a></li>
               <li><a href="/de/partner/">Partner werden</a></li>
               <li><a href="/de/why-us/">Unternehmen &amp; Support</a></li>
-              <li><a href="/de/contact/#fibo">FIBO K&ouml;ln &middot; Halle 1 &middot; 1D50-05</a></li>
+              <li><a href="/de/contact/?intent=fibo#enquiry">FIBO Köln &middot; 8.&ndash;11. April 2027 &middot; Halle 1 &middot; Stand <span class="nowrap">1D50-05</span></a></li>
             </ul>
           </nav>
         </div>
@@ -583,14 +618,14 @@
             <p class="footer-copy">&copy; 2026 Cedeno Technologies. Alle Rechte vorbehalten.</p>
           </div>
           <div class="legal-links">
-            <a href="/impressum.html">Impressum</a>
-            <a href="/privacy.html">Datenschutz</a>
-            <a href="/cookies.html">Cookie-Hinweise</a>
-            <a href="/terms.html">Nutzungsbedingungen</a>
+            <a href="/impressum.html?lang=de">Impressum</a>
+            <a href="/privacy.html?lang=de">Datenschutz</a>
+            <a href="/cookies.html?lang=de">Cookie-Hinweise</a>
+            <a href="/terms.html?lang=de">Nutzungsbedingungen</a>
           </div>
         </div>
       </div>
     </footer>
-    <script src="/script.js?v=20261210-c1" defer></script>
+    <script src="/script.js?v=20261213-w3" defer></script>
   </body>
 </html>

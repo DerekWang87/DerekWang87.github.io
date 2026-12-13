@@ -73,7 +73,7 @@
         { text: "Live in Berlin", href: "/de/experience/" },
         { text: "Partner werden", href: "/de/partner/" },
         { text: "Unternehmen & Support", href: "/de/why-us/" },
-        { text: "Demo anfragen", href: "/de/contact/#demo" }
+        { text: "Demo anfragen", href: "/de/contact/?intent=berlin-demo#enquiry" }
       ],
       followHeading: "Folgen Sie uns",
       copyright: "© 2026 Cedeno Technologies. Alle Rechte vorbehalten.",
@@ -86,8 +86,8 @@
             links: [
               { text: "Cedeno D2", href: "/de/d2/" },
               { text: "So funktioniert D2", href: "/de/d2/#how-it-works" },
-              { text: "Wirtschaftlichkeit", href: "/de/solutions/#direct-enquiry" },
-              { text: "Ressourcen & FAQs", href: "/de/resources/" }
+              { text: "Wirtschaftlichkeitsrechner", href: "/de/solutions/#estimator" },
+              { text: "Ressourcen & FAQ", href: "/de/resources/" }
             ]
           },
           {
@@ -105,15 +105,15 @@
               { text: "Live in Berlin · THE Spa", href: "/de/experience/" },
               { text: "Partner werden", href: "/de/partner/" },
               { text: "Unternehmen & Support", href: "/de/why-us/" },
-              { text: "FIBO Köln · 8.–11. Apr. 2027 · Halle 1 · 1D50-05", href: "/de/contact/#fibo" }
+              { text: "FIBO Köln · 8.–11. April 2027 · Halle 1 · Stand 1D50-05", href: "/de/contact/?intent=fibo#enquiry" }
             ]
           }
         ],
         legal: [
-          { text: "Impressum", href: "/impressum.html" },
-          { text: "Datenschutz", href: "/privacy.html" },
-          { text: "Cookie-Hinweise", href: "/cookies.html" },
-          { text: "Nutzungsbedingungen", href: "/terms.html" }
+          { text: "Impressum", href: "/impressum.html?lang=de" },
+          { text: "Datenschutz", href: "/privacy.html?lang=de" },
+          { text: "Cookie-Hinweise", href: "/cookies.html?lang=de" },
+          { text: "Nutzungsbedingungen", href: "/terms.html?lang=de" }
         ]
       }
     }

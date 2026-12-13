@@ -52,10 +52,16 @@ const navToggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector(".site-nav");
 const glow = document.querySelector(".cursor-glow");
 const langButtons = document.querySelectorAll(".lang-button");
+const langLinks = document.querySelectorAll("a.lang-link");
 const pathLangMatch = window.location.pathname.match(/^\/(en|de)(?:\/|$)/);
 let currentLang = pathLangMatch
   ? pathLangMatch[1]
-  : (document.documentElement.lang === "de" ? "de" : "en");
+  : ((document.documentElement.lang || "").toLowerCase().startsWith("de") ? "de" : "en");
+
+function isGermanPage() {
+  const htmlLang = (document.documentElement.lang || "").toLowerCase();
+  return htmlLang.startsWith("de") || /^\/de(?:\/|$)/.test(window.location.pathname) || currentLang === "de";
+}
 
 const dictionary = {
   en: {
@@ -86,18 +92,18 @@ const dictionary = {
       'Die Übermittlung konnte derzeit nicht bestätigt werden. Ihre Eingaben bleiben erhalten — bitte versuchen Sie es erneut oder schreiben Sie an <a href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a>.',
     validation: {
       nameRequired: "Bitte geben Sie Ihren Namen ein.",
-      emailRequired: "Bitte geben Sie Ihre E-Mail-Adresse ein.",
+      emailRequired: "Bitte geben Sie Ihre geschäftliche E-Mail-Adresse ein.",
       emailInvalid: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
       companyRequired: "Bitte geben Sie Ihr Unternehmen oder Ihre Organisation ein.",
       countryCityRequired: "Bitte geben Sie Land und Stadt ein.",
-      typeRequired: "Bitte wählen Sie eine Option aus.",
-      productRequired: "Bitte wählen Sie Ihr Anliegen aus."
+      typeRequired: "Bitte wählen Sie eine Organisations- oder Partnerart aus.",
+      productRequired: "Bitte wählen Sie Ihr Hauptanliegen aus."
     }
   }
 };
 
 function getUiCopy() {
-  const activeLang = document.documentElement.lang === "de" ? "de" : currentLang;
+  const activeLang = isGermanPage() ? "de" : "en";
   return dictionary[activeLang] || dictionary.en;
 }
 
@@ -230,11 +236,20 @@ if (!isLegalPage) {
       if (pathLangMatch) {
         const nextPath = window.location.pathname.replace(/^\/(en|de)(?=\/|$)/, `/${targetLang}`);
         if (nextPath !== window.location.pathname) {
-          window.location.href = nextPath + window.location.hash;
+          window.location.href = nextPath + window.location.search + window.location.hash;
           return;
         }
       }
       applyLanguage(targetLang, true);
+    });
+  });
+
+  langLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const targetLang = link.dataset.lang || (/^\/de(?:\/|$)/.test(link.pathname) ? "de" : "en");
+      try {
+        localStorage.setItem("cedeno-lang", targetLang);
+      } catch {}
     });
   });
 
@@ -246,29 +261,34 @@ if (!isLegalPage) {
   const interestSelect = document.querySelector('#lead-form select[name="product"]');
   const enquirySection = document.querySelector("#enquiry");
 
-  const intentToOption = {
-    "video-intro": "15-Min Video Walkthrough",
-    "berlin-demo": "Berlin Live Demo (THE Spa)",
-    demo: "Berlin Live Demo (THE Spa)",
-    fibo: "FIBO Meeting",
-    discuss: "Discuss a Venue Project",
-    estimator: "Business Case Estimate",
-    partner: "Partnership",
-    support: "Support"
+  const intentToOptions = {
+    "video-intro": ["15-Min Video Walkthrough", "15-Min.-Video-Walkthrough"],
+    "berlin-demo": ["Berlin Live Demo (THE Spa)", "Live-Demo Berlin (THE Spa)"],
+    demo: ["Berlin Live Demo (THE Spa)", "Live-Demo Berlin (THE Spa)"],
+    fibo: ["FIBO Meeting", "FIBO-Termin"],
+    discuss: ["Discuss a Venue Project", "Standortprojekt besprechen"],
+    estimator: ["Business Case Estimate", "Wirtschaftlichkeitsberechnung"],
+    partner: ["Partnership", "Partnerschaft"],
+    support: ["Support", "Bestandskunden-Support"]
   };
 
   function selectProductByIntent(rawIntent) {
     if (!interestSelect || !rawIntent) return false;
     const key = String(rawIntent).replace(/^#/, "").trim().toLowerCase();
-    const targetVal = intentToOption[key];
-    if (!targetVal) return false;
+    const candidates = intentToOptions[key];
+    if (!candidates) return false;
 
-    const opt = Array.from(interestSelect.options).find(
-      (o) =>
-        o.value === targetVal ||
-        o.textContent.trim() === targetVal ||
-        o.value.toLowerCase().includes(targetVal.toLowerCase())
-    );
+    const opt = Array.from(interestSelect.options).find((o) => {
+      if ((o.dataset.intentKey || "").toLowerCase() === key) return true;
+      const val = o.value.trim();
+      const txt = o.textContent.trim();
+      return candidates.some(
+        (targetVal) =>
+          val === targetVal ||
+          txt === targetVal ||
+          val.toLowerCase().includes(targetVal.toLowerCase())
+      );
+    });
     if (opt) {
       interestSelect.value = opt.value;
       interestSelect.dispatchEvent(new Event("change", { bubbles: true }));
@@ -370,48 +390,52 @@ if (!isLegalPage) {
   const hero = document.querySelector("[data-d2-hotspot-hero]");
   if (!hero) return;
 
-  const isDe = document.documentElement.lang === "de";
+  const isDe = isGermanPage();
   const effectors = isDe
     ? [
         {
           num: "01",
-          title: "Multiheat · Contoured Thermal Glide",
+          title: "Multiheat · Konturierte Kontaktwärme",
           badge: "★ Flaggschiff-Hauptaufsatz · I",
           zones: "Schultern · Oberer Rücken · Unterer Rücken · Bauch",
-          desc: "Konturgenaue Kontaktwärme und sanftes mechanisches Gleiten für Öl-Wellness-Rituale — vorkonfiguriert für gewerbliche Standorte in der EU ohne verpflichtende Strahlenschutz-Lizenzhürden.",
+          desc: "Konturierte Kontaktwärme und gleichmäßiges mechanisches Gleiten für Öl-Anwendungen — konfiguriert für europäische Gewerbestandorte ohne strahlenrechtliche Zulassungshürden.",
           img: "/assets/effectors/multiheat-head.png",
-          pills: ["Konturgenaue Kontaktwärme", "EU-Standardkonfiguration", "Für Öl-Rituale optimiert"],
-          cta: "Multiheat im Detail ansehen ↓"
+          pills: ["Konturierte Kontaktwärme", "EU-Standardkonfiguration", "Für Öl-Anwendungen"],
+          venues: "Hotels & Spa · Beauty & Longevity",
+          cta: "So funktioniert D2 ↓"
         },
         {
           num: "02",
           title: "Shockwave",
-          badge: "Tiefen-Recovery · II",
+          badge: "Kern-Recovery · II",
           zones: "Schultern · Oberer Rücken · Unterer Rücken",
-          desc: "Nicht-medizinische mechanische Perkussionsimpulse (kein medizinisches ESWT oder Ultraschall) — ideal nach dem Sport oder langen Bürotagen.",
+          desc: "Nicht-medizinische mechanische Perkussionsimpulse (keine medizinische ESWT oder Ultraschallanwendung) — ideal nach dem Training oder langen Bürotagen.",
           img: "/assets/effectors/shockwave-head.png",
-          pills: ["Mechanische Perkussion", "Entspannung nach dem Sport", "Vitalisierendes Gefühl"],
-          cta: "Shockwave im Detail ansehen ↓"
+          pills: ["Nicht-medizinische Perkussion", "Post-Workout-Recovery", "Über leichter Kleidung oder Tuch"],
+          venues: "Fitness & Recovery · Hotels & Spa",
+          cta: "So funktioniert D2 ↓"
         },
         {
           num: "03",
           title: "Acupoint",
           badge: "Präzisionsdruck · III",
           zones: "Schultern · Oberer Rücken · Unterer Rücken",
-          desc: "Den Fingerspitzen nachempfundener Druck, Kneten und Klopfen entlang jeder Rückenkontur.",
+          desc: "Den Fingerspitzen nachempfundener Druck, Kneten und myofasziales Ausstreichen entlang jeder Rückenkontur.",
           img: "/assets/effectors/acupoint-head.png",
-          pills: ["Löst Spannungen", "Mildert Alltagsbelastung", "Tiefe Entspannung"],
-          cta: "Acupoint im Detail ansehen ↓"
+          pills: ["Myofasziales Ausstreichen", "Mildert Alltagsbelastung", "Über Tuch oder mit Öl"],
+          venues: "Hotels & Spa · Physiotherapie Selbstzahler",
+          cta: "So funktioniert D2 ↓"
         },
         {
           num: "04",
-          title: "VitaCup · Cupping",
-          badge: "Spezial-Upgrade · IV",
+          title: "VitaCup · Schröpfen",
+          badge: "Spezial-Erweiterung · IV",
           zones: "Schultern · Oberer Rücken · Unterer Rücken",
-          desc: "Rhythmisches Unterdruck-Schröpfen und gezieltes Faszien-Gleiten mit sensorgesteuertem Ansaugen und Lösen. Hinweis: Vakuum-Anwendungen können vorübergehende Schröpfspuren hinterlassen.",
+          desc: "Rhythmisches Unterdruck-Schröpfen, myofasziales Ausstreichen und gezielte Faszien-Anwendung mit sensorgesteuertem Vakuum. Hinweis: Kann vorübergehende Schröpfmale (Cupping Marks) hinterlassen.",
           img: "/assets/effectors/vitacup-head.png",
-          pills: ["Sensorgesteuertes Vakuum", "Rhythmisches Gleiten", "Hinweis: temporäre Spuren möglich"],
-          cta: "VitaCup im Detail ansehen ↓"
+          pills: ["Sensorgesteuertes Vakuum", "Gezielte Faszien-Anwendung", "Schröpfmale möglich"],
+          venues: "Beauty & Longevity · Hotels & Spa",
+          cta: "So funktioniert D2 ↓"
         }
       ]
     : [
@@ -1062,52 +1086,76 @@ leadForm?.addEventListener("submit", async (event) => {
   syncUi();
 })();
 
-/* ── Wave 1 Unified Business Case Estimator (DACH Presets, Gross/Net VAT & Clipboard Copy) ── */
+/* ── Wave 1/3 Unified Business Case Estimator (EN + DE DACH Presets, Gross/Net VAT & Clipboard Copy) ── */
 (function initBusinessCaseEstimator() {
   const estimators = document.querySelectorAll("[data-business-estimator]");
   if (!estimators.length) return;
+
+  const isDe = isGermanPage();
 
   const VENUE_PRESETS = {
     "Hotels & Spa": {
       price: 49,
       sessions: 5,
       days: 28,
-      note: ""
+      note: { en: "", de: "" }
     },
     "Fitness & Recovery": {
       price: 25,
       sessions: 7,
       days: 28,
-      note: "Clubs commonly combine pay-per-session passes with a monthly Recovery membership add-on (e.g., €19–€39/member/month) alongside aggregator check-ins."
+      note: {
+        en: "Clubs commonly combine pay-per-session passes with a monthly Recovery membership add-on (e.g., €19–€39/member/month) alongside aggregator check-ins.",
+        de: "Studios kombinieren häufig Einzelsitzungen mit einem monatlichen Recovery-Mitgliedschafts-Add-on (z. B. 19–39 €/Mitglied/Monat) sowie Aggregator-Check-ins."
+      }
     },
     "Beauty & Longevity": {
       price: 60,
       sessions: 5,
       days: 25,
-      note: ""
+      note: { en: "", de: "" }
     },
     "Physiotherapy Self-Pay": {
       price: 42,
       sessions: 5,
       days: 21,
-      note: "Self-pay wellness sessions are billed separately as taxable wellness services (19% VAT), distinct from tax-exempt statutory physiotherapy under § 4 Nr. 14 UStG."
+      note: {
+        en: "Self-pay wellness sessions are billed separately as taxable wellness services (19% VAT), distinct from tax-exempt statutory physiotherapy under § 4 Nr. 14 UStG.",
+        de: "Selbstzahler-Wellnessanwendungen werden separat als steuerpflichtige Wellnessleistung (19 % MwSt.) abgerechnet — klar getrennt von steuerfreier Kassen-Physiotherapie nach § 4 Nr. 14 UStG."
+      }
+    },
+    "Physiotherapie Selbstzahler": {
+      price: 42,
+      sessions: 5,
+      days: 21,
+      note: {
+        en: "Self-pay wellness sessions are billed separately as taxable wellness services (19% VAT), distinct from tax-exempt statutory physiotherapy under § 4 Nr. 14 UStG.",
+        de: "Selbstzahler-Wellnessanwendungen werden separat als steuerpflichtige Wellnessleistung (19 % MwSt.) abgerechnet — klar getrennt von steuerfreier Kassen-Physiotherapie nach § 4 Nr. 14 UStG."
+      }
     }
   };
 
   const MODEL_NOTES = {
     "Direct Purchase":
       "Direct capital purchase with commissioning, onboarding and contractual European service SLA options.",
+    "Direktkauf":
+      "Direktkauf inklusive Inbetriebnahme, Team-Einweisung und vertraglichen europäischen Service-SLA-Optionen.",
     "Leasing / Financing (via local partner / third-party)":
       "Leasing or financing is arranged via independent local partners or third-party providers, subject to credit approval and local contract terms.",
+    "Leasing / Finanzierung (über lokale Partner / Drittanbieter)":
+      "Leasing oder Finanzierung erfolgt über unabhängige lokale Partner oder Drittanbieter, vorbehaltlich Bonitätsprüfung und lokaler Vertragsbedingungen.",
     "Partner / Project Model":
-      "Revenue-share or multi-site project rollout structures evaluated per venue group, site traffic and territory."
+      "Revenue-share or multi-site project rollout structures evaluated per venue group, site traffic and territory.",
+    "Partner- / Projektmodell":
+      "Umsatzbeteiligungs- oder Multi-Standort-Rollout-Modelle werden individuell nach Betreibergruppe, Standortfrequenz und Region geprüft."
   };
 
-  const DISCLAIMER_TEXT =
-    "Illustrative gross/net revenue model only — excludes equipment purchase or leasing costs, staff supervision, room rent, consumables, maintenance, insurance, taxes and downtime. Actual results depend on venue-specific occupancy and pricing. Non-binding illustration; not a commercial offer or a revenue, profit or ROI guarantee.";
+  const DISCLAIMER_TEXT = isDe
+    ? "Unverbindliche Brutto-/Netto-Umsatzmodellierung — ohne Berücksichtigung von Geräteanschaffungs- oder Leasingkosten, Personalbetreuung, Raummiete, Verbrauchsmaterialien, Wartung, Versicherung, Steuern und Ausfallzeiten. Tatsächliche Ergebnisse hängen von der standortspezifischen Auslastung und Preisgestaltung ab. Keine verbindliche Offerte und keine Umsatz-, Gewinn- oder ROI-Garantie."
+    : "Illustrative gross/net revenue model only — excludes equipment purchase or leasing costs, staff supervision, room rent, consumables, maintenance, insurance, taxes and downtime. Actual results depend on venue-specific occupancy and pricing. Non-binding illustration; not a commercial offer or a revenue, profit or ROI guarantee.";
 
   function formatEuro(val) {
-    return "€" + Math.round(val).toLocaleString("en-US");
+    return "€" + Math.round(val).toLocaleString(isDe ? "de-DE" : "en-US");
   }
 
   async function copyText(text) {
@@ -1168,12 +1216,13 @@ leadForm?.addEventListener("submit", async (event) => {
 
     function syncContextualNotes() {
       if (modelNoteEl && modelEl) {
-        const note = MODEL_NOTES[modelEl.value] || MODEL_NOTES["Direct Purchase"];
+        const fallbackKey = isDe ? "Direktkauf" : "Direct Purchase";
+        const note = MODEL_NOTES[modelEl.value] || MODEL_NOTES[fallbackKey];
         modelNoteEl.textContent = note;
       }
       if (venueNoteEl && venueEl) {
         const preset = VENUE_PRESETS[venueEl.value];
-        const text = preset?.note || "";
+        const text = preset?.note ? (isDe ? preset.note.de : preset.note.en) : "";
         venueNoteEl.textContent = text;
         venueNoteEl.hidden = !text;
       }
@@ -1199,7 +1248,7 @@ leadForm?.addEventListener("submit", async (event) => {
         sessions,
         days,
         units,
-        model: modelEl?.value || "Direct Purchase",
+        model: modelEl?.value || (isDe ? "Direktkauf" : "Direct Purchase"),
         monthlyGross: Math.round(monthlyGross),
         monthlyNet: Math.round(monthlyNet),
         annualNet: Math.round(annualNet),
@@ -1210,9 +1259,9 @@ leadForm?.addEventListener("submit", async (event) => {
     function syncSliderVisuals() {
       const sliderPairs = [
         { el: priceEl, out: root.querySelector('[data-slider-val="est_price"]'), fmt: (v) => `€${v}` },
-        { el: sessionsEl, out: root.querySelector('[data-slider-val="est_sessions"]'), fmt: (v) => `${v} / day` },
-        { el: daysEl, out: root.querySelector('[data-slider-val="est_days"]'), fmt: (v) => `${v} days` },
-        { el: unitsEl, out: root.querySelector('[data-slider-val="est_units"]'), fmt: (v) => `${v} ${Number(v) === 1 ? "unit" : "units"}` }
+        { el: sessionsEl, out: root.querySelector('[data-slider-val="est_sessions"]'), fmt: (v) => isDe ? `${v} / Tag` : `${v} / day` },
+        { el: daysEl, out: root.querySelector('[data-slider-val="est_days"]'), fmt: (v) => isDe ? `${v} Tage` : `${v} days` },
+        { el: unitsEl, out: root.querySelector('[data-slider-val="est_units"]'), fmt: (v) => isDe ? `${v} ${Number(v) === 1 ? "System" : "Systeme"}` : `${v} ${Number(v) === 1 ? "unit" : "units"}` }
       ];
       sliderPairs.forEach(({ el, out, fmt }) => {
         if (!el) return;
@@ -1257,32 +1306,53 @@ leadForm?.addEventListener("submit", async (event) => {
 
     copyBtn?.addEventListener("click", async () => {
       const s = getSnapshot();
-      const summary = [
-        "Cedeno D2 — Illustrative Business Case Summary",
-        `Venue Type: ${s.venue}`,
-        `Preferred Commercial Model: ${s.model}`,
-        `Inputs: €${s.price} gross/session | ${s.sessions} sessions/day | ${s.days} operating days/month | ${s.units} ${s.units === 1 ? "unit" : "units"}`,
-        `Monthly Gross (incl. 19% VAT): ${formatEuro(s.monthlyGross)}`,
-        `Est. Monthly Net (excl. VAT): ${formatEuro(s.monthlyNet)}`,
-        `Annual Net Potential: ${formatEuro(s.annualNet)}`,
-        `Indicative Utilisation (vs. 14/day): ${s.utilisation}%`,
-        "",
-        `Disclaimer: ${DISCLAIMER_TEXT}`
-      ].join("\n");
+      const summary = isDe
+        ? [
+            "Cedeno D2 — Unverbindliche Wirtschaftlichkeitsübersicht",
+            `Standorttyp: ${s.venue}`,
+            `Bevorzugtes Geschäftsmodell: ${s.model}`,
+            `Annahmen: €${s.price} Brutto/Sitzung | ${s.sessions} Sitzungen/Tag | ${s.days} Betriebstage/Monat | ${s.units} ${s.units === 1 ? "System" : "Systeme"}`,
+            `Monatl. Brutto (inkl. 19 % MwSt.): ${formatEuro(s.monthlyGross)}`,
+            `Gesch. Monatl. Netto (exkl. MwSt.): ${formatEuro(s.monthlyNet)}`,
+            `Jährl. Nettopotenzial: ${formatEuro(s.annualNet)}`,
+            `Indikative Auslastung (Basis 14/Tag): ${s.utilisation}%`,
+            "",
+            `Hinweis: ${DISCLAIMER_TEXT}`
+          ].join("\n")
+        : [
+            "Cedeno D2 — Illustrative Business Case Summary",
+            `Venue Type: ${s.venue}`,
+            `Preferred Commercial Model: ${s.model}`,
+            `Inputs: €${s.price} gross/session | ${s.sessions} sessions/day | ${s.days} operating days/month | ${s.units} ${s.units === 1 ? "unit" : "units"}`,
+            `Monthly Gross (incl. 19% VAT): ${formatEuro(s.monthlyGross)}`,
+            `Est. Monthly Net (excl. VAT): ${formatEuro(s.monthlyNet)}`,
+            `Annual Net Potential: ${formatEuro(s.annualNet)}`,
+            `Indicative Utilisation (vs. 14/day): ${s.utilisation}%`,
+            "",
+            `Disclaimer: ${DISCLAIMER_TEXT}`
+          ].join("\n");
 
       try {
         await copyText(summary);
         const origText = copyBtn.dataset.origLabel || copyBtn.textContent;
         copyBtn.dataset.origLabel = origText;
-        copyBtn.textContent = "Summary copied";
-        if (copyStatusEl) copyStatusEl.textContent = "Estimate summary copied to clipboard.";
+        copyBtn.textContent = isDe ? "Zusammenfassung kopiert" : "Summary copied";
+        if (copyStatusEl) {
+          copyStatusEl.textContent = isDe
+            ? "Berechnungsübersicht in die Zwischenablage kopiert."
+            : "Estimate summary copied to clipboard.";
+        }
         window.clearTimeout(copyBtn._copyTimer);
         copyBtn._copyTimer = window.setTimeout(() => {
           copyBtn.textContent = origText;
           if (copyStatusEl) copyStatusEl.textContent = "";
         }, 2600);
       } catch {
-        if (copyStatusEl) copyStatusEl.textContent = "Unable to access clipboard — please copy values manually.";
+        if (copyStatusEl) {
+          copyStatusEl.textContent = isDe
+            ? "Zwischenablage nicht verfügbar — bitte Werte manuell kopieren."
+            : "Unable to access clipboard — please copy values manually.";
+        }
       }
     });
 
@@ -1315,7 +1385,7 @@ leadForm?.addEventListener("submit", async (event) => {
         {
           ...raw,
           type: snap.venue,
-          product: "Business Case Estimate"
+          product: isDe ? "Wirtschaftlichkeitsberechnung" : "Business Case Estimate"
         },
         {
           formKind: "estimator",
@@ -1363,7 +1433,7 @@ leadForm?.addEventListener("submit", async (event) => {
         if (btn) {
           btn.disabled = false;
           btn.classList.remove("is-submitting");
-          btn.textContent = stage2Form.dataset.submitLabel || "Discuss this estimate";
+          btn.textContent = stage2Form.dataset.submitLabel || (isDe ? "Berechnung besprechen" : "Discuss this estimate");
         }
       }
     });
@@ -1398,7 +1468,7 @@ leadForm?.addEventListener("submit", async (event) => {
         }
         const orig = btn.dataset.origLabel || btn.textContent;
         btn.dataset.origLabel = orig;
-        btn.textContent = "Link copied";
+        btn.textContent = isGermanPage() ? "Link kopiert" : "Link copied";
         window.clearTimeout(btn._copyTimer);
         btn._copyTimer = window.setTimeout(() => {
           btn.textContent = orig;

@@ -3,20 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kontakt | Demo anfragen oder Partner werden | Cedeno</title>
-    <meta name="description" content="D2-Demo am eigenen Standort oder in Berlin anfragen, Vertriebspartner werden oder den Service erreichen." />
-    <meta name="robots" content="noindex, nofollow" />
+    <title>Kontakt | Standort besprechen, Demo anfragen oder Partner werden | Cedeno</title>
+    <meta name="description" content="Vereinbaren Sie einen 15-minütigen Video-Walkthrough, buchen Sie eine Live-Demo im THE Spa Berlin, treffen Sie Cedeno auf der FIBO Köln oder sprechen Sie über Partnerschaften." />
+    <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://cedeno-tech.de/de/contact/" />
     <link rel="alternate" hreflang="en" href="https://cedeno-tech.de/en/contact/" />
     <link rel="alternate" hreflang="de" href="https://cedeno-tech.de/de/contact/" />
     <link rel="alternate" hreflang="x-default" href="https://cedeno-tech.de/en/contact/" />
-    <meta property="og:title" content="Kontakt | Demo anfragen oder Partner werden | Cedeno" />
-    <meta property="og:description" content="D2-Demo am eigenen Standort oder in Berlin anfragen, Vertriebspartner werden oder den Service erreichen." />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:site_name" content="Cedeno Technologies" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cedeno-tech.de/de/contact/" />
+    <meta property="og:title" content="Kontakt | Standort besprechen, Demo anfragen oder Partner werden | Cedeno" />
+    <meta property="og:description" content="Vereinbaren Sie einen 15-minütigen Video-Walkthrough, buchen Sie eine Live-Demo im THE Spa Berlin, treffen Sie Cedeno auf der FIBO Köln oder sprechen Sie über Partnerschaften." />
     <meta property="og:image" content="https://cedeno-tech.de/assets/hero-d2-session.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/styles.css?v=20261210-c1" />
+    <link rel="stylesheet" href="/styles.css?v=20261213-w3" />
   </head>
   <body>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -32,7 +36,7 @@
         <a href="/de/experience/">Live in Berlin</a>
         <a href="/de/partner/">Partner werden</a>
         <a href="/de/why-us/">Unternehmen &amp; Support</a>
-        <a href="/de/contact/#demo" class="nav-cta">Demo anfragen</a>
+        <a href="/de/contact/?intent=berlin-demo#enquiry" class="nav-cta">Demo anfragen</a>
       </nav>
       <div class="language-switch" aria-label="Sprachauswahl">
         <button type="button" class="lang-button" data-lang="en" aria-pressed="false">EN</button>
@@ -40,86 +44,144 @@
       </div>
     </header>
     <main class="subpage">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/de/">Startseite</a><span>Kontakt</span></nav>
-      <section class="page-hero page-hero-oneline">
+      <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="/de/">Startseite</a><span>Kontakt</span></nav>
+      <section class="page-hero page-hero-wide">
         <p class="eyebrow">Kontakt</p>
-        <h1>Demo buchen oder ROI-Paket laden.</h1>
-        <p class="page-lede">Treffen Sie uns in Berlin, auf der FIBO oder bei Ihnen vor Ort.</p>
+        <h1>Gespräch starten.</h1>
+        <p class="page-lede">Buchen Sie einen 15-minütigen Video-Walkthrough, eine Live-Demo in Berlin, einen FIBO-Termin oder ein Partnergespräch.</p>
       </section>
 
-      <div class="route-grid">
-        <section class="route-card" id="demo">
-          <span id="fibo" class="sr-anchor" aria-hidden="true"></span>
-          <p class="eyebrow">Live-Demo</p>
-          <h2>Berlin &middot; FIBO &middot; Vor Ort</h2>
-          <p>Erleben Sie den Cedeno D2 live.</p>
-          <a class="button primary" href="#enquiry" onclick="window.location.hash='demo'">Demo anfragen</a>
-        </section>
-        <section class="route-card" id="brochure">
-          <p class="eyebrow">Betreiber-Paket</p>
-          <h2>Broschüre &amp; ROI-Blatt</h2>
-          <p>Produkteinführung und Amortisationsrechnung.</p>
-          <a class="button secondary" href="#enquiry" onclick="window.location.hash='brochure'">Paket anfordern</a>
-        </section>
-        <section class="route-card" id="partner">
-          <p class="eyebrow">Vertrieb</p>
-          <h2>DACH-Partnerschaft</h2>
-          <p>Gebietsschutz, Margenstruktur und deutsche Schulung.</p>
-          <a class="button secondary" href="#enquiry" onclick="window.location.hash='partner'">Partner werden</a>
+      <div class="contact-flow">
+        <div class="route-grid">
+          <section class="route-card" id="discuss">
+            <p class="eyebrow">01 &middot; Standortbetreiber</p>
+            <h2>Ihren Standort besprechen</h2>
+            <p>Hotels, Spas, Fitnessclubs, Ästhetik- &amp; Longevity-Studios sowie nicht-medizinische Selbstzahler-Standorte.</p>
+            <a class="button primary" href="?intent=discuss#enquiry" data-intent="discuss">Standort besprechen</a>
+          </section>
+          <section class="route-card" id="demo">
+            <span id="fibo" class="sr-anchor" aria-hidden="true"></span>
+            <p class="eyebrow">02 &middot; Live- &amp; Video-Demos</p>
+            <h2>Demo anfragen</h2>
+            <p>15-Min.-Video-Walkthrough, Live-Demo im THE Spa Berlin oder FIBO Köln &middot; 8.&ndash;11. April 2027 &middot; Halle 1 &middot; Stand <span class="nowrap">1D50-05</span>.</p>
+            <div class="route-card-actions">
+              <a class="button secondary" href="?intent=video-intro#enquiry" data-intent="video-intro">15-Min.-Video-Intro</a>
+              <a class="button secondary" href="?intent=berlin-demo#enquiry" data-intent="berlin-demo">Live-Demo Berlin</a>
+              <a class="button secondary" href="?intent=fibo#enquiry" data-intent="fibo">FIBO-Termin</a>
+            </div>
+          </section>
+          <section class="route-card" id="partner">
+            <p class="eyebrow">03 &middot; Europäische Vertriebskanäle</p>
+            <h2>Partner werden</h2>
+            <p>Handelsvertreter, Distributoren, Fachhändler und Projektpartner.</p>
+            <a class="button secondary" href="/de/partner/">Partnerseite öffnen</a>
+          </section>
+          <section class="route-card" id="support">
+            <p class="eyebrow">04 &middot; Vertragspartner</p>
+            <h2>Bestandskunden-Support</h2>
+            <p>Dedizierte technische Support-Koordination für aktive Cedeno-Standorte (getrennt von Erstanfragen).</p>
+            <a class="button secondary" href="?intent=support#enquiry" data-intent="support">Support kontaktieren</a>
+          </section>
+        </div>
+
+        <section class="page-section" id="enquiry">
+          <div class="section-head">
+            <p class="eyebrow">Anfrageformular</p>
+            <h2>Teilen Sie uns kurz Ihr Anliegen mit.</h2>
+            <p class="section-lede">Unser europäisches Team meldet sich direkt bei Ihnen.</p>
+          </div>
+          <div class="contact-bespoke-grid">
+            <aside class="contact-bespoke-aside" aria-label="Berliner Referenz und FIBO-Messestand">
+              <div class="contact-aside-media">
+                <img src="/assets/berlin/berlin-thespa-main.jpg" alt="Cedeno D2 im laufenden Betrieb im THE Spa Berlin" loading="lazy" />
+                <span class="contact-aside-badge"><span class="berlin-live-dot" aria-hidden="true"></span>Live in Berlin &middot; THE Spa</span>
+              </div>
+              <div class="contact-aside-body">
+                <h3>Sprechen Sie direkt mit unserem europäischen Team.</h3>
+                <p>Besprechen Sie Ihr Raumlayout und modulare Endeffektor-Optionen oder reservieren Sie eine persönliche Vorführung in Berlin oder auf der FIBO Köln.</p>
+                <ul class="contact-aside-points">
+                  <li><small>Berliner Referenz</small><span>THE Spa &middot; Radisson Collection Hotel</span></li>
+                  <li><small>Kommende Messe</small><span>FIBO Köln &middot; 8.&ndash;11. April 2027 &middot; Halle 1 &middot; Stand <span class="nowrap">1D50-05</span></span></li>
+                  <li><small>Direkter Kontakt</small><a class="footer-contact" href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a></li>
+                </ul>
+              </div>
+            </aside>
+            <form class="quote-form lead-form" id="lead-form" data-form-kind="contact" data-submit-label="Anfrage senden" novalidate>
+              <label>Name *<input type="text" name="name" autocomplete="name" placeholder="Vor- und Nachname" required /></label>
+              <label>Geschäftliche E-Mail *<input type="email" name="email" autocomplete="email" placeholder="name@unternehmen.de" required /></label>
+              <label>Unternehmen oder Organisation *<input type="text" name="company" autocomplete="organization" placeholder="Unternehmens- oder Standortname" required /></label>
+              <label>Land und Stadt *<input type="text" name="country_city" placeholder="z. B. Berlin, Deutschland" required /></label>
+              <label>Organisationsart *
+                <select name="type" required>
+                  <option value="">Bitte wählen</option>
+                  <option value="Hotels &amp; Spa">Hotels &amp; Spa</option>
+                  <option value="Fitness &amp; Recovery">Fitness &amp; Recovery</option>
+                  <option value="Beauty &amp; Longevity">Beauty &amp; Longevity</option>
+                  <option value="Physiotherapie Selbstzahler">Physiotherapie Selbstzahler</option>
+                  <option value="Handelsvertreter / Freier Vertriebspartner">Handelsvertreter / Freier Vertriebspartner</option>
+                  <option value="Distributor / Fachhändler">Distributor / Fachhändler</option>
+                  <option value="Lösungs- / Projektpartner">Lösungs- / Projektpartner</option>
+                  <option value="Bestandskunde">Bestandskunde</option>
+                  <option value="Sonstiges">Sonstiges</option>
+                </select>
+              </label>
+              <label>Hauptanliegen *
+                <select name="product" required>
+                  <option value="15-Min.-Video-Walkthrough" data-intent-key="video-intro">15-Min.-Video-Walkthrough</option>
+                  <option value="Live-Demo Berlin (THE Spa)" data-intent-key="berlin-demo">Live-Demo Berlin (THE Spa)</option>
+                  <option value="Standortprojekt besprechen" data-intent-key="discuss">Standortprojekt besprechen</option>
+                  <option value="FIBO-Termin" data-intent-key="fibo">FIBO-Termin</option>
+                  <option value="Wirtschaftlichkeitsberechnung" data-intent-key="estimator">Wirtschaftlichkeitsberechnung</option>
+                  <option value="Partnerschaft" data-intent-key="partner">Partnerschaft</option>
+                  <option value="Bestandskunden-Support" data-intent-key="support">Bestandskunden-Support</option>
+                </select>
+              </label>
+              <label>Website oder Telefon (optional)<input type="text" name="phone" placeholder="https://unternehmen.de oder +49..." /></label>
+              <label class="full">Kurze Nachricht (optional)<textarea name="message" rows="4" placeholder="Standorttyp, Stadt, Fragen oder gewünschter nächster Schritt."></textarea></label>
+              <label class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+              <button class="button primary full" type="submit">Anfrage senden</button>
+              <p class="form-micro-note">15-Min.-Walkthrough &middot; Live aus Berlin &middot; DACH+-Team &middot; Unverbindlich</p>
+              <p class="form-status" role="status" aria-live="polite"></p>
+              <p class="form-note" id="form-note">Ihre Anfrage wird über unsere EU-/US-Cloud-Dienstleister sowie unseren Hauptsitz in China ausschließlich zur Bearbeitung Ihres Anliegens verarbeitet (Art. 6 Abs. 1 lit. b/f DSGVO). Sie können jederzeit über <a href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a> widersprechen oder Löschung verlangen. Details: <a href="/privacy.html?lang=de">Datenschutzerklärung</a>. <strong>Bitte übermitteln Sie über dieses Formular keine medizinischen Unterlagen oder sensiblen Gesundheitsdaten.</strong></p>
+            </form>
+          </div>
         </section>
       </div>
 
-      <section class="page-section" id="enquiry">
-        <div class="section-head">
-          <p class="eyebrow">Anfrage</p>
-          <h2>Schildern Sie uns Ihr Vorhaben.</h2>
-          <p class="section-lede">Fünf Felder. Sofortiger Zugriff auf die technischen Unterlagen sowie persönliche Rückmeldung innerhalb eines Werktags.</p>
+      <section class="page-section" aria-label="Link zum Wirtschaftlichkeitsrechner">
+        <div class="cta-band">
+        <svg class="cta-contours" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false">
+          <g stroke="#7de3d2" stroke-opacity="0.11" stroke-width="1">
+            <path d="M-80 265C110 198 250 108 455 128C650 147 765 256 975 212C1105 184 1190 120 1285 96" />
+            <path d="M-70 232C125 162 275 82 475 104C668 125 780 226 985 184C1110 158 1195 95 1285 72" />
+            <path d="M-60 196C140 128 298 58 492 80C686 102 798 196 996 154C1118 128 1202 72 1285 48" />
+            <path d="M-50 158C155 94 318 34 510 56C704 78 815 165 1008 124C1125 99 1208 48 1285 24" />
+          </g>
+          <g stroke="#e2c482" stroke-opacity="0.09" stroke-width="0.9">
+            <path d="M-90 296C105 232 238 142 442 158C635 173 754 282 965 240C1098 214 1188 150 1285 126" />
+            <path d="M-40 122C168 62 340 12 528 34C720 56 832 136 1020 96C1132 72 1212 24 1285 4" />
+          </g>
+        </svg>
+          <div>
+            <h2>Zahlen vorab durchrechnen?</h2>
+            <p>Modellieren Sie monatliche Brutto-/Nettoumsätze und Auslastung vor unserem Gespräch.</p>
+          </div>
+          <div class="cta-action-col">
+            <div class="cta-actions">
+              <a class="button primary" href="/de/solutions/#estimator">Wirtschaftlichkeitsrechner öffnen</a>
+              <a class="button secondary" href="mailto:info@cedeno-tech.de">E-Mail an info@cedeno-tech.de</a>
+            </div>
+            <p class="cta-micro-note">15-Min.-Walkthrough &middot; Live aus Berlin &middot; DACH+-Team &middot; Unverbindlich</p>
+          </div>
         </div>
-        <form class="quote-form lead-form" id="lead-form" novalidate>
-          <label>Name<input type="text" name="name" autocomplete="name" placeholder="Ihr Name" required /></label>
-          <label>E-Mail<input type="email" name="email" autocomplete="email" placeholder="name@firma.de" required /></label>
-          <label>Ich bin
-            <select name="type" required>
-              <option value="">Bitte wählen</option>
-              <option>Fitness- oder Recovery-Studio</option>
-              <option>Hotel oder Resort</option>
-              <option>Beauty Salon oder Spa</option>
-              <option>Corporate Wellness</option>
-              <option>Distributor / Fachhändler</option>
-              <option>Sonstiges</option>
-            </select>
-          </label>
-          <label>Interesse
-            <select name="product">
-              <option>Demo in Berlin / FIBO / vor Ort buchen</option>
-              <option>Broschüre &amp; ROI-Blatt herunterladen</option>
-              <option>Vertriebspartnerschaft</option>
-            </select>
-          </label>
-          <label class="full">Nachricht<textarea name="message" rows="4" placeholder="Branche, Stadt, Wunschtermin in Berlin / auf der FIBO / vor Ort oder Fragen."></textarea></label>
-          <label class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
-          <button class="button primary full" type="submit">Anfrage absenden</button>
-          <p class="form-note" id="form-note">Wir verwenden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage. Siehe <a href="/privacy.html">Datenschutzerklärung</a>.</p>
-        </form>
       </section>
     </main>
-    <section class="cookie-consent" id="data-protection" aria-label="Technisch notwendige Speicherung">
-      <div class="consent-shell">
-        <div class="consent-copy">
-          <h2>Technisch notwendige Speicherung</h2>
-          <p>Diese Website nutzt ausschließlich technisch notwendige lokale Speicherung (Sprachauswahl und Speichern dieses Hinweises). Wir setzen keine Analyse- oder Tracking-Cookies ein. Details finden Sie in unseren <a href="/cookies.html">Cookie-Hinweisen</a> und der <a href="/privacy.html">Datenschutzerklärung</a>.</p>
-        </div>
-        <div class="consent-actions">
-          <button type="button" class="button consent-confirm" data-consent-action="necessary">Verstanden</button>
-        </div>
-      </div>
-    </section>
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-matrix">
           <div class="footer-brand-col">
             <a class="footer-brand-title" href="/de/">Cedeno Technologies</a>
-            <p class="footer-brand-tagline">Robotische Recovery-Systeme f&uuml;r professionelle Betreiber in Europa.</p>
+            <p class="footer-brand-tagline">Robotische Recovery-Systeme für professionelle Betreiber in Europa.</p>
             <div class="footer-coords">
               <a class="footer-contact" href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a>
               <span class="footer-location"><span class="footer-location-dot" aria-hidden="true"></span>Berlin &middot; DACH+</span>
@@ -148,11 +210,12 @@
             <ul class="footer-col-list">
               <li><a href="/de/d2/">Cedeno D2</a></li>
               <li><a href="/de/d2/#how-it-works">So funktioniert D2</a></li>
-              <li><a href="/de/solutions/#direct-enquiry">Wirtschaftlichkeit</a></li>
+              <li><a href="/de/solutions/#estimator">Wirtschaftlichkeitsrechner</a></li>
+              <li><a href="/de/resources/">Ressourcen &amp; FAQ</a></li>
             </ul>
           </nav>
-          <nav class="footer-col" aria-label="L&ouml;sungen">
-            <h2>L&ouml;sungen</h2>
+          <nav class="footer-col" aria-label="Lösungen">
+            <h2>Lösungen</h2>
             <ul class="footer-col-list">
               <li><a href="/de/solutions/hotels-spa/">Hotels &amp; Spa</a></li>
               <li><a href="/de/solutions/fitness-recovery/">Fitness &amp; Recovery</a></li>
@@ -166,7 +229,7 @@
               <li><a href="/de/experience/">Live in Berlin &middot; THE Spa</a></li>
               <li><a href="/de/partner/">Partner werden</a></li>
               <li><a href="/de/why-us/">Unternehmen &amp; Support</a></li>
-              <li><a href="/de/contact/#fibo">FIBO K&ouml;ln &middot; Halle 1 &middot; 1D50-05</a></li>
+              <li><a href="/de/contact/?intent=fibo#enquiry">FIBO Köln &middot; 8.&ndash;11. April 2027 &middot; Halle 1 &middot; Stand <span class="nowrap">1D50-05</span></a></li>
             </ul>
           </nav>
         </div>
@@ -178,15 +241,15 @@
             <p class="footer-copy">&copy; 2026 Cedeno Technologies. Alle Rechte vorbehalten.</p>
           </div>
           <div class="legal-links">
-            <a href="/impressum.html">Impressum</a>
-            <a href="/privacy.html">Datenschutz</a>
-            <a href="/cookies.html">Cookie-Hinweise</a>
-            <a href="/terms.html">Nutzungsbedingungen</a>
+            <a href="/impressum.html?lang=de">Impressum</a>
+            <a href="/privacy.html?lang=de">Datenschutz</a>
+            <a href="/cookies.html?lang=de">Cookie-Hinweise</a>
+            <a href="/terms.html?lang=de">Nutzungsbedingungen</a>
           </div>
         </div>
       </div>
     </footer>
-    <script src="/lead-capture.js?v=20261207-1" defer></script>
-    <script src="/script.js?v=20261210-c1" defer></script>
+    <script src="/lead-capture.js?v=20261213-w3" defer></script>
+    <script src="/script.js?v=20261213-w3" defer></script>
   </body>
 </html>
