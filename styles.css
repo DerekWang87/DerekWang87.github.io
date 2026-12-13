@@ -3671,34 +3671,115 @@ textarea:focus-visible {
   }
 }
 
-/* ── Homepage D2 Showcase Video (Full-Bleed Immersive Cinema Width) ── */
+/* ── Homepage D2 Showcase Video (Editorial 16:9 Cinema Stage) ── */
 .home-video-showcase {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100%;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 0;
 }
 
+.home-video-showcase-shell {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.8vw, 32px);
+  padding: clamp(22px, 3vw, 38px);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(22, 49, 42, 0.88) 0%, rgba(13, 30, 25, 0.95) 100%);
+  border: 1px solid rgba(247, 245, 240, 0.08);
+  border-top: 1px solid rgba(226, 196, 130, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.14), 0 28px 64px rgba(0, 0, 0, 0.38);
+}
+
+.home-video-showcase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+.home-video-showcase-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 720px;
+}
+
+.home-video-showcase-copy h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 2.9vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.home-video-showcase-copy h2 em {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.home-video-showcase-copy .section-lede {
+  margin: 0;
+}
+
 .home-video-frame {
   position: relative;
   width: 100%;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  border-left: 0;
-  border-right: 0;
+  border: 1px solid rgba(226, 196, 130, 0.24);
   background: #050c0b;
-  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.54);
   overflow: hidden;
-  border-radius: 0;
+  border-radius: 8px;
 }
 
 .home-video-frame video {
   display: block;
   width: 100%;
-  aspect-ratio: 1920 / 860;
-  object-fit: contain;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   background: #050c0b;
+}
+
+.home-video-showcase-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(247, 245, 240, 0.08);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.home-video-showcase-meta span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.home-video-showcase-meta strong {
+  color: var(--gold-lt);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 900px) {
+  .home-video-showcase-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .home-video-showcase-shell {
+    padding: 18px;
+  }
+
+  .home-video-showcase-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .video-sound-toggle {
@@ -6527,10 +6608,10 @@ h1, h2, h3, h4,
   padding-right: 0;
 }
 
-/* 3. Full-Bleed Showcase Video — 100vw Cinema Canvas */
+/* 3. Editorial Product Film Showcase — Aligned to 1320px Grid */
 .airy-home > .home-video-showcase {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100%;
+  margin-left: 0;
 }
 
 .airy-home .video-sound-toggle {
@@ -9115,7 +9196,7 @@ body:has(.subpage) .d2-hotspot-node.is-active .d2-hotspot-label {
   aspect-ratio: 16 / 9;
   max-height: 540px;
   object-fit: cover;
-  object-position: 50% 66%;
+  object-position: center;
 }
 
 .berlin-villa-overlay-card {

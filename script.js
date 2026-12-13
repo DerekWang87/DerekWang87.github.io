@@ -1042,11 +1042,11 @@ leadForm?.addEventListener("submit", async (event) => {
   scheduleTick();
 })();
 
-/* ── Phase 2: Hero Ambient Video Pause/Play & Slow-Network Fallback ── */
+/* ── Phase 2 / Wave 3: Responsive Hero Ambient Video (Desktop/Mobile) & Pause/Play ── */
 (function initHeroAmbientVideoControls() {
   const video = document.querySelector(".cinema-hero-video");
   const toggleBtn = document.querySelector("[data-hero-video-toggle]");
-  if (!video || !toggleBtn) return;
+  if (!video) return;
 
   const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -1054,7 +1054,20 @@ leadForm?.addEventListener("submit", async (event) => {
     conn && (conn.saveData || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g")
   );
 
+  const desktopSrc = video.getAttribute("data-src-desktop");
+  const mobileSrc = video.getAttribute("data-src-mobile");
+  const isMobileViewport = Boolean(window.matchMedia && window.matchMedia("(max-width: 720px)").matches);
+  const chosenSrc = isMobileViewport && mobileSrc ? mobileSrc : (desktopSrc || mobileSrc);
+
+  function ensureHeroSrcLoaded() {
+    if (!chosenSrc) return;
+    if (video.getAttribute("src") === chosenSrc) return;
+    video.src = chosenSrc;
+    video.load();
+  }
+
   function syncUi() {
+    if (!toggleBtn) return;
     const isPaused = video.paused;
     const isDe = document.documentElement.lang === "de";
     toggleBtn.setAttribute("aria-pressed", String(isPaused));
@@ -1071,19 +1084,68 @@ leadForm?.addEventListener("submit", async (event) => {
   if (prefersReduced || slowOrSaveData) {
     video.pause();
     video.removeAttribute("autoplay");
+    video.preload = "none";
+  } else {
+    ensureHeroSrcLoaded();
+    video.play().catch(() => {});
   }
 
-  toggleBtn.addEventListener("click", () => {
-    if (video.paused) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  });
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      if (video.paused) {
+        ensureHeroSrcLoaded();
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }
 
   video.addEventListener("play", syncUi);
   video.addEventListener("pause", syncUi);
   syncUi();
+})();
+
+/* ── Wave 3: Lazy-Load Product Showcase Video via IntersectionObserver + Click Fallback ── */
+(function initLazyShowcaseVideos() {
+  const lazyVideos = document.querySelectorAll("video[data-lazy-video-src]");
+  if (!lazyVideos.length) return;
+
+  function attachVideoSrc(video, autoPlay) {
+    const src = video.getAttribute("data-lazy-video-src");
+    if (!src) return;
+    if (!video.getAttribute("src")) {
+      video.preload = "metadata";
+      video.src = src;
+      video.load();
+      video.dataset.lazyVideoLoaded = "true";
+    }
+    if (autoPlay) {
+      video.play().catch(() => {});
+    }
+  }
+
+  lazyVideos.forEach((video) => {
+    video.addEventListener("click", () => {
+      if (!video.getAttribute("src")) {
+        attachVideoSrc(video, true);
+      }
+    });
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          attachVideoSrc(entry.target, false);
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "300px 0px" }
+    );
+    lazyVideos.forEach((video) => observer.observe(video));
+  }
 })();
 
 /* ── Wave 1/3 Unified Business Case Estimator (EN + DE DACH Presets, Gross/Net VAT & Clipboard Copy) ── */
