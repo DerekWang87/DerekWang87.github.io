@@ -9838,3 +9838,421 @@ html[lang="de"] h2 {
   max-width: none;
   text-wrap: pretty;
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   Wave 1 — Utility, Contrast, B2B Components & Mobile (390x844) Fixes
+   ══════════════════════════════════════════════════════════════════ */
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Breadcrumb contrast upgrade */
+.crumbs {
+  color: rgba(247, 245, 240, 0.72);
+}
+
+.crumbs a {
+  color: rgba(247, 245, 240, 0.72);
+}
+
+.crumbs a:hover,
+.crumbs a:focus-visible,
+.crumbs span:last-child {
+  color: rgba(247, 245, 240, 0.95);
+}
+
+.crumbs > *:not(:last-child)::after {
+  color: rgba(247, 245, 240, 0.45);
+}
+
+/* Dedicated form submission status (never overwrites #form-note) */
+.form-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  border-radius: 5px;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status[data-state="pending"] {
+  padding: 10px 14px;
+  background: rgba(226, 196, 130, 0.10);
+  border: 1px solid rgba(226, 196, 130, 0.30);
+  color: var(--gold-lt);
+}
+
+.form-status[data-state="success"] {
+  padding: 10px 14px;
+  background: rgba(125, 227, 210, 0.12);
+  border: 1px solid rgba(125, 227, 210, 0.38);
+  color: #b7f5e9;
+}
+
+.form-status[data-state="error"] {
+  padding: 10px 14px;
+  background: rgba(220, 96, 96, 0.14);
+  border: 1px solid rgba(235, 130, 130, 0.42);
+  color: #ffd5d5;
+}
+
+.form-status[data-state="error"] a {
+  color: var(--gold-lt);
+  text-decoration: underline;
+}
+
+/* Contact routing flow & multi-button demo card */
+.contact-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.route-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.route-card-actions .button {
+  min-width: 0;
+  padding: 10px 14px;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 900px) {
+  .contact-flow #enquiry {
+    order: -1;
+  }
+}
+
+/* Partner Scope & Legal Notice */
+.partner-legal-notice {
+  margin: 0 0 22px;
+  padding: 18px 22px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(22, 49, 42, 0.86) 0%, rgba(14, 31, 26, 0.92) 100%);
+  border: 1px solid rgba(247, 245, 240, 0.08);
+  border-top: 1px solid rgba(226, 196, 130, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.12);
+}
+
+.partner-legal-notice p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.62;
+  color: rgba(216, 226, 222, 0.90);
+}
+
+.partner-legal-notice strong {
+  color: var(--gold-lt);
+}
+
+/* 7-Point B2B Engineering & Site Readiness Table */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+  border: 1px solid rgba(247, 245, 240, 0.08);
+  border-top: 1px solid rgba(226, 196, 130, 0.30);
+  background: linear-gradient(180deg, rgba(20, 44, 38, 0.88) 0%, rgba(13, 29, 25, 0.94) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.10), 0 18px 42px rgba(0, 0, 0, 0.28);
+}
+
+.engineering-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.88rem;
+  line-height: 1.58;
+}
+
+.engineering-table thead th {
+  padding: 14px 18px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  border-bottom: 1px solid rgba(247, 245, 240, 0.12);
+  background: rgba(11, 25, 21, 0.62);
+}
+
+.engineering-table tbody td {
+  padding: 15px 18px;
+  vertical-align: top;
+  color: rgba(218, 228, 224, 0.92);
+  border-bottom: 1px solid rgba(247, 245, 240, 0.07);
+}
+
+.engineering-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.engineering-table tbody td:first-child {
+  color: var(--aqua);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.engineering-table tbody td:nth-child(2) {
+  color: var(--ink);
+  min-width: 175px;
+}
+
+.engineering-table strong {
+  color: var(--ink);
+}
+
+/* 4-Effector Comparison Strip (/en/d2/) */
+.effector-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.effector-compare-card {
+  padding: 20px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(22, 49, 42, 0.86) 0%, rgba(14, 31, 26, 0.92) 100%);
+  border: 1px solid rgba(247, 245, 240, 0.07);
+  border-top: 1px solid rgba(226, 196, 130, 0.30);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.12), 0 18px 40px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.effector-compare-num {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+}
+
+.effector-compare-card h3 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.effector-compare-card dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.effector-compare-card dt {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--aqua);
+  margin-bottom: 2px;
+}
+
+.effector-compare-card dd {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (max-width: 1080px) {
+  .effector-compare-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .effector-compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Imitation-grid figure captions (/en/d2/) */
+.imitation-grid figure.imitation-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.imitation-grid figure.imitation-media figcaption {
+  padding: 12px 14px 14px;
+  background: rgba(11, 25, 21, 0.90);
+  border-top: 1px solid rgba(247, 245, 240, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.imitation-grid figure.imitation-media figcaption strong {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--gold-lt);
+}
+
+.imitation-grid figure.imitation-media figcaption span {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Unified Business Case Estimator context notes & copy actions */
+.estimator-context-note {
+  margin: -4px 0 4px;
+  padding: 10px 13px;
+  border-radius: 5px;
+  background: rgba(125, 227, 210, 0.07);
+  border: 1px solid rgba(125, 227, 210, 0.20);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(214, 232, 226, 0.92);
+}
+
+.estimator-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.estimator-copy-status {
+  margin: 4px 0 0;
+  min-height: 1.2em;
+  font-size: 0.78rem;
+  color: var(--aqua);
+}
+
+.estimator-copy-status:empty {
+  display: none;
+}
+
+/* Experience social links & copy page link bar */
+.experience-social-bar {
+  margin-top: 22px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: rgba(15, 34, 29, 0.84);
+  border: 1px solid rgba(247, 245, 240, 0.08);
+  border-top: 1px solid rgba(226, 196, 130, 0.24);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.experience-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  font-size: 0.84rem;
+}
+
+.experience-social-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+}
+
+.experience-social-links a {
+  color: var(--ink);
+  transition: color 180ms ease;
+}
+
+.experience-social-links a:hover {
+  color: var(--aqua);
+}
+
+.experience-copy-btn {
+  min-width: 0;
+  min-height: 38px;
+  padding: 8px 16px;
+  font-size: 0.8rem;
+}
+
+/* Mobile (<= 720px / 390x844) High-Bounce Retention Fixes */
+@media (max-width: 720px) {
+  /* Hide non-interactive hero spec pins on mobile */
+  .hero-spec-pins {
+    display: none !important;
+  }
+
+  /* Keep Option 2 Hero H1 "Always bookable." on one clean line at 390px */
+  .cinema-hero-content h1 {
+    font-size: clamp(1.62rem, 6.7vw, 2.08rem);
+    line-height: 1.12;
+    letter-spacing: -0.022em;
+  }
+
+  .cinema-hero-content h1 em {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 1em;
+    letter-spacing: -0.02em;
+  }
+
+  /* Stack Berlin showcase overlay card cleanly below image on mobile */
+  .berlin-photo-main {
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: transparent;
+  }
+
+  .berlin-photo-main img {
+    border-radius: 6px;
+  }
+
+  .berlin-villa-float {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    padding: 13px 15px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* Unstick .d2-subnav on mobile & add subtle horizontal scroll-fade cue */
+  .d2-subnav {
+    position: static !important;
+    top: auto !important;
+  }
+
+  .d2-subnav-links {
+    padding-right: 26px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 86%, transparent 100%);
+  }
+
+  .footprint-svg-frame {
+    padding: 10px;
+  }
+
+  .engineering-table thead th,
+  .engineering-table tbody td {
+    padding: 12px 12px;
+    font-size: 0.82rem;
+  }
+
+  .engineering-table tbody td:nth-child(2) {
+    min-width: 120px;
+  }
+}

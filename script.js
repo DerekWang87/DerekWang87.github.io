@@ -31,7 +31,56 @@
   }
 })();
 
+/* ── Wave 1: Cookie-less First-Touch UTM & Referrer Attribution (sessionStorage) ── */
+(function initFirstTouchAttribution() {
+  const storageKey = "cedeno-first-touch";
+  try {
+    if (sessionStorage.getItem(storageKey)) return;
+  } catch {
+    return;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const utm_source = (params.get("utm_source") || "").trim();
+  const utm_medium = (params.get("utm_medium") || "").trim();
+  const utm_campaign = (params.get("utm_campaign") || "").trim();
+  const utm_content = (params.get("utm_content") || "").trim();
+
+  let referrer = "";
+  if (document.referrer) {
+    try {
+      const refUrl = new URL(document.referrer);
+      if (refUrl.origin !== window.location.origin) {
+        referrer = `${refUrl.hostname}${refUrl.pathname}`.slice(0, 160);
+      }
+    } catch {
+      referrer = "";
+    }
+  }
+
+  if (!utm_source && !utm_medium && !utm_campaign && !utm_content && !referrer) {
+    return;
+  }
+
+  const record = {
+    utm_source,
+    utm_medium,
+    utm_campaign,
+    utm_content,
+    referrer,
+    landing_path: window.location.pathname,
+    captured_at: new Date().toISOString()
+  };
+
+  try {
+    sessionStorage.setItem(storageKey, JSON.stringify(record));
+  } catch {
+    // Ignore storage quota or private-mode restrictions
+  }
+})();
+
 const body = document.body;
+const isLegalPage = body.classList.contains("legal-page");
 const navToggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector(".site-nav");
 const glow = document.querySelector(".cursor-glow");
@@ -39,17 +88,62 @@ const langButtons = document.querySelectorAll(".lang-button");
 const pathLangMatch = window.location.pathname.match(/^\/(en|de)(?:\/|$)/);
 let currentLang = pathLangMatch
   ? pathLangMatch[1]
-  : (document.documentElement.lang === "de" ? "de" : localStorage.getItem("cedeno-lang") || "en");
+  : (document.documentElement.lang === "de" ? "de" : "en");
+
+const dictionary = {
+  en: {
+    menuOpen: "Menu",
+    menuClose: "Close",
+    formButton: "Submit Enquiry",
+    formSubmitting: "Sending...",
+    leadSaved: (name) => `Thank you, ${name}. A member of our team will review your enquiry and contact you directly.`,
+    leadErrorHtml:
+      'We could not confirm delivery right now. Your inputs have been preserved — please retry or email <a href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a>.',
+    validation: {
+      nameRequired: "Please enter your name.",
+      emailRequired: "Please enter your email address.",
+      emailInvalid: "Please enter a valid email address.",
+      companyRequired: "Please enter your company or organisation.",
+      countryCityRequired: "Please enter your country and city.",
+      typeRequired: "Please select an organisation or partner type.",
+      productRequired: "Please select your main interest."
+    }
+  },
+  de: {
+    menuOpen: "Menü",
+    menuClose: "Schließen",
+    formButton: "Anfrage senden",
+    formSubmitting: "Wird gesendet...",
+    leadSaved: (name) => `Vielen Dank, ${name}. Ein Mitglied unseres Teams prüft Ihre Anfrage und meldet sich direkt bei Ihnen.`,
+    leadErrorHtml:
+      'Die Übermittlung konnte derzeit nicht bestätigt werden. Ihre Eingaben bleiben erhalten — bitte versuchen Sie es erneut oder schreiben Sie an <a href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a>.',
+    validation: {
+      nameRequired: "Bitte geben Sie Ihren Namen ein.",
+      emailRequired: "Bitte geben Sie Ihre E-Mail-Adresse ein.",
+      emailInvalid: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      companyRequired: "Bitte geben Sie Ihr Unternehmen oder Ihre Organisation ein.",
+      countryCityRequired: "Bitte geben Sie Land und Stadt ein.",
+      typeRequired: "Bitte wählen Sie eine Option aus.",
+      productRequired: "Bitte wählen Sie Ihr Anliegen aus."
+    }
+  }
+};
+
+function getUiCopy() {
+  const activeLang = document.documentElement.lang === "de" ? "de" : currentLang;
+  return dictionary[activeLang] || dictionary.en;
+}
 
 navToggle?.addEventListener("click", () => {
   const open = body.classList.toggle("nav-open");
-  navToggle.textContent = open ? dictionary[currentLang].menuClose : dictionary[currentLang].menuOpen;
+  const copy = getUiCopy();
+  navToggle.textContent = open ? copy.menuClose : copy.menuOpen;
 });
 
 nav?.addEventListener("click", (event) => {
   if (event.target instanceof HTMLAnchorElement) {
     body.classList.remove("nav-open");
-    navToggle.textContent = dictionary[currentLang].menuOpen;
+    if (navToggle) navToggle.textContent = getUiCopy().menuOpen;
   }
 });
 
@@ -74,7 +168,6 @@ const revealObserver = new IntersectionObserver(
 (function initScrollReveal() {
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
-  // Block-level sections & headers
   const blockSelectors = [
     ".page-hero",
     ".section-head",
@@ -98,7 +191,6 @@ const revealObserver = new IntersectionObserver(
     ".cta-band"
   ];
 
-  // Staggered child groups (cards, metrics, steps, FAQs)
   const staggerGroups = [
     ".airy-metrics",
     ".card-grid",
@@ -135,315 +227,20 @@ const revealObserver = new IntersectionObserver(
   document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 })();
 
-const dictionary = {
-  en: {
-    menuOpen: "Menu",
-    menuClose: "Close",
-    nav: ["Technology", "Solutions", "FAQ", "Get Quote"],
-    heroTitle: "Cedeno R2: New Standards for Flexibility and Safety of Recovery Robots",
-    heroText:
-      "Cedeno Technologies is the exclusive German distributor for R2 robotic recovery solutions, with local consulting, deployment support, training, and after-sales service for wellness centers, hotels, salons, recovery studios, senior living operators, and channel partners.",
-    metrics: [
-      "flexible recovery attachments",
-      "increase in the patient-to-operator/masseur ratio",
-      "safety through redundant force monitoring",
-      "operation possible"
-    ],
-    techEyebrow: "Core technology",
-    techTitle: "Built for repeatable technique, controlled force, and safer operations.",
-    techTitles: ["Advanced body point recognition", "Precision force control", "Tablet workflow", "Multiple safety layers"],
-    techTexts: [
-      "Body points can be combined with technique replication to support more consistent robot-assisted service delivery.",
-      "Redundant force monitoring and controlled feedback help the R2 adjust movement within defined safety boundaries during treatment.",
-      "A guided interface helps staff manage settings, body areas, and service flow without turning the product into a black box.",
-      "Motion planning, collision detection, visual safeguards, soft limits, body boundary protection, and trajectory monitoring support safer use."
-    ],
-    solutionsEyebrow: "Solutions",
-    solutionsTitle: "Put robotic recovery where people already look for relief.",
-    solutionsText: "Cedeno helps operators choose the right R2 room concept, service menu, safety explanation, and local support path before launch.",
-    solutionTitles: ["Wellness centers", "Recovery studios", "Hotels and resorts", "Relaxation recovery rooms", "Home wellness users", "Distributors"],
-    solutionTexts: [
-      "For spa owners and wellness operators who need consistent back, shoulder, leg, and full-body relaxation sessions without depending on one senior therapist.",
-      "For gyms, sports wellness centers, trainers, and active adults who want recovery support after workouts, travel, or long workdays.",
-      "For hotels, resorts, and clubs that want a distinctive in-room or spa-area body-care experience customers can book as a paid upgrade.",
-      "For salons, spas, hotels, and private wellness rooms that want a calm, comfortable, repeatable relaxation recovery experience with clear staff guidance.",
-      "For office workers with shoulder and back fatigue, middle-aged and older family members seeking daily relaxation, fitness users needing recovery, and technology-minded households with enough installation space.",
-      "For channel partners selling to spas, salons, hotels, recovery centers, and senior care operators who need a differentiated robotic wellness product."
-    ],
-    solutionBullets: [
-      "Standardized body-care protocols",
-      "One staff member can supervise multiple rooms",
-      "Works as a premium add-on service",
-      "Post-training relaxation programs",
-      "Leg, waist, back, and shoulder scenarios",
-      "Pairs with stretching and recovery services",
-      "Quiet guest-service workflow",
-      "Memorable technology-led amenity",
-      "Premium wellness package potential",
-      "Comfort-led service flow",
-      "Clear safety boundaries",
-      "Repeatable relaxation menu",
-      "Private home body-care room",
-      "Repeatable relaxation routines",
-      "Clear installation and safety requirements",
-      "Award-winning product story",
-      "Training and onboarding support",
-      "Territory and cooperation discussion"
-    ],
-    scenarioEyebrow: "Deployment environments",
-    scenarioTitle: "Adaptable to diverse service rooms",
-    scenarioText:
-      "R2 can be positioned in wellness centers, traditional wellness centers, beauty salons, community service centers, relaxation recovery rooms, hotels, fitness centers, and sports wellness centers. Each setting needs a different room layout, customer promise, staff workflow, and safety explanation.",
-    scenarioTitles: [
-      "Wellness Center",
-      "Traditional Wellness Center",
-      "Beauty Salon",
-      "Community Service Center",
-      "Relaxation Recovery",
-      "Hotel",
-      "Fitness Center",
-      "Sports Wellness Center"
-    ],
-    scenarioTexts: [
-      "Robotic recovery room for standardized commercial body-care services.",
-      "Upgrade existing recovery rooms with robot-assisted service capacity.",
-      "Add body relaxation and contouring-support experiences beside beauty treatments.",
-      "Offer supervised wellness access for neighborhood health and relaxation programs.",
-      "Offer calm, repeatable body relaxation sessions for guests who want a comfortable guided wellness experience.",
-      "Create bookable guest wellness services inside rooms, spa areas, or private suites.",
-      "Support members after training with repeatable recovery and relaxation sessions.",
-      "Serve athletes and active users with structured post-exercise body-care workflows."
-    ],
-    trustEyebrows: ["Trust signals", "Local service in Germany"],
-    trustTitles: ["Product proof, local responsibility", "Cedeno support from planning to after-sales service."],
-    trustTexts: [
-      "Cedeno uses product proof, technical documentation, and local service planning to help German buyers evaluate R2 before discussing room setup, staff training, maintenance, and quote terms.",
-      "Cedeno is the German contact for R2 purchase planning, installation coordination, team training, maintenance, and ongoing operator support."
-    ],
-    trustServiceTitles: [
-      "R2 planning",
-      "After-sales service team",
-      "Deployment support",
-      "Long-term partner path"
-    ],
-    trustServiceTexts: [
-      "Cedeno coordinates local R2 purchase planning and commercial deployment conversations in Germany.",
-      "Local service coordination for training, troubleshooting, maintenance, and operator support.",
-      "Room planning, workflow setup, safety explanation, and launch preparation for commercial operators.",
-      "Support for wellness centers, hotels, salons, recovery studios, and distribution partners."
-    ],
-    faqEyebrow: "FAQ",
-    faqTitle: "Answer buyer questions directly.",
-    faqSummaries: [
-      "What business value does the AI recovery robot bring to my location?",
-      "How is Cedeno R2 different from professional human therapists?",
-      "How is physical safety guaranteed during an autonomous AI robotic recovery session?",
-      "What are the ideal commercial scenarios and business models for this equipment?",
-      "What local installation, training and after-sales support does Cedeno provide for R2 partners in Germany and DACH?"
-    ],
-    faqTexts: [
-      "Cedeno R2 helps operators add a repeatable robotic recovery offering. 24/7 operation is possible, and the system is positioned for a 400% increase in the patient-to-operator/masseur ratio.",
-      "Cedeno R2 is designed to support commercial wellness workflows, not replace professional judgment. Its 3 flexible recovery attachments and repeatable setup help operators offer guided recovery services alongside staff.",
-      "Cedeno R2 provides double safety through redundant force monitoring. Cedeno supports planning, training, and safety guidance for each operating site.",
-      "Cedeno R2 supports commercial wellness centers, recovery studios, hotels and resorts, relaxation recovery rooms, and channel partners. Cedeno helps each operator plan the R2 room and service workflow.",
-      "Cedeno supports R2 partners in Germany and DACH with planning, training, maintenance coordination, and after-sales support. Contact Cedeno to discuss a local R2 deployment."
-    ],
-    quoteEyebrow: "Conversion",
-    quoteTitle: "Collect better leads from day one.",
-    quoteText:
-      "Tell us your market, service room, target users, timeline, and quantity. We will route your request by home use, B2B deployment, distributor opportunity, or partnership fit.",
-    formLabels: ["Name", "Email", "Customer type", "Interested product", "Message"],
-    placeholders: ["Your name", "name@company.com", "Tell us your market, quantity, timeline, and use case."],
-    customerTypeOptions: ["Select one", "Wellness center", "Recovery studio", "Hotel or resort", "Eldercare facility", "Distributor", "Home user"],
-    productOptions: ["R2", "Not sure yet"],
-    formButton: "Send inquiry",
-    formSubmitting: "Sending...",
-    leadSaved: (name) => `Thank you, ${name}. A member of our team will review your enquiry and contact you directly.`,
-    leadErrorHtml: 'We could not confirm delivery right now. Your inputs have been preserved — please retry or email <a href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a>.',
-    validation: {
-      nameRequired: "Please enter your name.",
-      emailRequired: "Please enter your email address.",
-      emailInvalid: "Please enter a valid email address.",
-      typeRequired: "Please select a customer type.",
-      productRequired: "Please select an interested product."
-    },
-    footer: "Smart Robotics. Intelligent Results.",
-    footerContact: "Contact: info@cedeno-tech.de",
-    footerNavHeading: "navigation",
-    footerNavLinks: ["Technology", "Solutions", "FAQ", "Get Quote"],
-    socialHeading: "Social Media",
-    legalLinks: ["Terms", "Privacy", "Cookies"],
-    cookieSettings: "Cookies",
-    consent: {
-      title: "Essential browser storage",
-      text:
-        "This website uses only essential browser storage (language selection and saving this notice). We do not use analytics or third-party tracking cookies. Details are available in our cookie information and privacy policy.",
-      necessary: "Understood"
-    }
-  },
-  de: {
-    menuOpen: "Menü",
-    menuClose: "Schließen",
-    nav: ["Technologie", "Lösungen", "FAQ", "Angebot"],
-    heroTitle: "Cedeno R2: Neue Maßstäbe für Flexibilität und Sicherheit von Recovery-Robotern",
-    heroText:
-      "Cedeno Technologies ist der exklusive deutsche Distributor für R2 Roboter-Recovery-Lösungen, mit lokaler Beratung, Unterstützung bei der Implementierung, Schulung und After-Sales-Service für Wellness-Center, Hotels, Salons, Recovery-Studios, Seniorenresidenzen und Vertriebspartner.",
-    metrics: [
-      "flexible Recoveryaufsätze",
-      "Steigerung des Verhältnisses Patient zu Bediener/Masseur:in",
-      "Sicherheit durch redundante Kraftüberwachung",
-      "Betrieb möglich"
-    ],
-    techEyebrow: "Kerntechnologie",
-    techTitle: "Entwickelt für wiederholbare Technik, kontrollierte Kraft und sichere Abläufe.",
-    techTitles: ["Körperpunkt-Erkennung", "Präzise Kraftkontrolle", "Tablet-Workflow", "Mehrere Sicherheitsebenen"],
-    techTexts: [
-      "Körperpunkte können mit Technikreplikation kombiniert werden, um eine konsistentere robotergestützte Servicequalität zu unterstützen.",
-      "Redundante Kraftüberwachung und kontrolliertes Feedback helfen dem R2, Bewegungen während der Behandlung innerhalb definierter Sicherheitsgrenzen anzupassen.",
-      "Eine geführte Oberfläche hilft Mitarbeitenden, Einstellungen, Körperbereiche und Serviceabläufe klar zu steuern.",
-      "Bewegungsplanung, Kollisionserkennung, visuelle Schutzmechanismen, Soft Limits, Körpergrenzenschutz und Trajektorienüberwachung unterstützen eine sichere Nutzung."
-    ],
-    solutionsEyebrow: "Lösungen",
-    solutionsTitle: "Roboterrecovery dort anbieten, wo Menschen bereits Entlastung suchen.",
-    solutionsText: "Cedeno hilft Betreibern, vor dem Start das passende R2 Raumkonzept, Service-Menü, Sicherheitsnarrativ und den lokalen Supportweg zu wählen.",
-    solutionTitles: ["Wellness-Center", "Recovery-Studios", "Hotels und Resorts", "Entspannungs-Recovery-Räume", "Private Wellness-Nutzer", "Distributoren"],
-    solutionTexts: [
-      "Für Spa- und Wellness-Betreiber, die gleichbleibende Rücken-, Schulter-, Bein- und Ganzkörperentspannung anbieten möchten, ohne von einer einzelnen erfahrenen Fachkraft abhängig zu sein.",
-      "Für Fitnessstudios, Sports-Wellness-Center, Trainer und aktive Erwachsene, die Unterstützung nach Training, Reisen oder langen Arbeitstagen suchen.",
-      "Für Hotels, Resorts und Clubs, die ein besonderes Wellness-Erlebnis im Zimmer oder Spa-Bereich als buchbares Upgrade anbieten möchten.",
-      "Für Salons, Spas, Hotels und private Wellnessräume, die eine ruhige, komfortable und wiederholbare Entspannungs-Recovery mit klarer Betreuung anbieten möchten.",
-      "Für Büroangestellte mit Schulter- und Rückenbelastung, Familienmitglieder mittleren und höheren Alters, Fitnessnutzer sowie technikaffine Haushalte mit geeignetem Installationsraum.",
-      "Für Vertriebspartner, die Spa-, Salon-, Hotel-, Recovery- und Senior-Care-Betreibern ein differenziertes robotisches Wellnessprodukt anbieten möchten."
-    ],
-    solutionBullets: [
-      "Standardisierte Body-Care-Protokolle",
-      "Eine Person kann mehrere Räume betreuen",
-      "Als Premium-Zusatzservice einsetzbar",
-      "Entspannungsprogramme nach dem Training",
-      "Szenarien für Beine, Taille, Rücken und Schultern",
-      "Ergänzt Stretching- und Recovery-Angebote",
-      "Ruhiger Gästeservice-Ablauf",
-      "Erinnerungsstarke technologische Zusatzleistung",
-      "Potenzial für Premium-Wellnesspakete",
-      "Komfortorientierter Serviceablauf",
-      "Klare Sicherheitsgrenzen",
-      "Wiederholbares Entspannungsangebot",
-      "Privater Body-Care-Raum zu Hause",
-      "Wiederholbare Entspannungsroutinen",
-      "Klare Installations- und Sicherheitsanforderungen",
-      "Ausgezeichnete Produktgeschichte",
-      "Schulungs- und Onboarding-Unterstützung",
-      "Gespräche zu Gebiet und Zusammenarbeit"
-    ],
-    scenarioEyebrow: "Einsatzumgebungen",
-    scenarioTitle: "Anpassbar an verschiedene Serviceräume",
-    scenarioText:
-      "R2 kann in Wellness-Centern, klassischen Wellnessräumen, Beauty-Salons, Community-Service-Centern, Räumen für Entspannungs-Recovery, Hotels, Fitnesscentern und Sports-Wellness-Centern eingesetzt werden. Jede Umgebung braucht ein eigenes Raumlayout, Kundenversprechen, Team-Workflow und Sicherheitskonzept.",
-    scenarioTitles: [
-      "Wellness-Center",
-      "Klassisches Wellness-Center",
-      "Beauty-Salon",
-      "Community-Service-Center",
-      "Entspannungs-Recovery",
-      "Hotel",
-      "Fitnesscenter",
-      "Sports-Wellness-Center"
-    ],
-    scenarioTexts: [
-      "Robotischer Recovery-Raum für standardisierte kommerzielle Body-Care-Services.",
-      "Bestehende Recovery-Räume mit robotergestützter Servicekapazität erweitern.",
-      "Entspannung und körperformende Begleiterlebnisse neben Beauty-Behandlungen anbieten.",
-      "Betreuten Wellness-Zugang für lokale Gesundheits- und Entspannungsprogramme schaffen.",
-      "Ruhige, wiederholbare Körperentspannung für Gäste anbieten, die ein komfortables und geführtes Wellness-Erlebnis suchen.",
-      "Buchbare Wellness-Services in Zimmern, Spa-Bereichen oder privaten Suiten schaffen.",
-      "Mitglieder nach dem Training mit wiederholbaren Recovery- und Entspannungssitzungen unterstützen.",
-      "Athleten und aktive Nutzer mit strukturierten Body-Care-Abläufen nach dem Sport bedienen."
-    ],
-    trustEyebrows: ["Vertrauenssignale", "Lokaler Service in Deutschland"],
-    trustTitles: ["Produktnachweis, lokale Verantwortung", "Cedeno Begleitung von der Planung bis zum After-Sales-Service."],
-    trustTexts: [
-      "Cedeno nutzt Produktnachweise, technische Dokumentation und lokale Serviceplanung, damit deutsche Käufer R2 vor Raumsetup, Teamschulung, Wartung und Angebot realistisch bewerten können.",
-      "Cedeno ist die deutsche Anlaufstelle für R2 Kaufplanung, Installationskoordination, Teamschulung, Wartung und fortlaufende Betreiberunterstützung."
-    ],
-    trustServiceTitles: [
-      "R2 Planung",
-      "After-Sales-Service-Team",
-      "Implementierungsunterstützung",
-      "Langfristiger Partnerpfad"
-    ],
-    trustServiceTexts: [
-      "Cedeno koordiniert die lokale R2 Kaufplanung und Gespräche zur kommerziellen Implementierung in Deutschland.",
-      "Lokale Servicekoordination für Schulung, Fehlersuche, Wartung und Betreiberunterstützung.",
-      "Raumplanung, Workflow-Einrichtung, Sicherheitserklärung und Startvorbereitung für kommerzielle Betreiber.",
-      "Unterstützung für Wellness-Center, Hotels, Salons, Recovery-Studios und Vertriebspartner."
-    ],
-    faqEyebrow: "FAQ",
-    faqTitle: "Käuferfragen direkt beantworten.",
-    faqSummaries: [
-      "Welchen geschäftlichen Mehrwert bringt der KI-Recovery-Roboter für meinen Standort?",
-      "Wie unterscheidet sich Cedeno R2 von professionellen menschlichen Therapeuten?",
-      "Wie wird die körperliche Sicherheit während einer autonomen KI-Roboterrecovery gewährleistet?",
-      "Welche kommerziellen Szenarien und Geschäftsmodelle eignen sich ideal für dieses Gerät?",
-      "Welche lokale Installation, Schulung und After-Sales-Unterstützung bietet Cedeno für R2 Partner in Deutschland und der DACH-Region?"
-    ],
-    faqTexts: [
-      "Cedeno R2 hilft Betreibern, ein wiederholbares Roboter-Recoveryangebot einzuführen. Ein Betrieb rund um die Uhr ist möglich, und das System ist auf eine Steigerung des Verhältnisses Patient zu Bediener/Masseur:in um 400 % ausgelegt.",
-      "Cedeno R2 ist dafür konzipiert, kommerzielle Wellness-Workflows zu unterstützen, nicht professionelles Urteilsvermögen zu ersetzen. Seine 3 flexiblen Recoveryaufsätze und der wiederholbare Aufbau helfen Betreibern, geführte Recoveryangebote gemeinsam mit ihrem Personal anzubieten.",
-      "Cedeno R2 bietet doppelte Sicherheit durch redundante Kraftüberwachung. Cedeno unterstützt Planung, Schulung und Sicherheitshinweise für jeden Betriebsstandort.",
-      "Cedeno R2 unterstützt kommerzielle Wellness-Center, Recovery-Studios, Hotels und Resorts, Entspannungs-Recoveryräume sowie Vertriebspartner. Cedeno hilft jedem Betreiber bei der Planung des R2-Raums und Service-Workflows.",
-      "Cedeno unterstützt R2 Partner in Deutschland und der DACH-Region mit Planung, Schulung, Wartungskoordination und After-Sales-Support. Kontaktieren Sie Cedeno, um eine lokale R2-Implementierung zu besprechen."
-    ],
-    quoteEyebrow: "Kontakt",
-    quoteTitle: "Von Anfang an bessere Anfragen erfassen.",
-    quoteText:
-      "Nennen Sie Markt, Serviceraum, Zielgruppe, Zeitplan und Menge. Wir ordnen Ihre Anfrage nach privater Nutzung, B2B-Implementierung, Vertrieb oder Partnerschaft ein.",
-    formLabels: ["Name", "E-Mail", "Kundentyp", "Interessiertes Produkt", "Nachricht"],
-    placeholders: ["Ihr Name", "name@firma.de", "Nennen Sie Markt, Menge, Zeitplan und Einsatzfall."],
-    customerTypeOptions: ["Bitte wählen", "Wellness-Center", "Recovery-Studio", "Hotel oder Resort", "Senioreneinrichtung", "Distributor", "Privatnutzer"],
-    productOptions: ["R2", "Noch nicht sicher"],
-    formButton: "Anfrage senden",
-    formSubmitting: "Wird gesendet...",
-    leadSaved: (name) => `Vielen Dank, ${name}. Ein Mitglied unseres Teams prüft Ihre Anfrage und meldet sich direkt bei Ihnen.`,
-    leadErrorHtml: 'Die Übermittlung konnte derzeit nicht bestätigt werden. Ihre Eingaben bleiben erhalten — bitte versuchen Sie es erneut oder schreiben Sie an <a href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a>.',
-    validation: {
-      nameRequired: "Bitte geben Sie Ihren Namen ein.",
-      emailRequired: "Bitte geben Sie Ihre E-Mail-Adresse ein.",
-      emailInvalid: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-      typeRequired: "Bitte wählen Sie einen Kundentyp aus.",
-      productRequired: "Bitte wählen Sie ein Produkt aus."
-    },
-    footer: "Smart Robotics. Intelligent Results.",
-    footerContact: "Kontakt: info@cedeno-tech.de",
-    footerNavHeading: "Navigation",
-    footerNavLinks: ["Technologie", "Lösungen", "FAQ", "Angebot"],
-    socialHeading: "Social Media",
-    legalLinks: ["Terms", "Privacy", "Cookies"],
-    cookieSettings: "Cookies",
-    consent: {
-      title: "Technisch notwendige Speicherung",
-      text:
-        "Diese Website nutzt ausschließlich technisch notwendige lokale Speicherung (Sprachauswahl und Speichern dieses Hinweises). Wir setzen keine Analyse- oder Tracking-Cookies ein. Details finden Sie in unseren Cookie-Hinweisen und der Datenschutzerklärung.",
-      necessary: "Verstanden"
-    }
-  }
-};
-
 function setText(selector, value) {
   const node = document.querySelector(selector);
   if (node && value) node.textContent = value;
 }
 
-function setAll(selector, values) {
-  document.querySelectorAll(selector).forEach((node, index) => {
-    if (values[index]) node.textContent = values[index];
-  });
-}
-
-function applyLanguage(lang) {
+function applyLanguage(lang, persist = true) {
   const nextLang = dictionary[lang] ? lang : "en";
   const copy = dictionary[nextLang];
   currentLang = nextLang;
-  localStorage.setItem("cedeno-lang", nextLang);
+  if (persist) {
+    try {
+      localStorage.setItem("cedeno-lang", nextLang);
+    } catch {}
+  }
   document.documentElement.lang = nextLang;
   langButtons.forEach((button) => {
     const active = button.dataset.lang === nextLang;
@@ -452,126 +249,125 @@ function applyLanguage(lang) {
   });
 
   setText(".nav-toggle", body.classList.contains("nav-open") ? copy.menuClose : copy.menuOpen);
-
-  // The dictionary below was written against the original single-page layout:
-  // it rewrites textContent by position, so on any other page it overwrites
-  // real copy with the wrong strings. Page copy now lives in the HTML (which
-  // is also what crawlers need), so only the legacy page opts in.
-  const legacyI18n = document.body.hasAttribute("data-legacy-i18n");
-  if (legacyI18n) {
-  setAll(".site-nav a", copy.nav);
-  setText(".hero-copy h1", copy.heroTitle);
-  setText(".hero-lede", copy.heroText);
-  setAll(".metric-row span", copy.metrics);
-  setText("#technology .section-heading .eyebrow", copy.techEyebrow);
-  setText("#technology .section-heading h2", copy.techTitle);
-  setAll(".tech-card h3", copy.techTitles);
-  setAll(".tech-card p", copy.techTexts);
-  setText("#solutions .section-heading .eyebrow", copy.solutionsEyebrow);
-  setText("#solutions .section-heading h2", copy.solutionsTitle);
-  setText("#solutions .section-heading > p:not(.eyebrow)", copy.solutionsText);
-  setAll(".solution-card h3", copy.solutionTitles);
-  setAll(".solution-card p", copy.solutionTexts);
-  setAll(".solution-card li", copy.solutionBullets);
-  setText(".scenario-intro .eyebrow", copy.scenarioEyebrow);
-  setText(".scenario-intro h3", copy.scenarioTitle);
-  setText(".scenario-intro p:last-child", copy.scenarioText);
-  setAll(".scenario-card strong", copy.scenarioTitles);
-  setAll(".scenario-card span", copy.scenarioTexts);
-  setAll(".trust-card > div:not(.service-proof-grid) .eyebrow", copy.trustEyebrows);
-  setAll(".trust-card > div:not(.service-proof-grid) h2", copy.trustTitles);
-  setAll(".trust-card > div:not(.service-proof-grid) > p:last-child", copy.trustTexts);
-  setAll(".service-proof-grid strong", copy.trustServiceTitles);
-  setAll(".service-proof-grid p", copy.trustServiceTexts);
-  setText(".faq-section .section-heading .eyebrow", copy.faqEyebrow);
-  setText(".faq-section .section-heading h2", copy.faqTitle);
-  setAll(".faq-list summary", copy.faqSummaries);
-  setAll(".faq-list details p", copy.faqTexts);
-  setText(".quote-copy .eyebrow", copy.quoteEyebrow);
-  setText(".quote-copy h2", copy.quoteTitle);
-  setText(".quote-copy p:last-child", copy.quoteText);
-  document.querySelectorAll(".lead-form label").forEach((label, index) => {
-    const firstText = Array.from(label.childNodes).find((node) => node.nodeType === Node.TEXT_NODE);
-    if (firstText && copy.formLabels[index]) firstText.nodeValue = `\n            ${copy.formLabels[index]}\n            `;
-  });
-  document.querySelector('input[name="name"]')?.setAttribute("placeholder", copy.placeholders[0]);
-  document.querySelector('input[name="email"]')?.setAttribute("placeholder", copy.placeholders[1]);
-  document.querySelector('textarea[name="message"]')?.setAttribute("placeholder", copy.placeholders[2]);
-  setAll('select[name="type"] option', copy.customerTypeOptions);
-  setAll('select[name="product"] option', copy.productOptions);
-  setText(".lead-form button", copy.formButton);
-  setText(".site-footer p", copy.footer);
-  setText(".footer-contact", copy.footerContact);
-  setText(".footer-links h2", copy.footerNavHeading);
-  setAll(".footer-links a", copy.footerNavLinks);
-  setText(".footer-social h2", copy.socialHeading);
-  setAll(".legal-links a", copy.legalLinks);
-  setText(".footer-cookie-settings", copy.cookieSettings);
-  }
-
-  // Chrome that exists on every page: the essential-storage notice.
-  setText(".cookie-consent h2", copy.consent.title);
-  const consentText = document.querySelector(".cookie-consent p");
-  if (consentText) {
-    if (currentLang === "de") {
-      consentText.innerHTML = copy.consent.text
-        .replace("Cookie-Hinweisen", '<a href="/cookies.html">Cookie-Hinweisen</a>')
-        .replace("Datenschutzerklärung", '<a href="/privacy.html">Datenschutzerklärung</a>');
-    } else {
-      consentText.innerHTML = copy.consent.text
-        .replace("cookie information", '<a href="/cookies.html">cookie information</a>')
-        .replace("privacy policy", '<a href="/privacy.html">privacy policy</a>');
-    }
-  }
-  setText('[data-consent-action="necessary"]', copy.consent.necessary);
   clearFormValidity();
 }
 
-langButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const targetLang = button.dataset.lang || "en";
-    localStorage.setItem("cedeno-lang", targetLang);
-    if (pathLangMatch) {
-      const nextPath = window.location.pathname.replace(/^\/(en|de)(?=\/|$)/, `/${targetLang}`);
-      if (nextPath !== window.location.pathname) {
-        const typeSuffix = document.documentElement.dataset.typography === "option1" ? "?type=option1" : "";
-        window.location.href = nextPath + typeSuffix + window.location.hash;
-        return;
+if (!isLegalPage) {
+  langButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const targetLang = button.dataset.lang || "en";
+      try {
+        localStorage.setItem("cedeno-lang", targetLang);
+      } catch {}
+      if (pathLangMatch) {
+        const nextPath = window.location.pathname.replace(/^\/(en|de)(?=\/|$)/, `/${targetLang}`);
+        if (nextPath !== window.location.pathname) {
+          const typeSuffix = document.documentElement.dataset.typography === "option1" ? "?type=option1" : "";
+          window.location.href = nextPath + typeSuffix + window.location.hash;
+          return;
+        }
       }
-    }
-    applyLanguage(targetLang);
+      applyLanguage(targetLang, true);
+    });
   });
-});
 
-applyLanguage(currentLang);
+  applyLanguage(currentLang, false);
+}
 
-// Pre-select contact form interest when arriving via #discuss, #demo, #partner, #support, or #estimator
-(function syncContactIntentFromHash() {
+/* ── Deterministic ?intent= & [data-intent] Contact / Partner Form Routing ── */
+(function initFormIntentRouting() {
   const interestSelect = document.querySelector('#lead-form select[name="product"]');
-  if (!interestSelect) return;
-  const applyHashIntent = () => {
-    const hash = window.location.hash;
-    const matchByHash = {
-      "#discuss": "Discuss a Venue Project",
-      "#demo": "Berlin Demo",
-      "#fibo": "FIBO Meeting",
-      "#estimator": "Business Case Estimate",
-      "#partner": "Partnership",
-      "#support": "Support"
-    };
-    const targetVal = matchByHash[hash];
-    if (targetVal) {
-      const opt = Array.from(interestSelect.options).find(
-        (o) => o.value === targetVal || o.textContent.trim() === targetVal
-      );
-      if (opt) interestSelect.value = opt.value;
-    }
+  const enquirySection = document.querySelector("#enquiry");
+
+  const intentToOption = {
+    "video-intro": "15-Min Video Walkthrough",
+    "berlin-demo": "Berlin Live Demo (THE Spa)",
+    demo: "Berlin Live Demo (THE Spa)",
+    fibo: "FIBO Meeting",
+    discuss: "Discuss a Venue Project",
+    estimator: "Business Case Estimate",
+    partner: "Partnership",
+    support: "Support"
   };
-  applyHashIntent();
-  window.addEventListener("hashchange", applyHashIntent);
+
+  function selectProductByIntent(rawIntent) {
+    if (!interestSelect || !rawIntent) return false;
+    const key = String(rawIntent).replace(/^#/, "").trim().toLowerCase();
+    const targetVal = intentToOption[key];
+    if (!targetVal) return false;
+
+    const opt = Array.from(interestSelect.options).find(
+      (o) =>
+        o.value === targetVal ||
+        o.textContent.trim() === targetVal ||
+        o.value.toLowerCase().includes(targetVal.toLowerCase())
+    );
+    if (opt) {
+      interestSelect.value = opt.value;
+      interestSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    }
+    return false;
+  }
+
+  function applyContactIntentFromUrl(scrollIfEnquiry = false) {
+    if (!interestSelect) return;
+    const params = new URLSearchParams(window.location.search);
+    const queryIntent = (params.get("intent") || "").trim().toLowerCase();
+    const hashIntent = window.location.hash.replace(/^#/, "").trim().toLowerCase();
+    const matched = selectProductByIntent(queryIntent) || selectProductByIntent(hashIntent);
+
+    if (matched && scrollIfEnquiry && enquirySection && window.location.hash === "#enquiry") {
+      window.setTimeout(() => {
+        enquirySection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+  }
+
+  if (interestSelect) {
+    applyContactIntentFromUrl(false);
+    window.addEventListener("hashchange", () => applyContactIntentFromUrl(false));
+
+    document.querySelectorAll("[data-intent]").forEach((trigger) => {
+      trigger.addEventListener("click", (event) => {
+        const intent = trigger.getAttribute("data-intent");
+        if (!intent) return;
+        event.preventDefault();
+        selectProductByIntent(intent);
+        try {
+          const nextUrl = new URL(window.location.href);
+          nextUrl.searchParams.set("intent", intent);
+          nextUrl.hash = "enquiry";
+          window.history.replaceState(null, "", nextUrl.toString());
+        } catch {}
+        enquirySection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  /* Partner Path CTA buttons -> preselect Partner type & scroll to #partner-form */
+  const partnerTypeSelect = document.querySelector('#partner-form select[name="type"]');
+  const partnerFormSection = document.querySelector("#partner-form");
+  if (partnerTypeSelect) {
+    document.querySelectorAll("[data-partner-type]").forEach((trigger) => {
+      trigger.addEventListener("click", (event) => {
+        const targetType = trigger.getAttribute("data-partner-type");
+        if (!targetType) return;
+        event.preventDefault();
+        const opt = Array.from(partnerTypeSelect.options).find(
+          (o) => o.value === targetType || o.textContent.trim() === targetType
+        );
+        if (opt) {
+          partnerTypeSelect.value = opt.value;
+          partnerTypeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        partnerFormSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
 })();
 
-// RoboSculptor-inspired Hero Typewriter Effect (Cedeno D2 fixed, subtitle typed)
+// Hero Typewriter Effect (kept when [data-typewriter] exists)
 (function initHeroTypewriter() {
   const target = document.querySelector("[data-typewriter]");
   if (!target) return;
@@ -602,7 +398,7 @@ applyLanguage(currentLang);
   setTimeout(typeLine2, 260);
 })();
 
-// Velto-Inspired Interactive "+" Hotspot Product Showcase (/en/d2/ & /de/d2/)
+// Interactive "+" Hotspot Product Showcase (/en/d2/ & /de/d2/)
 (function initD2HotspotHero() {
   const hero = document.querySelector("[data-d2-hotspot-hero]");
   if (!hero) return;
@@ -617,7 +413,7 @@ applyLanguage(currentLang);
           zones: "Schultern · Oberer Rücken · Unterer Rücken · Bauch",
           desc: "RF-Tiefenwärme, Kontaktwärme und sanfte EMS-Impulse in einem konturgenauen Gleiten — unser wichtigstes Signature-Ritual.",
           img: "/assets/effectors/multiheat-head.png",
-          pills: ["RF · Wärme · EMS kombiniert", "Tiefe, gleichmäßige Wärme", "Optimal für Öl-Recoveryn"],
+          pills: ["RF · Wärme · EMS kombiniert", "Tiefe, gleichmäßige Wärme", "Optimal für Öl-Anwendungen"],
           cta: "Multiheat im Detail ansehen ↓"
         },
         {
@@ -625,9 +421,9 @@ applyLanguage(currentLang);
           title: "Shockwave",
           badge: "Tiefen-Recovery · II",
           zones: "Schultern · Oberer Rücken · Unterer Rücken",
-          desc: "Schnelle mechanische Impulse bis tief in verspannte Muskelschichten — ideal nach dem Sport oder langen Bürotagen.",
+          desc: "Nicht-medizinische mechanische Perkussionsimpulse (kein medizinisches ESWT oder Ultraschall) — ideal nach dem Sport oder langen Bürotagen.",
           img: "/assets/effectors/shockwave-head.png",
-          pills: ["Lockert feste Zonen", "Entspannung nach dem Sport", "Vitalisierendes Gefühl"],
+          pills: ["Mechanische Perkussion", "Entspannung nach dem Sport", "Vitalisierendes Gefühl"],
           cta: "Shockwave im Detail ansehen ↓"
         },
         {
@@ -645,9 +441,9 @@ applyLanguage(currentLang);
           title: "VitaCup · Cupping",
           badge: "Spezial-Upgrade · IV",
           zones: "Schultern · Oberer Rücken · Unterer Rücken",
-          desc: "Rhythmisches Unterdruck-Schröpfen, Gua-Sha-Technik und sanftes Gleiten mit sensorgesteuertem Ansaugen und Lösen.",
+          desc: "Rhythmisches Unterdruck-Schröpfen und gezieltes Faszien-Gleiten mit sensorgesteuertem Ansaugen und Lösen. Hinweis: Vakuum-Anwendungen können vorübergehende Schröpfspuren hinterlassen.",
           img: "/assets/effectors/vitacup-head.png",
-          pills: ["Sensorgesteuertes Vakuum", "Rhythmisches Gleiten", "Spürbare Entlastung"],
+          pills: ["Sensorgesteuertes Vakuum", "Rhythmisches Gleiten", "Hinweis: temporäre Spuren möglich"],
           cta: "VitaCup im Detail ansehen ↓"
         }
       ]
@@ -659,7 +455,7 @@ applyLanguage(currentLang);
           zones: "Shoulders · Upper Back · Lower Back · Abdomen",
           desc: "RF deep warmth, contact heat and gentle EMS in one contoured glide — our #1 commercial signature ritual.",
           img: "/assets/effectors/multiheat-head.png",
-          pills: ["RF · Heat · EMS Combined", "Deep, Even Warmth", "Made for Oil Recovery"],
+          pills: ["RF · Heat · EMS Combined", "Deep, Even Warmth", "Direct Skin + Oil Protocol"],
           venues: "Hotels & Spa · Beauty & Longevity",
           cta: "See how D2 works ↓"
         },
@@ -668,9 +464,9 @@ applyLanguage(currentLang);
           title: "Shockwave",
           badge: "Core Recovery · II",
           zones: "Shoulders · Upper Back · Lower Back",
-          desc: "Rapid mechanical pulses that reach deep into tight muscles — ideal after training or long desk days.",
+          desc: "Non-medical mechanical percussion pulses (not medical ESWT or ultrasound) — ideal after training or long desk days.",
           img: "/assets/effectors/shockwave-head.png",
-          pills: ["Loosens Tight Spots", "Post-Workout Relaxation", "Revitalising Feel"],
+          pills: ["Non-Medical Percussion", "Post-Workout Recovery", "Over Light Clothing or Sheet"],
           venues: "Fitness & Recovery · Hotels & Spa",
           cta: "See how D2 works ↓"
         },
@@ -679,9 +475,9 @@ applyLanguage(currentLang);
           title: "Acupoint",
           badge: "Precision Touch · III",
           zones: "Shoulders · Upper Back · Lower Back",
-          desc: "Fingertip-inspired pressure, kneading and tapping along every contour of the back.",
+          desc: "Fingertip-inspired pressure, kneading and myofascial-line gliding along every contour of the back.",
           img: "/assets/effectors/acupoint-head.png",
-          pills: ["Releases Tension", "Eases Everyday Fatigue", "Deep Relaxation"],
+          pills: ["Myofascial-Line Gliding", "Eases Everyday Fatigue", "Over Sheet or Oil"],
           venues: "Hotels & Spa · Physiotherapy Self-Pay",
           cta: "See how D2 works ↓"
         },
@@ -690,9 +486,9 @@ applyLanguage(currentLang);
           title: "VitaCup · Cupping",
           badge: "Specialty Add-On · IV",
           zones: "Shoulders · Upper Back · Lower Back",
-          desc: "Rhythmic suction cupping, gua sha and gliding in one end effector — with sensor-controlled suction and release.",
+          desc: "Rhythmic suction cupping, myofascial-line gliding and targeted fascia release with sensor-controlled vacuum. Note: vacuum cupping protocols may leave temporary cupping marks.",
           img: "/assets/effectors/vitacup-head.png",
-          pills: ["Sensor-Controlled Vacuum", "Rhythmic Gliding", "Soothing Release"],
+          pills: ["Sensor-Controlled Vacuum", "Targeted Fascia Release", "May Leave Temporary Marks"],
           venues: "Beauty & Longevity · Hotels & Spa",
           cta: "See how D2 works ↓"
         }
@@ -716,7 +512,7 @@ applyLanguage(currentLang);
 
   let current = 0;
 
-  function selectHotspot(index, syncCarousel = false) {
+  function selectHotspot(index, syncCarousel = false, scrollInspectorMobile = false) {
     current = (index + effectors.length) % effectors.length;
     const item = effectors[current];
 
@@ -760,6 +556,10 @@ applyLanguage(currentLang);
         }
         inspector.classList.remove("is-switching");
       }, 150);
+
+      if (scrollInspectorMobile && window.matchMedia?.("(max-width: 720px)").matches) {
+        inspector.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     }
 
     if (syncCarousel) {
@@ -771,23 +571,23 @@ applyLanguage(currentLang);
   }
 
   nodes.forEach((node, idx) => {
-    node.addEventListener("click", () => selectHotspot(idx, true));
+    node.addEventListener("click", () => selectHotspot(idx, true, true));
   });
 
   dots.forEach((dot, idx) => {
-    dot.addEventListener("click", () => selectHotspot(idx, true));
+    dot.addEventListener("click", () => selectHotspot(idx, true, false));
   });
 
-  prevBtn?.addEventListener("click", () => selectHotspot(current - 1, true));
-  nextBtn?.addEventListener("click", () => selectHotspot(current + 1, true));
+  prevBtn?.addEventListener("click", () => selectHotspot(current - 1, true, false));
+  nextBtn?.addEventListener("click", () => selectHotspot(current + 1, true, false));
 
   hero.addEventListener("keydown", (event) => {
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      selectHotspot(current + 1, true);
+      selectHotspot(current + 1, true, false);
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
-      selectHotspot(current - 1, true);
+      selectHotspot(current - 1, true, false);
     }
   });
 
@@ -820,7 +620,7 @@ applyLanguage(currentLang);
   function restartProgressAnimation(activeTab) {
     if (!activeTab) return;
     activeTab.classList.remove("is-active");
-    void activeTab.offsetWidth; // force reflow so 5s progress bar restarts cleanly
+    void activeTab.offsetWidth;
     activeTab.classList.add("is-active");
   }
 
@@ -896,64 +696,6 @@ applyLanguage(currentLang);
   startAutoPlay();
 })();
 
-// Interactive ROI & Payback Slider Calculator (Solutions page /en/solutions/ & /de/solutions/)
-(function initRoiCalculator() {
-  const calc = document.querySelector("[data-roi-calculator]");
-  if (!calc) return;
-
-  const sessionsInput = calc.querySelector("[data-roi-sessions]");
-  const priceInput = calc.querySelector("[data-roi-price]");
-  const sessionsDisplay = calc.querySelector("[data-roi-sessions-val]");
-  const priceDisplay = calc.querySelector("[data-roi-price-val]");
-  const monthlyDisplay = calc.querySelector("[data-roi-monthly]");
-  const annualDisplay = calc.querySelector("[data-roi-annual]");
-  const paybackDisplay = calc.querySelector("[data-roi-payback]");
-  const isDe = document.documentElement.lang === "de";
-
-  const OPERATING_DAYS_PER_MONTH = 26;
-  const CAPEX_BASELINE_EUR = 38000;
-
-  function formatEur(val) {
-    return new Intl.NumberFormat(isDe ? "de-DE" : "en-IE", {
-      style: "currency",
-      currency: "EUR",
-      maximumFractionDigits: 0
-    }).format(val);
-  }
-
-  function updateRoi() {
-    const sessions = Number(sessionsInput?.value || 6);
-    const price = Number(priceInput?.value || 65);
-    const monthlyRev = sessions * price * OPERATING_DAYS_PER_MONTH;
-    const annualRev = monthlyRev * 12;
-    const rawMonths = CAPEX_BASELINE_EUR / Math.max(1, monthlyRev);
-    const monthsRounded = Math.max(1.5, Math.round(rawMonths * 10) / 10);
-
-    if (sessionsDisplay) {
-      sessionsDisplay.textContent = isDe ? `${sessions} / Tag` : `${sessions} / day`;
-    }
-    if (priceDisplay) {
-      priceDisplay.textContent = `€${price}`;
-    }
-    if (monthlyDisplay) {
-      monthlyDisplay.textContent = formatEur(monthlyRev);
-    }
-    if (annualDisplay) {
-      annualDisplay.textContent = formatEur(annualRev);
-    }
-    if (paybackDisplay) {
-      const monthStr = isDe
-        ? `~${monthsRounded.toString().replace(".", ",")} Monate`
-        : `~${monthsRounded} months`;
-      paybackDisplay.textContent = monthStr;
-    }
-  }
-
-  sessionsInput?.addEventListener("input", updateRoi);
-  priceInput?.addEventListener("input", updateRoi);
-  updateRoi();
-})();
-
 // Homepage Showcase Video Sound / Bilingual Voiceover Toggle
 (function initVideoSoundToggle() {
   const frame = document.querySelector(".home-video-frame");
@@ -995,38 +737,34 @@ applyLanguage(currentLang);
 })();
 
 const leadForm = document.querySelector("#lead-form");
-const formNote = document.querySelector("#form-note");
-const cookieConsent = document.querySelector(".cookie-consent");
-const storedConsent = localStorage.getItem("cedeno-cookie-consent");
 
-if (storedConsent) {
-  cookieConsent?.classList.add("hidden");
+function getOrCreateFormStatus(formEl) {
+  if (!formEl) return null;
+  let statusEl = formEl.querySelector(".form-status");
+  if (!statusEl) {
+    statusEl = document.createElement("p");
+    statusEl.className = "form-status";
+    statusEl.setAttribute("role", "status");
+    statusEl.setAttribute("aria-live", "polite");
+    const noteEl = formEl.querySelector("#form-note, [data-estimator-note], .form-note");
+    if (noteEl && noteEl.parentNode === formEl) {
+      formEl.insertBefore(statusEl, noteEl);
+    } else {
+      formEl.appendChild(statusEl);
+    }
+  }
+  return statusEl;
 }
-
-function storeConsent() {
-  localStorage.setItem("cedeno-cookie-consent", "necessary");
-  cookieConsent?.classList.add("hidden");
-}
-
-document.querySelectorAll("[data-consent-action]").forEach((button) => {
-  button.addEventListener("click", () => {
-    storeConsent();
-  });
-});
-
-document.querySelectorAll(".footer-cookie-settings, [data-open-cookie-modal]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    cookieConsent?.classList.remove("hidden");
-  });
-});
 
 function setFieldValidity(field) {
-  const messages = dictionary[currentLang].validation;
+  const messages = getUiCopy().validation;
   field.setCustomValidity("");
   if (field.validity.valueMissing) {
     const requiredMessages = {
       name: messages.nameRequired,
       email: messages.emailRequired,
+      company: messages.companyRequired,
+      country_city: messages.countryCityRequired,
       type: messages.typeRequired,
       product: messages.productRequired
     };
@@ -1037,12 +775,12 @@ function setFieldValidity(field) {
 }
 
 function clearFormValidity() {
-  document.querySelectorAll("#lead-form input, #lead-form select, #lead-form textarea").forEach((field) => {
+  document.querySelectorAll("#lead-form input, #lead-form select, #lead-form textarea, [data-estimator-form] input, [data-estimator-form] select, [data-estimator-form] textarea").forEach((field) => {
     field.setCustomValidity("");
   });
 }
 
-document.querySelectorAll("#lead-form input, #lead-form select, #lead-form textarea").forEach((field) => {
+document.querySelectorAll("#lead-form input, #lead-form select, #lead-form textarea, [data-estimator-form] input, [data-estimator-form] select, [data-estimator-form] textarea").forEach((field) => {
   field.addEventListener("invalid", () => setFieldValidity(field));
   field.addEventListener("input", () => {
     field.setCustomValidity("");
@@ -1062,8 +800,9 @@ leadForm?.addEventListener("submit", async (event) => {
     firstInvalid.reportValidity();
     return;
   }
-  const copy = dictionary[currentLang];
+  const copy = getUiCopy();
   const button = leadForm.querySelector('button[type="submit"]');
+  const formStatus = getOrCreateFormStatus(leadForm);
   const data = Object.fromEntries(new FormData(leadForm).entries());
   const payload = window.CedenoLeadCapture.buildLeadPayload(data, {
     formKind: leadForm.dataset.formKind || "contact",
@@ -1077,16 +816,16 @@ leadForm?.addEventListener("submit", async (event) => {
     button.classList.add("is-submitting");
     button.textContent = copy.formSubmitting;
   }
-  if (formNote) {
-    formNote.dataset.state = "pending";
-    formNote.textContent = copy.formSubmitting;
+  if (formStatus) {
+    formStatus.dataset.state = "pending";
+    formStatus.textContent = copy.formSubmitting;
   }
 
   try {
     await window.CedenoLeadCapture.submitLead(payload);
-    if (formNote) {
-      formNote.dataset.state = "success";
-      formNote.textContent = copy.leadSaved(payload.name);
+    if (formStatus) {
+      formStatus.dataset.state = "success";
+      formStatus.textContent = copy.leadSaved(payload.name);
     }
     if (button) {
       button.classList.remove("is-submitting");
@@ -1096,9 +835,9 @@ leadForm?.addEventListener("submit", async (event) => {
     leadForm.classList.add("submitted");
   } catch (error) {
     console.error("Lead submission failed", error);
-    if (formNote) {
-      formNote.dataset.state = "error";
-      formNote.innerHTML = copy.leadErrorHtml;
+    if (formStatus) {
+      formStatus.dataset.state = "error";
+      formStatus.innerHTML = copy.leadErrorHtml;
     }
     if (button) {
       button.classList.remove("is-submitting", "is-confirmed");
@@ -1111,7 +850,6 @@ leadForm?.addEventListener("submit", async (event) => {
     }
   }
 });
-
 
 /* ── Cedeno Noir-Emerald & Champagne-Gold Animated Inner-Page Backdrop ── */
 (function initInnerPageAmbientBackdrop() {
@@ -1165,10 +903,9 @@ leadForm?.addEventListener("submit", async (event) => {
     { xRatio: 0.89, width: 240, speed: 0.12, phase: 5.3, rgb: "26, 86, 74", alpha: 0.28 },
   ];
 
-  // Generate 150 deterministic 3D particles in Cedeno mist-teal & champagne-gold
   const particles = [];
   for (let i = 0; i < 150; i++) {
-    const theta = i * 2.39996323; // golden angle
+    const theta = i * 2.39996323;
     const u = ((i % 37) / 37) * 2 - 1;
     const rad = 0.28 + 0.72 * Math.sqrt((i + 1) / 150);
     const sinPhi = Math.sqrt(Math.max(0, 1 - u * u));
@@ -1213,7 +950,7 @@ leadForm?.addEventListener("submit", async (event) => {
     raysCtx.globalCompositeOperation = "lighter";
 
     const t = time * 0.00028;
-    const tilt = -0.46; // ~ -26.5deg diagonal angle matching Harness flow
+    const tilt = -0.46;
 
     for (let i = 0; i < ribbons.length; i++) {
       const r = ribbons[i];
@@ -1354,7 +1091,6 @@ leadForm?.addEventListener("submit", async (event) => {
   scheduleTick();
 })();
 
-
 /* ── Phase 2: Hero Ambient Video Pause/Play & Slow-Network Fallback ── */
 (function initHeroAmbientVideoControls() {
   const video = document.querySelector(".cinema-hero-video");
@@ -1399,13 +1135,73 @@ leadForm?.addEventListener("submit", async (event) => {
   syncUi();
 })();
 
-/* ── Phase 2: Two-Stage Interactive Business Case Estimator ── */
+/* ── Wave 1 Unified Business Case Estimator (DACH Presets, Gross/Net VAT & Clipboard Copy) ── */
 (function initBusinessCaseEstimator() {
   const estimators = document.querySelectorAll("[data-business-estimator]");
   if (!estimators.length) return;
 
+  const VENUE_PRESETS = {
+    "Hotels & Spa": {
+      price: 49,
+      sessions: 5,
+      days: 28,
+      note: ""
+    },
+    "Fitness & Recovery": {
+      price: 25,
+      sessions: 7,
+      days: 28,
+      note: "Clubs commonly combine pay-per-session passes with a monthly Recovery membership add-on (e.g., €19–€39/member/month) alongside aggregator check-ins."
+    },
+    "Beauty & Longevity": {
+      price: 60,
+      sessions: 5,
+      days: 25,
+      note: ""
+    },
+    "Physiotherapy Self-Pay": {
+      price: 42,
+      sessions: 5,
+      days: 21,
+      note: "Self-pay wellness sessions are billed separately as taxable wellness services (19% VAT), distinct from tax-exempt statutory physiotherapy under § 4 Nr. 14 UStG."
+    }
+  };
+
+  const MODEL_NOTES = {
+    "Direct Purchase":
+      "Direct capital purchase with commissioning, onboarding and contractual European service SLA options.",
+    "Leasing / Financing (via local partner / third-party)":
+      "Leasing or financing is arranged via independent local partners or third-party providers, subject to credit approval and local contract terms.",
+    "Partner / Project Model":
+      "Revenue-share or multi-site project rollout structures evaluated per venue group, site traffic and territory."
+  };
+
+  const DISCLAIMER_TEXT =
+    "Illustrative gross/net revenue model only — excludes equipment purchase or leasing costs, staff supervision, room rent, consumables, maintenance, insurance, taxes and downtime. Actual results depend on venue-specific occupancy and pricing. Non-binding illustration; not a commercial offer or a revenue, profit or ROI guarantee.";
+
   function formatEuro(val) {
     return "€" + Math.round(val).toLocaleString("en-US");
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch {
+        // Fall back to execCommand when clipboard API rejects (e.g. unfocused tab or restricted context)
+      }
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    if (!ok) throw new Error("Copy command unavailable");
   }
 
   estimators.forEach((root) => {
@@ -1416,25 +1212,60 @@ leadForm?.addEventListener("submit", async (event) => {
     const unitsEl = root.querySelector('[name="est_units"]');
     const modelEl = root.querySelector('[name="est_model"]');
 
-    const monthlyOut = root.querySelector("[data-est-monthly]");
-    const annualOut = root.querySelector("[data-est-annual]");
-    const dailyOut = root.querySelector("[data-est-daily]");
+    const monthlyGrossOut = root.querySelector("[data-est-monthly-gross], [data-est-monthly]");
+    const monthlyNetOut = root.querySelector("[data-est-monthly-net]");
+    const annualNetOut = root.querySelector("[data-est-annual-net], [data-est-annual]");
     const utilOut = root.querySelector("[data-est-util]");
+
+    const modelNoteEl = root.querySelector("[data-est-model-note]");
+    const venueNoteEl = root.querySelector("[data-est-venue-note]");
+    const copyBtn = root.querySelector("[data-estimator-copy]");
+    const copyStatusEl = root.querySelector("[data-estimator-copy-status]");
 
     const expandBtn = root.querySelector("[data-estimator-expand]");
     const stage2Panel = root.querySelector("[data-estimator-stage2]");
     const stage2Form = root.querySelector("[data-estimator-form]");
-    const stage2Note = root.querySelector("[data-estimator-note]");
+
+    if (sessionsEl) {
+      sessionsEl.setAttribute("max", "14");
+      if (Number(sessionsEl.value) > 14) sessionsEl.value = "14";
+    }
+
+    function applyVenuePreset(venueName) {
+      const preset = VENUE_PRESETS[venueName];
+      if (!preset) return;
+      if (priceEl) priceEl.value = String(preset.price);
+      if (sessionsEl) sessionsEl.value = String(Math.min(14, preset.sessions));
+      if (daysEl) daysEl.value = String(preset.days);
+    }
+
+    function syncContextualNotes() {
+      if (modelNoteEl && modelEl) {
+        const note = MODEL_NOTES[modelEl.value] || MODEL_NOTES["Direct Purchase"];
+        modelNoteEl.textContent = note;
+      }
+      if (venueNoteEl && venueEl) {
+        const preset = VENUE_PRESETS[venueEl.value];
+        const text = preset?.note || "";
+        venueNoteEl.textContent = text;
+        venueNoteEl.hidden = !text;
+      }
+    }
 
     function getSnapshot() {
       const price = Math.max(0, Number(priceEl?.value || 0));
-      const sessions = Math.max(0, Number(sessionsEl?.value || 0));
-      const days = Math.max(1, Math.min(31, Number(daysEl?.value || 26)));
+      const rawSessions = Number(sessionsEl?.value || 0);
+      const sessions = Math.max(1, Math.min(14, rawSessions));
+      if (sessionsEl && rawSessions > 14) {
+        sessionsEl.value = "14";
+      }
+      const days = Math.max(1, Math.min(31, Number(daysEl?.value || 28)));
       const units = Math.max(1, Number(unitsEl?.value || 1));
       const monthlyGross = price * sessions * days * units;
-      const annualGross = monthlyGross * 12;
-      const dailyUsage = sessions * units;
+      const monthlyNet = monthlyGross / 1.19;
+      const annualNet = monthlyNet * 12;
       const utilisation = Math.min(100, Math.round((sessions / 14) * 100));
+
       return {
         venue: venueEl?.value || "Hotels & Spa",
         price,
@@ -1442,10 +1273,10 @@ leadForm?.addEventListener("submit", async (event) => {
         days,
         units,
         model: modelEl?.value || "Direct Purchase",
-        monthlyGross,
-        annualGross,
-        dailyUsage,
-        utilisation,
+        monthlyGross: Math.round(monthlyGross),
+        monthlyNet: Math.round(monthlyNet),
+        annualNet: Math.round(annualNet),
+        utilisation
       };
     }
 
@@ -1454,13 +1285,13 @@ leadForm?.addEventListener("submit", async (event) => {
         { el: priceEl, out: root.querySelector('[data-slider-val="est_price"]'), fmt: (v) => `€${v}` },
         { el: sessionsEl, out: root.querySelector('[data-slider-val="est_sessions"]'), fmt: (v) => `${v} / day` },
         { el: daysEl, out: root.querySelector('[data-slider-val="est_days"]'), fmt: (v) => `${v} days` },
-        { el: unitsEl, out: root.querySelector('[data-slider-val="est_units"]'), fmt: (v) => `${v} ${Number(v) === 1 ? "unit" : "units"}` },
+        { el: unitsEl, out: root.querySelector('[data-slider-val="est_units"]'), fmt: (v) => `${v} ${Number(v) === 1 ? "unit" : "units"}` }
       ];
       sliderPairs.forEach(({ el, out, fmt }) => {
         if (!el) return;
         const min = Number(el.min || 0);
         const max = Number(el.max || 100);
-        const val = Number(el.value || min);
+        const val = Math.min(max, Math.max(min, Number(el.value || min)));
         const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
         el.style.setProperty("--slider-pct", `${Math.max(0, Math.min(100, pct)).toFixed(2)}%`);
         if (out) out.textContent = fmt(val);
@@ -1476,19 +1307,56 @@ leadForm?.addEventListener("submit", async (event) => {
 
     function render(isInteractive = false) {
       syncSliderVisuals();
+      syncContextualNotes();
       const s = getSnapshot();
-      if (monthlyOut) monthlyOut.textContent = formatEuro(s.monthlyGross);
-      if (annualOut) annualOut.textContent = formatEuro(s.annualGross);
-      if (dailyOut) dailyOut.textContent = `${s.dailyUsage} / day`;
+      if (monthlyGrossOut) monthlyGrossOut.textContent = formatEuro(s.monthlyGross);
+      if (monthlyNetOut) monthlyNetOut.textContent = formatEuro(s.monthlyNet);
+      if (annualNetOut) annualNetOut.textContent = formatEuro(s.annualNet);
       if (utilOut) utilOut.textContent = `${s.utilisation}%`;
       if (isInteractive) {
-        [monthlyOut, annualOut, dailyOut, utilOut].forEach(pulseMetric);
+        [monthlyGrossOut, monthlyNetOut, annualNetOut, utilOut].forEach(pulseMetric);
       }
     }
 
-    [venueEl, priceEl, sessionsEl, daysEl, unitsEl, modelEl].forEach((el) => {
+    venueEl?.addEventListener("change", () => {
+      applyVenuePreset(venueEl.value);
+      render(true);
+    });
+
+    [priceEl, sessionsEl, daysEl, unitsEl, modelEl].forEach((el) => {
       el?.addEventListener("input", () => render(true));
       el?.addEventListener("change", () => render(true));
+    });
+
+    copyBtn?.addEventListener("click", async () => {
+      const s = getSnapshot();
+      const summary = [
+        "Cedeno D2 — Illustrative Business Case Summary",
+        `Venue Type: ${s.venue}`,
+        `Preferred Commercial Model: ${s.model}`,
+        `Inputs: €${s.price} gross/session | ${s.sessions} sessions/day | ${s.days} operating days/month | ${s.units} ${s.units === 1 ? "unit" : "units"}`,
+        `Monthly Gross (incl. 19% VAT): ${formatEuro(s.monthlyGross)}`,
+        `Est. Monthly Net (excl. VAT): ${formatEuro(s.monthlyNet)}`,
+        `Annual Net Potential: ${formatEuro(s.annualNet)}`,
+        `Indicative Utilisation (vs. 14/day): ${s.utilisation}%`,
+        "",
+        `Disclaimer: ${DISCLAIMER_TEXT}`
+      ].join("\n");
+
+      try {
+        await copyText(summary);
+        const origText = copyBtn.dataset.origLabel || copyBtn.textContent;
+        copyBtn.dataset.origLabel = origText;
+        copyBtn.textContent = "Summary copied";
+        if (copyStatusEl) copyStatusEl.textContent = "Estimate summary copied to clipboard.";
+        window.clearTimeout(copyBtn._copyTimer);
+        copyBtn._copyTimer = window.setTimeout(() => {
+          copyBtn.textContent = origText;
+          if (copyStatusEl) copyStatusEl.textContent = "";
+        }, 2600);
+      } catch {
+        if (copyStatusEl) copyStatusEl.textContent = "Unable to access clipboard — please copy values manually.";
+      }
     });
 
     expandBtn?.addEventListener("click", () => {
@@ -1520,34 +1388,35 @@ leadForm?.addEventListener("submit", async (event) => {
         {
           ...raw,
           type: snap.venue,
-          product: "Business Case Estimate",
+          product: "Business Case Estimate"
         },
         {
           formKind: "estimator",
           estimator: snap,
           language: currentLang,
-          source: window.location.href,
+          source: window.location.href
         }
       );
 
       const btn = stage2Form.querySelector('button[type="submit"]');
-      const copy = dictionary[currentLang];
+      const stage2Status = getOrCreateFormStatus(stage2Form);
+      const copy = getUiCopy();
       if (btn) {
         btn.disabled = true;
         btn.classList.remove("is-confirmed");
         btn.classList.add("is-submitting");
         btn.textContent = copy.formSubmitting;
       }
-      if (stage2Note) {
-        stage2Note.dataset.state = "pending";
-        stage2Note.textContent = copy.formSubmitting;
+      if (stage2Status) {
+        stage2Status.dataset.state = "pending";
+        stage2Status.textContent = copy.formSubmitting;
       }
 
       try {
         await window.CedenoLeadCapture.submitLead(payload);
-        if (stage2Note) {
-          stage2Note.dataset.state = "success";
-          stage2Note.textContent = copy.leadSaved(payload.name);
+        if (stage2Status) {
+          stage2Status.dataset.state = "success";
+          stage2Status.textContent = copy.leadSaved(payload.name);
         }
         if (btn) {
           btn.classList.remove("is-submitting");
@@ -1556,9 +1425,9 @@ leadForm?.addEventListener("submit", async (event) => {
         stage2Form.reset();
       } catch (err) {
         console.error("Estimator lead submission failed", err);
-        if (stage2Note) {
-          stage2Note.dataset.state = "error";
-          stage2Note.innerHTML = copy.leadErrorHtml;
+        if (stage2Status) {
+          stage2Status.dataset.state = "error";
+          stage2Status.innerHTML = copy.leadErrorHtml;
         }
         if (btn) {
           btn.classList.remove("is-submitting", "is-confirmed");
@@ -1567,12 +1436,50 @@ leadForm?.addEventListener("submit", async (event) => {
         if (btn) {
           btn.disabled = false;
           btn.classList.remove("is-submitting");
-          btn.textContent = stage2Form.dataset.submitLabel || "Request Tailored Operating Case";
+          btn.textContent = stage2Form.dataset.submitLabel || "Discuss this estimate";
         }
       }
     });
 
     render(false);
+  });
+})();
+
+/* ── Lightweight Copy Page Link Button ── */
+(function initCopyPageLinks() {
+  document.querySelectorAll("[data-copy-page-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const targetUrl = btn.getAttribute("data-copy-url") || window.location.href;
+      try {
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(targetUrl);
+            copied = true;
+          } catch {}
+        }
+        if (!copied) {
+          const ta = document.createElement("textarea");
+          ta.value = targetUrl;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        const orig = btn.dataset.origLabel || btn.textContent;
+        btn.dataset.origLabel = orig;
+        btn.textContent = "Link copied";
+        window.clearTimeout(btn._copyTimer);
+        btn._copyTimer = window.setTimeout(() => {
+          btn.textContent = orig;
+        }, 2400);
+      } catch {
+        // Ignore clipboard failure
+      }
+    });
   });
 })();
 
@@ -1633,11 +1540,11 @@ leadForm?.addEventListener("submit", async (event) => {
         if (e.key === "ArrowRight") {
           e.preventDefault();
           activate(activeIdx + 1, true);
-          steps[(activeIdx) % steps.length]?.focus();
+          steps[activeIdx % steps.length]?.focus();
         } else if (e.key === "ArrowLeft") {
           e.preventDefault();
           activate(activeIdx - 1, true);
-          steps[(activeIdx) % steps.length]?.focus();
+          steps[activeIdx % steps.length]?.focus();
         }
       });
     });

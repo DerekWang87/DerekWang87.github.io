@@ -2,16 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Cedeno Technologies</title>
-    <link rel="canonical" href="https://cedeno-tech.de/en/" />
-    <meta http-equiv="refresh" content="0; url=/en/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cedeno Technologies | Robotic Recovery Solutions for Professional Operators in Europe</title>
+    <meta name="description" content="Cedeno provides robotic recovery solutions for hotels and spas, fitness and recovery, beauty and longevity, and non-medical self-pay wellness environments across Europe." />
     <meta name="robots" content="noindex,follow" />
+    <link rel="canonical" href="https://cedeno-tech.de/en/" />
+    <meta property="og:site_name" content="Cedeno Technologies" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cedeno-tech.de/" />
+    <meta property="og:title" content="Cedeno Technologies | Robotic Recovery Solutions for Professional Operators in Europe" />
+    <meta property="og:description" content="Cedeno provides robotic recovery solutions for hotels and spas, fitness and recovery, beauty and longevity, and non-medical self-pay wellness environments across Europe." />
+    <meta property="og:image" content="https://cedeno-tech.de/assets/hero-ambient-poster.jpg?v=20261203-4" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta http-equiv="refresh" content="0; url=/en/" />
     <script>
       (function () {
-        var saved = null;
-        try { saved = localStorage.getItem('cedeno-lang'); } catch (e) {}
-        var isDe = saved === 'de' || (!saved && navigator.language && navigator.language.toLowerCase().indexOf('de') === 0);
-        window.location.replace((isDe ? '/de/' : '/en/') + window.location.hash);
+        window.location.replace('/en/' + window.location.search + window.location.hash);
       })();
     </script>
   </head>

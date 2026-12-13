@@ -1,50 +1,50 @@
 # Cedeno Technologies — Cedeno D2
 
-Cedeno Technologies is the exclusive DACH distributor for the Cedeno D2 commercial robotic massage system, providing site planning, installation, team training, maintenance coordination, and 48-hour after-sales service from Germany.
+Cedeno Technologies develops and commercialises the Cedeno D2 modular robotic recovery system for professional wellness, hospitality, fitness, aesthetic and non-medical self-pay operators across DACH and Europe, providing localisation, venue integration, compliance documentation and regional service coordination.
 
 ## Product Boundary
 
-Cedeno D2 is the only robotic massage system presented for sale on this website.
+Cedeno D2 is a commercial, non-medical robotic recovery system operated by trained venue teams.
 
-## Approved Product Facts
+## Core System Overview
 
-- 3 interchangeable massage attachments
-- 400% increase in the guest-to-operator ratio
-- 2x redundant force monitoring (dual independent circuits) plus emergency stop, collision detection, soft limits, body-boundary protection, and visual safeguards
-- 24/7 operation possible
-- GDPR-compliant 3D vision sensing and data protection
-- 230 V single-phase power supply; 20–45 minute sessions (back, shoulders, legs, full body)
+- Four modular end effectors (Multiheat, Shockwave non-medical mechanical percussion pulses, Acupoint, VitaCup), subject to contracted configuration and local regulations
+- Pre-session back-contour mapping and force-controlled robotic motion with guided tablet workflow
+- Multi-layer safety architecture: deterministic hardware safeguards (including bedside physical E-Stop, joint torque sensing and dual mechanical brakes), adaptive perception protection and end-effector energy interlocks
+- Compact planning base footprint (`580 × 580 mm`, `0.34 m²` base) beside a wellness bed; full room operating envelope, power and access verified in pre-deployment site dossier
+- Supervised commercial operation by trained staff (staggered start times and structured staff touchpoints)
 
-## Supported Commercial Scenarios
+## Priority Commercial Verticals
 
-- Fitness & Recovery (`/en/solutions/fitness-recovery/`, `/de/solutions/fitness-recovery/`)
-- Hotels & Resorts (`/en/solutions/hotels-resorts/`, `/de/solutions/hotels-resorts/`)
-- Beauty Salon (`/en/solutions/spa-wellness/`, `/de/solutions/spa-wellness/`)
-- Corporate Wellness (`/en/solutions/corporate-wellness/`, `/de/solutions/corporate-wellness/`)
+- Hotels & Spa (`/en/solutions/hotels-spa/`)
+- Fitness & Recovery (`/en/solutions/fitness-recovery/`)
+- Beauty & Longevity (`/en/solutions/beauty-longevity/`)
+- Physiotherapy Self-Pay (`/en/solutions/physiotherapy-self-pay/`)
 
-## Service Scope (Germany & DACH)
+## European Operations & Service Scope
 
-- On-site survey before contract (footprint, door width, power, delivery route)
-- Same-day reply for faults reported before 14:00 on working days; 48-hour on-site response
-- Spare parts stocked in Germany
-- Team instruction at commissioning and annual refresher in German
+- Pre-deployment site readiness check (room envelope, access doors, floor load, electrical power, network and hygiene workflow)
+- Delivery planning, commissioning, functional verification and hands-on bilingual staff onboarding
+- 3-tier European service workflow: remote diagnostics & triage, modular spare-parts / single-effector fallback continuity, and coordinated on-site service intervention under contractual SLAs
+- Live reference in Berlin: THE Spa, Radisson Collection Hotel Berlin (`/en/experience/`)
+- Exhibition: FIBO Cologne · April 8–11, 2027 · Hall 1 · Booth 1D50-05
 
 ## Claim Boundary
 
-Describe Cedeno D2 as a commercial wellness, relaxation, and recovery workflow system. Do not make medical treatment, diagnosis, cure, or clinical efficacy claims.
+Describe Cedeno D2 strictly as a commercial, non-medical wellness and recovery system. Do not make medical diagnosis, therapeutic, pain-relief, clinical efficacy, guaranteed ROI or 24/7 unmanned operation claims.
 
 ## Contact And Primary Sources
 
 - Contact: info@cedeno-tech.de
 - English Home: https://cedeno-tech.de/en/
-- German Home: https://cedeno-tech.de/de/
 - Product Overview: https://cedeno-tech.de/en/d2/
 - Specifications: https://cedeno-tech.de/en/d2/specifications/
-- Safety & Certifications: https://cedeno-tech.de/en/d2/safety/
-- Space & Installation: https://cedeno-tech.de/en/d2/installation/
+- Safety & Compliance: https://cedeno-tech.de/en/d2/safety/
+- Space, Installation & Hygiene: https://cedeno-tech.de/en/d2/installation/
 - Service & Support: https://cedeno-tech.de/en/d2/support/
-- Guest Experience: https://cedeno-tech.de/en/experience/
-- Why Cedeno (Trust & GDPR Compliance): https://cedeno-tech.de/en/why-us/
-- Resources & Brochures: https://cedeno-tech.de/en/resources/
-- Company: https://cedeno-tech.de/en/company/
+- Solutions & Business Case Estimator: https://cedeno-tech.de/en/solutions/
+- Live in Berlin (THE Spa): https://cedeno-tech.de/en/experience/
+- Partner with Cedeno: https://cedeno-tech.de/en/partner/
+- Company & Support: https://cedeno-tech.de/en/why-us/
+- Documentation, FAQs & Buyer Hub: https://cedeno-tech.de/en/resources/
 - Contact & Demo Request: https://cedeno-tech.de/en/contact/

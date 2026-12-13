@@ -18,7 +18,7 @@
         { text: "Live in Berlin", href: "/en/experience/" },
         { text: "Partner with Cedeno", href: "/en/partner/" },
         { text: "Company & Support", href: "/en/why-us/" },
-        { text: "Request a Demo", href: "/en/contact/#demo" }
+        { text: "Request a Demo", href: "/en/contact/?intent=berlin-demo#enquiry" }
       ],
       followHeading: "Follow us",
       copyright: "© 2026 Cedeno Technologies. All rights reserved.",
@@ -31,7 +31,8 @@
             links: [
               { text: "Cedeno D2", href: "/en/d2/" },
               { text: "How D2 Works", href: "/en/d2/#how-it-works" },
-              { text: "Business Case Estimator", href: "/en/solutions/#estimator" }
+              { text: "Business Case Estimator", href: "/en/solutions/#estimator" },
+              { text: "Resources & FAQs", href: "/en/resources/" }
             ]
           },
           {
@@ -49,7 +50,7 @@
               { text: "Live in Berlin · THE Spa", href: "/en/experience/" },
               { text: "Partner with Cedeno", href: "/en/partner/" },
               { text: "Company & Support", href: "/en/why-us/" },
-              { text: "FIBO Cologne · Hall 1 · 1D50-05", href: "/en/contact/#fibo" }
+              { text: "FIBO Cologne · Apr 8–11, 2027 · Hall 1 · 1D50-05", href: "/en/contact/?intent=fibo#enquiry" }
             ]
           }
         ],
@@ -85,7 +86,8 @@
             links: [
               { text: "Cedeno D2", href: "/de/d2/" },
               { text: "So funktioniert D2", href: "/de/d2/#how-it-works" },
-              { text: "Wirtschaftlichkeit", href: "/de/solutions/#direct-enquiry" }
+              { text: "Wirtschaftlichkeit", href: "/de/solutions/#direct-enquiry" },
+              { text: "Ressourcen & FAQs", href: "/de/resources/" }
             ]
           },
           {
@@ -103,7 +105,7 @@
               { text: "Live in Berlin · THE Spa", href: "/de/experience/" },
               { text: "Partner werden", href: "/de/partner/" },
               { text: "Unternehmen & Support", href: "/de/why-us/" },
-              { text: "FIBO Köln · Halle 1 · 1D50-05", href: "/de/contact/#fibo" }
+              { text: "FIBO Köln · 8.–11. Apr. 2027 · Halle 1 · 1D50-05", href: "/de/contact/#fibo" }
             ]
           }
         ],
@@ -119,18 +121,36 @@
 
   function readLanguage() {
     try {
-      const storedLanguage = localStorage.getItem(storageKey);
-      return supportedLanguages.has(storedLanguage) ? storedLanguage : "en";
+      const params = new URLSearchParams(window.location.search);
+      const queryLang = (params.get("lang") || "").toLowerCase();
+      if (supportedLanguages.has(queryLang)) {
+        return queryLang;
+      }
     } catch (error) {
-      return "en";
+      // Ignore URL parsing issues
     }
+
+    try {
+      const storedLanguage = localStorage.getItem(storageKey);
+      if (supportedLanguages.has(storedLanguage)) {
+        return storedLanguage;
+      }
+    } catch (error) {
+      // Ignore storage access issues
+    }
+
+    if (typeof navigator !== "undefined" && navigator.language && navigator.language.toLowerCase().startsWith("de")) {
+      return "de";
+    }
+    return "en";
   }
 
   function applyLegalLanguage(language) {
     const nextLanguage = supportedLanguages.has(language) ? language : "en";
     const cfg = navConfig[nextLanguage];
     document.documentElement.lang = nextLanguage;
-    document.title = document.body.dataset[`title${nextLanguage.toUpperCase()}`] || document.title;
+    const titleKey = nextLanguage === "de" ? "titleDe" : "titleEn";
+    document.title = document.body.dataset[titleKey] || document.title;
 
     languageBlocks.forEach((block) => {
       const isActive = block.dataset.langContent === nextLanguage;
