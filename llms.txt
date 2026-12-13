@@ -8,10 +8,11 @@ Cedeno D2 is a commercial, non-medical robotic recovery system operated by train
 
 ## Core System Overview
 
-- Four modular end effectors (Multiheat, Shockwave non-medical mechanical percussion pulses, Acupoint, VitaCup), subject to contracted configuration and local regulations
-- Pre-session back-contour mapping and force-controlled robotic motion with guided tablet workflow
-- Multi-layer safety architecture: deterministic hardware safeguards (including bedside physical E-Stop, joint torque sensing and dual mechanical brakes), adaptive perception protection and end-effector energy interlocks
-- Compact planning base footprint (`580 × 580 mm`, `0.34 m²` base) beside a wellness bed; full room operating envelope, power and access verified in pre-deployment site dossier
+- 6-DOF collaborative robotic arm with closed-loop force control and guided tablet workflow
+- Four modular end effectors: Multiheat · Contoured Thermal Glide (European standard configurations operate with external contact warmth only, RF/EMS deactivated; optional RF/EMS-enabled configurations are supplied solely to operators fulfilling applicable national qualification, authority notification and documentation requirements, e.g., German NiSV Fachkunde), Shockwave (non-medical mechanical percussion pulses, not medical ESWT or ultrasound), Acupoint (myofascial-line gliding), and VitaCup (sensor-controlled vacuum cupping)
+- Pre-session 3D back-contour scanning processed exclusively in local volatile memory (RAM) to calculate trajectory and safety boundaries and immediately cleared at the end of every session — zero image storage on disk, zero biometric template retention, zero cloud upload
+- Multi-layer safety architecture: dedicated bedside wireless stop button within reach of the guest paired with the physical Emergency Stop (E-Stop) button on the system, joint torque sensing, dual mechanical brakes, adaptive perception protection and end-effector energy interlocks
+- Confirmed hardware parameters: `580 × 580 mm` (`0.34 m²`) system base footprint (`~8–10 m²+` typical room planning envelope), `240 W` rated power (`220–230 V AC`, dedicated circuit with local RCD/FI residual-current protection), `~140 kg` net weight, `≤ 55 dB(A)` standard gliding noise, `IPX4` splash-proof
 - Supervised commercial operation by trained staff (staggered start times and structured staff touchpoints)
 
 ## Priority Commercial Verticals

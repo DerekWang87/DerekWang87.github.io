@@ -1,36 +1,3 @@
-/* ── Phase C: Zero-Clutter Option 1 vs Option 2 Typography Switcher (?type=option1|option2) ── */
-(function initTypographyOption() {
-  const storageKey = "cedeno-typography";
-  const valid = new Set(["option1", "option2"]);
-  const params = new URLSearchParams(window.location.search);
-  const queryOpt = (params.get("type") || "").toLowerCase();
-  let active = "option2";
-
-  if (valid.has(queryOpt)) {
-    active = queryOpt;
-    try {
-      sessionStorage.setItem(storageKey, active);
-    } catch {}
-  } else {
-    try {
-      const saved = sessionStorage.getItem(storageKey);
-      if (valid.has(saved)) active = saved;
-    } catch {}
-  }
-
-  document.documentElement.dataset.typography = active;
-
-  if (active === "option1") {
-    document.querySelectorAll('a[href^="/"]').forEach((a) => {
-      const raw = a.getAttribute("href");
-      if (!raw || raw.startsWith("//") || raw.includes("type=")) return;
-      const [pathAndQuery, hash = ""] = raw.split("#");
-      const sep = pathAndQuery.includes("?") ? "&" : "?";
-      a.setAttribute("href", `${pathAndQuery}${sep}type=option1${hash ? "#" + hash : ""}`);
-    });
-  }
-})();
-
 /* ── Wave 1: Cookie-less First-Touch UTM & Referrer Attribution (sessionStorage) ── */
 (function initFirstTouchAttribution() {
   const storageKey = "cedeno-first-touch";
@@ -176,6 +143,7 @@ const revealObserver = new IntersectionObserver(
     ".d2-overview-showcase",
     ".effector-carousel",
     ".home-video-showcase",
+    ".home-berlin-preview",
     ".berlin-live-card",
     ".scenarios-rail-head",
     ".home-testimonials-head",
@@ -262,8 +230,7 @@ if (!isLegalPage) {
       if (pathLangMatch) {
         const nextPath = window.location.pathname.replace(/^\/(en|de)(?=\/|$)/, `/${targetLang}`);
         if (nextPath !== window.location.pathname) {
-          const typeSuffix = document.documentElement.dataset.typography === "option1" ? "?type=option1" : "";
-          window.location.href = nextPath + typeSuffix + window.location.hash;
+          window.location.href = nextPath + window.location.hash;
           return;
         }
       }
@@ -408,12 +375,12 @@ if (!isLegalPage) {
     ? [
         {
           num: "01",
-          title: "Multiheat",
+          title: "Multiheat · Contoured Thermal Glide",
           badge: "★ Flaggschiff-Hauptaufsatz · I",
           zones: "Schultern · Oberer Rücken · Unterer Rücken · Bauch",
-          desc: "RF-Tiefenwärme, Kontaktwärme und sanfte EMS-Impulse in einem konturgenauen Gleiten — unser wichtigstes Signature-Ritual.",
+          desc: "Konturgenaue Kontaktwärme und sanftes mechanisches Gleiten für Öl-Wellness-Rituale — vorkonfiguriert für gewerbliche Standorte in der EU ohne verpflichtende Strahlenschutz-Lizenzhürden.",
           img: "/assets/effectors/multiheat-head.png",
-          pills: ["RF · Wärme · EMS kombiniert", "Tiefe, gleichmäßige Wärme", "Optimal für Öl-Anwendungen"],
+          pills: ["Konturgenaue Kontaktwärme", "EU-Standardkonfiguration", "Für Öl-Rituale optimiert"],
           cta: "Multiheat im Detail ansehen ↓"
         },
         {
@@ -450,12 +417,12 @@ if (!isLegalPage) {
     : [
         {
           num: "01",
-          title: "Multiheat",
+          title: "Multiheat · Contoured Thermal Glide",
           badge: "★ Flagship Primary · I",
           zones: "Shoulders · Upper Back · Lower Back · Abdomen",
-          desc: "RF deep warmth, contact heat and gentle EMS in one contoured glide — our #1 commercial signature ritual.",
+          desc: "Contoured contact warmth and smooth mechanical gliding for oil wellness rituals — configured for EU commercial venues without mandatory radiation-licensing hurdles.",
           img: "/assets/effectors/multiheat-head.png",
-          pills: ["RF · Heat · EMS Combined", "Deep, Even Warmth", "Direct Skin + Oil Protocol"],
+          pills: ["Contoured Contact Warmth", "EU Standard Config", "Made for Oil Rituals"],
           venues: "Hotels & Spa · Beauty & Longevity",
           cta: "See how D2 works ↓"
         },
@@ -694,46 +661,6 @@ if (!isLegalPage) {
   });
 
   startAutoPlay();
-})();
-
-// Homepage Showcase Video Sound / Bilingual Voiceover Toggle
-(function initVideoSoundToggle() {
-  const frame = document.querySelector(".home-video-frame");
-  if (!frame) return;
-  const video = frame.querySelector("video");
-  const source = video?.querySelector("source");
-  const btn = frame.querySelector("[data-video-sound-toggle]");
-  const label = frame.querySelector("[data-sound-label]");
-  if (!video || !btn) return;
-  const isDe = currentLang === "de" || document.documentElement.lang === "de";
-
-  const expectedSrc = isDe
-    ? "/assets/cedeno-d2-showcase-de.mp4?v=20261124-de1"
-    : "/assets/cedeno-d2-showcase.mp4?v=20261124-vo1";
-  if (source && source.getAttribute("src") !== expectedSrc) {
-    source.setAttribute("src", expectedSrc);
-    video.load();
-  }
-
-  function syncState() {
-    const unmuted = !video.muted;
-    btn.setAttribute("aria-pressed", unmuted ? "true" : "false");
-    if (label) {
-      label.textContent = unmuted
-        ? (isDe ? "Ton aus · DE Voiceover" : "Mute · EN Voiceover")
-        : (isDe ? "Ton an · DE Voiceover" : "Sound On · EN Voiceover");
-    }
-  }
-
-  btn.addEventListener("click", () => {
-    video.muted = !video.muted;
-    if (!video.muted && video.paused) {
-      video.play().catch(() => {});
-    }
-    syncState();
-  });
-
-  video.addEventListener("volumechange", syncState);
 })();
 
 const leadForm = document.querySelector("#lead-form");

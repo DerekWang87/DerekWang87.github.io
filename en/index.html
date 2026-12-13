@@ -18,7 +18,7 @@
     <meta property="og:image" content="https://cedeno-tech.de/assets/hero-ambient-poster.jpg?v=20261203-4" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/styles.css?v=20261213-w1" />
+    <link rel="stylesheet" href="/styles.css?v=20261213-w2" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,11 +38,15 @@
     {
       "@type": "Product",
       "name": "Cedeno D2",
-      "description": "Modular robotic recovery system for hotels and spas, fitness and recovery, beauty and longevity, and non-medical self-pay wellness environments across Europe.",
+      "description": "Modular 6-DOF collaborative robotic recovery system for hotels and spas, fitness and recovery, beauty and longevity, and non-medical self-pay wellness environments across Europe.",
       "brand": {"@type": "Brand", "name": "Cedeno Technologies"},
       "additionalProperty": [
-        {"@type": "PropertyValue", "name": "End effectors", "value": "Modular end-effector platform (configuration dependent)"},
-        {"@type": "PropertyValue", "name": "Operation", "value": "Sensor-controlled robotic recovery with trained staff support"}
+        {"@type": "PropertyValue", "name": "Kinematics", "value": "6-DOF collaborative robotic arm"},
+        {"@type": "PropertyValue", "name": "Base footprint", "value": "580 x 580 mm (0.34 m2)"},
+        {"@type": "PropertyValue", "name": "Rated power", "value": "240 W (220-230 V AC, dedicated RCD/FI circuit)"},
+        {"@type": "PropertyValue", "name": "End effectors", "value": "4 modular heads; Multiheat European standard operates with external contact warmth only (RF/EMS deactivated)"},
+        {"@type": "PropertyValue", "name": "3D contour mapping privacy", "value": "Processed exclusively in local volatile memory (RAM) and immediately cleared at session end"},
+        {"@type": "PropertyValue", "name": "Stop controls", "value": "Dedicated bedside wireless stop button within reach of the guest, paired with the physical Emergency Stop (E-Stop) on the system"}
       ]
     }
   ]
@@ -82,8 +86,8 @@
           <span data-hero-video-label>Pause video</span>
         </button>
         <div class="hero-spec-pins" aria-label="Cedeno D2 core hardware capabilities">
-          <div class="hero-spec-pin"><span class="hero-spec-dot" aria-hidden="true"></span><span class="hero-spec-num">01</span><span class="hero-spec-label">Contour Mapping</span></div>
-          <div class="hero-spec-pin"><span class="hero-spec-dot" aria-hidden="true"></span><span class="hero-spec-num">02</span><span class="hero-spec-label">Force-Controlled Arm</span></div>
+          <div class="hero-spec-pin"><span class="hero-spec-dot" aria-hidden="true"></span><span class="hero-spec-num">01</span><span class="hero-spec-label">Local RAM Contour Map</span></div>
+          <div class="hero-spec-pin"><span class="hero-spec-dot" aria-hidden="true"></span><span class="hero-spec-num">02</span><span class="hero-spec-label">6-DOF Force-Controlled Arm</span></div>
           <div class="hero-spec-pin"><span class="hero-spec-dot" aria-hidden="true"></span><span class="hero-spec-num">03</span><span class="hero-spec-label">4 Modular Effectors</span></div>
         </div>
         <div class="cinema-hero-content">
@@ -159,20 +163,32 @@
           <button type="button" class="how-d2-step" data-chapter-step="3" data-step-num="04" aria-pressed="false">
             <span>Step 04</span>
             <h3>Guest &amp; Staff Controls</h3>
-            <p>Physical E-Stop, intensity control and staff alert always ready.</p>
+            <p>Dedicated bedside wireless stop button, physical system E-Stop and tablet control always ready.</p>
           </button>
         </div>
       </section>
 
-      <section class="home-video-showcase" aria-label="Cedeno D2 showcase video">
-        <div class="home-video-frame">
-          <button type="button" class="video-sound-toggle" data-video-sound-toggle aria-pressed="false">
-            <span class="berlin-live-dot" aria-hidden="true"></span>
-            <span data-sound-label>Sound On &middot; EN Voiceover</span>
-          </button>
-          <video autoplay muted loop playsinline controls preload="metadata" poster="/assets/hero-r2s-kv.jpg">
-            <source src="/assets/cedeno-d2-showcase.mp4?v=20261124-vo1" type="video/mp4" />
-          </video>
+      <section class="home-berlin-preview" aria-label="Berlin THE Spa real-scene preview">
+        <div class="home-berlin-preview-shell">
+          <div class="home-berlin-preview-media">
+            <figure class="home-berlin-preview-primary">
+              <img src="/assets/experience/step-04-finish.jpg?v=20261213-w2" alt="Cedeno D2 6-DOF collaborative robotic arm in a calm session at THE Spa Berlin" loading="lazy" />
+              <span class="berlin-live-badge"><span class="berlin-live-dot" aria-hidden="true"></span>THE Spa Berlin &middot; Real-Scene Preview</span>
+            </figure>
+            <figure class="home-berlin-preview-secondary">
+              <img src="/assets/experience/step-03-control.jpg?v=20261213-w2" alt="Multiheat contoured thermal glide detail during live operation at THE Spa Berlin" loading="lazy" />
+            </figure>
+          </div>
+          <div class="home-berlin-preview-copy">
+            <p class="eyebrow">Berlin THE Spa Real-Scene Preview</p>
+            <h2>Real hardware. <em>Live</em> hotel operation.</h2>
+            <p class="section-lede">Unretouched spa photography from daily commercial bookings in Berlin &mdash; 580 &times; 580 mm base, 240 W rated power and 6-DOF closed-loop force control.</p>
+            <p class="home-berlin-preview-note">Our European B2B product film is currently being updated for commercial launch. Book a live 15-minute video walkthrough directly from Berlin or experience the system in person.</p>
+            <div class="spec-actions">
+              <a class="button primary" href="/en/contact/?intent=video-intro#enquiry">Book a 15-Min Walkthrough</a>
+              <a class="button secondary" href="/en/contact/?intent=berlin-demo#enquiry">Book a Berlin Live Demo</a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -192,10 +208,10 @@
             </figure>
             <div class="berlin-photo-stack">
               <figure>
-                <img src="/assets/berlin/berlin-thespa-acupoint.jpg" alt="Cedeno D2 Acupoint end effector during a Berlin session" loading="lazy" />
+                <img src="/assets/experience/step-02-scan.jpg?v=20261213-w2" alt="Cedeno D2 3D back-contour mapping before session start at THE Spa Berlin" loading="lazy" />
               </figure>
               <figure>
-                <img src="/assets/berlin/berlin-thespa-close.jpg" alt="Cedeno D2 Multiheat session detail at THE Spa Berlin" loading="lazy" />
+                <img src="/assets/berlin/berlin-thespa-close.jpg" alt="Cedeno D2 Multiheat contoured thermal glide detail at THE Spa Berlin" loading="lazy" />
               </figure>
             </div>
           </div>
@@ -219,7 +235,7 @@
             <a class="link-more" href="/en/solutions/">Explore all solutions &rarr;</a>
           </div>
           <div class="scenarios-rail" aria-label="Four priority operator verticals">
-            <article class="solution-card"><a href="/en/solutions/hotels-spa/"><img src="/assets/scenes/hotel.jpg?v=20261127-5" alt="Hotels and Spa" loading="lazy" /><div><h3>Hotels &amp; Spa</h3><p>Add bookable recovery capacity beyond therapist hours to lift off-peak RevPATR.</p><div class="solution-micro-specs"><span>0.34 m&sup2; Base</span><span>Existing Staff</span><span>Off-Peak Slots</span></div></div></a></article>
+            <article class="solution-card"><a href="/en/solutions/hotels-spa/"><img src="/assets/experience/step-01-checkin.jpg?v=20261213-w2" alt="Cedeno D2 prepared beside a wellness bed in a hotel spa suite" loading="lazy" /><div><h3>Hotels &amp; Spa</h3><p>Add bookable recovery capacity beyond therapist hours to lift off-peak RevPATR.</p><div class="solution-micro-specs"><span>580 &times; 580 mm</span><span>Existing Staff</span><span>Off-Peak Slots</span></div></div></a></article>
             <article class="solution-card"><a href="/en/solutions/fitness-recovery/"><img src="/assets/scenes/fitness-center.jpg?v=20261127-6" alt="Fitness and Recovery" loading="lazy" /><div><h3>Fitness &amp; Recovery</h3><p>Make post-training recovery bookable inside the member journey with Pilot-to-Rollout scaling.</p><div class="solution-micro-specs"><span>0.34 m&sup2; Base</span><span>Member Add-On</span><span>4 Effectors</span></div></div></a></article>
             <article class="solution-card"><a href="/en/solutions/beauty-longevity/"><img src="/assets/scenes/wellness-center.jpg?v=20261127-3" alt="Beauty and Longevity" loading="lazy" /><div><h3>Beauty &amp; Longevity</h3><p>Pair repeatable body rituals alongside infrared sauna, cold plunge and LED light sessions.</p><div class="solution-micro-specs"><span>0.34 m&sup2; Base</span><span>Contrast Pairing</span><span>Non-Medical</span></div></div></a></article>
             <article class="solution-card"><a href="/en/solutions/physiotherapy-self-pay/"><img src="/assets/scenes/community-service-center.jpg?v=20261127-3" alt="Physiotherapy Self-Pay" loading="lazy" /><div><h3>Physiotherapy Self-Pay</h3><p>A separate non-medical self-pay wellness offer clearly separated from clinical physiotherapy.</p><div class="solution-micro-specs"><span>Non-Medical</span><span>Self-Pay Menu</span><span>4-Way Separation</span></div></div></a></article>
@@ -278,7 +294,7 @@
           <p class="cta-micro-note">15-minute walkthrough &middot; Live from Berlin &middot; DACH+ team &middot; No obligation</p>
         </div>
       </section>
-      <p class="compliance-footnote">All Cedeno D2 programmes are non-medical wellness applications. Configuration availability and operator requirements vary by configuration and local regulations.</p>
+      <p class="compliance-footnote">All Cedeno D2 programmes are non-medical wellness applications. European standard configurations operate with external contact warmth only (RF/EMS deactivated). Optional RF/EMS-enabled configurations are supplied solely to operators fulfilling applicable national qualification, authority notification and documentation requirements (e.g., German NiSV Fachkunde).</p>
     </main>
     <footer class="site-footer">
       <div class="footer-inner">
@@ -353,6 +369,6 @@
         </div>
       </div>
     </footer>
-    <script src="/script.js?v=20261213-w1" defer></script>
+    <script src="/script.js?v=20261213-w2" defer></script>
   </body>
 </html>
