@@ -16,22 +16,24 @@
         { text: "Cedeno D2", href: "/en/d2/" },
         { text: "Solutions", href: "/en/solutions/" },
         { text: "Live in Berlin", href: "/en/experience/" },
-        { text: "Partner with Cedeno", href: "/en/partner/" },
-        { text: "Company & Support", href: "/en/why-us/" },
-        { text: "Request a Demo", href: "/en/contact/#demo" }
+        { text: "Partners", href: "/en/partner/" },
+        { text: "Company", href: "/en/why-us/" },
+        { text: "Book a Demo", href: "/en/contact/#demo" }
       ],
       followHeading: "Follow us",
       copyright: "© 2026 Cedeno Technologies. All rights reserved.",
       footer: {
         brandHref: "/en/",
         tagline: "Robotic recovery systems for commercial venues across Europe.",
+        compliance: "Cedeno D2 is a commercial non-medical robotic wellness and recovery system. Standard setup operates via pure contact heat; optional RF & gentle EMS require applicable local certification. Specifications verified at Berlin reference site.",
         columns: [
           {
-            heading: "Platform",
+            heading: "Cedeno D2",
             links: [
-              { text: "Cedeno D2", href: "/en/d2/" },
-              { text: "How D2 Works", href: "/en/d2/#how-it-works" },
-              { text: "Business Case Estimator", href: "/en/solutions/#estimator" }
+              { text: "System Overview", href: "/en/d2/" },
+              { text: "Room Integration", href: "/en/d2/#room-footprint" },
+              { text: "Specifications", href: "/en/d2/specifications/" },
+              { text: "Safety & Compliance", href: "/en/d2/safety/" }
             ]
           },
           {
@@ -40,16 +42,25 @@
               { text: "Hotels & Spa", href: "/en/solutions/hotels-spa/" },
               { text: "Fitness & Recovery", href: "/en/solutions/fitness-recovery/" },
               { text: "Beauty & Longevity", href: "/en/solutions/beauty-longevity/" },
-              { text: "Physiotherapy Self-Pay", href: "/en/solutions/physiotherapy-self-pay/" }
+              { text: "Physio Self-Pay", href: "/en/solutions/physiotherapy-self-pay/" }
             ]
           },
           {
-            heading: "Company & Events",
+            heading: "Company",
             links: [
               { text: "Live in Berlin", href: "/en/experience/" },
-              { text: "Partner with Cedeno", href: "/en/partner/" },
-              { text: "Company & Support", href: "/en/why-us/" },
-              { text: "FIBO Cologne · Hall 1 · 1D50-05", href: "/en/contact/#fibo" }
+              { text: "Partners", href: "/en/partner/" },
+              { text: "About Cedeno", href: "/en/why-us/" },
+              { text: "Resources", href: "/en/resources/" }
+            ]
+          },
+          {
+            heading: "Connect",
+            links: [
+              { text: "Book a Demo", href: "/en/contact/#demo" },
+              { text: "Case Estimator", href: "/en/solutions/#estimator" },
+              { text: "FIBO 2027 · 1D50-05", href: "/en/contact/#fibo" },
+              { text: "Service & Support", href: "/en/d2/support/" }
             ]
           }
         ],
@@ -70,8 +81,8 @@
         { text: "Cedeno D2", href: "/de/d2/" },
         { text: "Lösungen", href: "/de/solutions/" },
         { text: "Live in Berlin", href: "/de/experience/" },
-        { text: "Partner werden", href: "/de/partner/" },
-        { text: "Unternehmen & Support", href: "/de/why-us/" },
+        { text: "Partner", href: "/de/partner/" },
+        { text: "Unternehmen", href: "/de/why-us/" },
         { text: "Demo anfragen", href: "/de/contact/#demo" }
       ],
       followHeading: "Folgen Sie uns",
@@ -79,13 +90,15 @@
       footer: {
         brandHref: "/de/",
         tagline: "Robotische Recovery-Systeme für professionelle Betreiber in Europa.",
+        compliance: "Cedeno D2 ist ein gewerbliches, nicht-medizinisches robotisches Wellness- und Recovery-System. Standardbetrieb mit reiner Kontaktwärme; optionale RF & sanfte EMS erfordern entsprechende lokale Zertifizierung. Spezifikationen am Berliner Referenzstandort verifiziert.",
         columns: [
           {
-            heading: "Plattform",
+            heading: "Cedeno D2",
             links: [
-              { text: "Cedeno D2", href: "/de/d2/" },
-              { text: "So funktioniert D2", href: "/de/d2/#how-it-works" },
-              { text: "Wirtschaftlichkeit", href: "/de/solutions/#direct-enquiry" }
+              { text: "Systemübersicht", href: "/de/d2/" },
+              { text: "Raumintegration", href: "/de/d2/#room-footprint" },
+              { text: "Technische Daten", href: "/de/d2/specifications/" },
+              { text: "Sicherheit", href: "/de/d2/safety/" }
             ]
           },
           {
@@ -94,16 +107,25 @@
               { text: "Hotels & Spa", href: "/de/solutions/hotels-spa/" },
               { text: "Fitness & Recovery", href: "/de/solutions/fitness-recovery/" },
               { text: "Beauty & Longevity", href: "/de/solutions/beauty-longevity/" },
-              { text: "Physiotherapie Selbstzahler", href: "/de/solutions/physiotherapy-self-pay/" }
+              { text: "Physio-Selbstzahler", href: "/de/solutions/physiotherapy-self-pay/" }
             ]
           },
           {
-            heading: "Unternehmen & Events",
+            heading: "Unternehmen",
             links: [
               { text: "Live in Berlin", href: "/de/experience/" },
-              { text: "Partner werden", href: "/de/partner/" },
-              { text: "Unternehmen & Support", href: "/de/why-us/" },
-              { text: "FIBO Köln · Halle 1 · 1D50-05", href: "/de/contact/#fibo" }
+              { text: "Partner", href: "/de/partner/" },
+              { text: "Über Cedeno", href: "/de/why-us/" },
+              { text: "Ressourcen", href: "/de/resources/" }
+            ]
+          },
+          {
+            heading: "Kontakt",
+            links: [
+              { text: "Demo anfragen", href: "/de/contact/#demo" },
+              { text: "Potenzialrechner", href: "/de/solutions/#estimator" },
+              { text: "FIBO 2027 · 1D50-05", href: "/de/contact/#fibo" },
+              { text: "Service & Support", href: "/de/d2/support/" }
             ]
           }
         ],
@@ -193,6 +215,11 @@
           }
         });
       });
+
+      const footerCompliance = document.querySelector(".footer-compliance");
+      if (footerCompliance && cfg.footer.compliance) {
+        footerCompliance.textContent = cfg.footer.compliance;
+      }
 
       const legalLinks = document.querySelectorAll(".site-footer .legal-links a");
       cfg.footer.legal.forEach((item, idx) => {

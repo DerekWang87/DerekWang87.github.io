@@ -145,7 +145,7 @@ const dictionary = {
       "Cedeno Technologies is the exclusive German distributor for R2 robotic recovery solutions, with local consulting, deployment support, training, and after-sales service for wellness centers, hotels, salons, recovery studios, senior living operators, and channel partners.",
     metrics: [
       "flexible recovery attachments",
-      "increase in the patient-to-operator/masseur ratio",
+      "multi-unit oversight by existing staff",
       "safety through redundant force monitoring",
       "operation possible"
     ],
@@ -207,7 +207,7 @@ const dictionary = {
     scenarioTexts: [
       "Robotic recovery room for standardized commercial body-care services.",
       "Upgrade existing recovery rooms with robot-assisted service capacity.",
-      "Add body relaxation and contouring-support experiences beside beauty treatments.",
+      "Add calm, repeatable body recovery experiences beside aesthetic and longevity services.",
       "Offer supervised wellness access for neighborhood health and relaxation programs.",
       "Offer calm, repeatable body relaxation sessions for guests who want a comfortable guided wellness experience.",
       "Create bookable guest wellness services inside rooms, spa areas, or private suites.",
@@ -242,8 +242,8 @@ const dictionary = {
       "What local installation, training and after-sales support does Cedeno provide for R2 partners in Germany and DACH?"
     ],
     faqTexts: [
-      "Cedeno R2 helps operators add a repeatable robotic recovery offering. 24/7 operation is possible, and the system is positioned for a 400% increase in the patient-to-operator/masseur ratio.",
-      "Cedeno R2 is designed to support commercial wellness workflows, not replace professional judgment. Its 3 flexible recovery attachments and repeatable setup help operators offer guided recovery services alongside staff.",
+      "Cedeno D2 helps operators add a repeatable robotic recovery offering operated by trained existing staff during venue hours.",
+      "Cedeno D2 is designed to support commercial wellness workflows, not replace professional therapists. Modular recovery effectors and a repeatable setup help operators offer guided wellness sessions alongside staff.",
       "Cedeno R2 provides double safety through redundant force monitoring. Cedeno supports planning, training, and safety guidance for each operating site.",
       "Cedeno R2 supports commercial wellness centers, recovery studios, hotels and resorts, relaxation recovery rooms, and channel partners. Cedeno helps each operator plan the R2 room and service workflow.",
       "Cedeno supports R2 partners in Germany and DACH with planning, training, maintenance coordination, and after-sales support. Contact Cedeno to discuss a local R2 deployment."
@@ -290,7 +290,7 @@ const dictionary = {
       "Cedeno Technologies ist der exklusive deutsche Distributor für R2 Roboter-Recovery-Lösungen, mit lokaler Beratung, Unterstützung bei der Implementierung, Schulung und After-Sales-Service für Wellness-Center, Hotels, Salons, Recovery-Studios, Seniorenresidenzen und Vertriebspartner.",
     metrics: [
       "flexible Recoveryaufsätze",
-      "Steigerung des Verhältnisses Patient zu Bediener/Masseur:in",
+      "Betreuung mehrerer Systeme durch bestehendes Personal",
       "Sicherheit durch redundante Kraftüberwachung",
       "Betrieb möglich"
     ],
@@ -387,8 +387,8 @@ const dictionary = {
       "Welche lokale Installation, Schulung und After-Sales-Unterstützung bietet Cedeno für R2 Partner in Deutschland und der DACH-Region?"
     ],
     faqTexts: [
-      "Cedeno R2 hilft Betreibern, ein wiederholbares Roboter-Recoveryangebot einzuführen. Ein Betrieb rund um die Uhr ist möglich, und das System ist auf eine Steigerung des Verhältnisses Patient zu Bediener/Masseur:in um 400 % ausgelegt.",
-      "Cedeno R2 ist dafür konzipiert, kommerzielle Wellness-Workflows zu unterstützen, nicht professionelles Urteilsvermögen zu ersetzen. Seine 3 flexiblen Recoveryaufsätze und der wiederholbare Aufbau helfen Betreibern, geführte Recoveryangebote gemeinsam mit ihrem Personal anzubieten.",
+      "Cedeno D2 hilft Betreibern, ein wiederholbares robotisches Recovery-Angebot einzuführen, das während der Öffnungszeiten vom bestehenden Team bedient wird.",
+      "Cedeno D2 ist dafür konzipiert, kommerzielle Wellness-Workflows zu unterstützen, nicht professionelle Therapeuten zu ersetzen. Modulare Effektoren und ein wiederholbarer Ablauf unterstützen geführte Wellness-Sessions neben dem Personal.",
       "Cedeno R2 bietet doppelte Sicherheit durch redundante Kraftüberwachung. Cedeno unterstützt Planung, Schulung und Sicherheitshinweise für jeden Betriebsstandort.",
       "Cedeno R2 unterstützt kommerzielle Wellness-Center, Recovery-Studios, Hotels und Resorts, Entspannungs-Recoveryräume sowie Vertriebspartner. Cedeno hilft jedem Betreiber bei der Planung des R2-Raums und Service-Workflows.",
       "Cedeno unterstützt R2 Partner in Deutschland und der DACH-Region mit Planung, Schulung, Wartungskoordination und After-Sales-Support. Kontaktieren Sie Cedeno, um eine lokale R2-Implementierung zu besprechen."
@@ -615,46 +615,49 @@ applyLanguage(currentLang);
           title: "Multiheat",
           badge: "★ Flaggschiff-Hauptaufsatz · I",
           zones: "Schultern · Oberer Rücken · Unterer Rücken · Bauch",
-          desc: "Konturgenaue Kontaktwärme für gleichmäßige Öl-Recovery — unser wichtigstes Signature-Ritual. Optional mit RF-Tiefenwärme und sanftem EMS konfigurierbar, sofern lokale Qualifikationen vorliegen.",
+          desc: "Konturgenaue Kontaktwärme für gleichmäßige Öl-Recovery. RF und sanfte EMS bleiben ab Werk aus — nur für zertifizierte Studios.",
           img: "/assets/effectors/multiheat-head.png",
           pills: [
-            "Reiner Kontaktwärme-Modus",
-            { label: "RF & EMS optional*", switchable: true },
-            "Für Öl-Recovery"
+            "Reine Kontaktwärme",
+            { label: "RF & EMS optional*", switchable: true }
           ],
           complianceNote:
-            '<strong>*Compliance-bereit ab Werk:</strong> Standardmäßig im reinen Kontaktwärme-Modus ohne Zusatzqualifikation betreibbar (RF &amp; EMS deaktiviert). Die Aktivierung von RF/EMS setzt je nach Markt qualifiziertes Fachpersonal voraus (in Deutschland: NiSV-Fachkunde). <a class="d2-compliance-link" href="/de/d2/safety/">Sicherheit &amp; Compliance &rarr;</a>',
-          cta: "Multiheat im Detail ansehen ↓"
+            '*Standardbetrieb mit reiner Kontaktwärme ohne Zertifikat. Optionale RF &amp; EMS sind ab Werk deaktiviert und erfordern Fachkunde (in DE: NiSV). <a class="d2-compliance-link" href="/de/d2/safety/">Sicherheit &amp; Compliance &rarr;</a>',
+          venues: "Hotels & Spa · Beauty & Longevity",
+          cta: "So funktioniert D2 ↓"
         },
         {
           num: "02",
           title: "Shockwave",
           badge: "Tiefen-Recovery · II",
           zones: "Schultern · Oberer Rücken · Unterer Rücken",
-          desc: "Schnelle mechanische Impulse bis tief in verspannte Muskelschichten — ideal nach dem Sport oder langen Bürotagen.",
+          desc: "Schnelle mechanische Impulse entlang der Rückenmuskulatur — ideal nach dem Sport oder langen Bürotagen.",
           img: "/assets/effectors/shockwave-head.png",
-          pills: ["Lockert feste Zonen", "Entspannung nach dem Sport", "Vitalisierendes Gefühl"],
-          cta: "Shockwave im Detail ansehen ↓"
+          pills: ["Tiefenimpuls", "Nach dem Training"],
+          venues: "Fitness & Recovery · Hotels & Spa",
+          cta: "So funktioniert D2 ↓"
         },
         {
           num: "03",
           title: "Acupoint",
           badge: "Präzisionsdruck · III",
           zones: "Schultern · Oberer Rücken · Unterer Rücken",
-          desc: "Den Fingerspitzen nachempfundener Druck, Kneten und Klopfen entlang jeder Rückenkontur.",
+          desc: "Fingerspitzen-ähnlicher Druck, Kneten und Klopfen entlang jeder Rückenkontur — sanft geführt per Echtzeit-Kraftregelung.",
           img: "/assets/effectors/acupoint-head.png",
-          pills: ["Löst Spannungen", "Mildert Alltagsbelastung", "Tiefe Entspannung"],
-          cta: "Acupoint im Detail ansehen ↓"
+          pills: ["Präzisionsdruck", "Echtzeit-Kraft"],
+          venues: "Hotels & Spa · Physio-Selbstzahler",
+          cta: "So funktioniert D2 ↓"
         },
         {
           num: "04",
           title: "VitaCup · Cupping",
           badge: "Spezial-Upgrade · IV",
           zones: "Schultern · Oberer Rücken · Unterer Rücken",
-          desc: "Rhythmisches Unterdruck-Schröpfen, Gua-Sha-Technik und sanftes Gleiten mit sensorgesteuertem Ansaugen und Lösen.",
+          desc: "Rhythmisches Unterdruck-Schröpfen, Gua Sha und sanftes Gleiten in einem Modul — mit sensorgesteuertem Ansaugen und Lösen.",
           img: "/assets/effectors/vitacup-head.png",
-          pills: ["Sensorgesteuertes Vakuum", "Rhythmisches Gleiten", "Spürbare Entlastung"],
-          cta: "VitaCup im Detail ansehen ↓"
+          pills: ["Sensor-Vakuum", "Rhythmisches Gleiten"],
+          venues: "Beauty & Longevity · Hotels & Spa",
+          cta: "So funktioniert D2 ↓"
         }
       ]
     : [
@@ -663,15 +666,14 @@ applyLanguage(currentLang);
           title: "Multiheat",
           badge: "★ Flagship Primary · I",
           zones: "Shoulders · Upper Back · Lower Back · Abdomen",
-          desc: "Contoured contact warmth for smooth, full-back oil recovery — our #1 commercial signature ritual. Configurable with RF deep warmth and gentle EMS where local qualifications apply.",
+          desc: "Contoured contact warmth for smooth full-back oil recovery. RF and gentle EMS stay off unless enabled by certified venues.",
           img: "/assets/effectors/multiheat-head.png",
           pills: [
-            "Pure Contact Heat Mode",
-            { label: "Optional RF & EMS*", switchable: true },
-            "Made for Oil Recovery"
+            "Pure Contact Heat",
+            { label: "Optional RF & EMS*", switchable: true }
           ],
           complianceNote:
-            '<strong>*Compliance-ready setup:</strong> Runs out of the box in pure Contact Heat mode with RF &amp; EMS disabled &mdash; no special certification required. RF and EMS activation requires qualified personnel where regulated (e.g., NiSV certification in Germany). <a class="d2-compliance-link" href="/en/d2/safety/">Safety &amp; compliance &rarr;</a>',
+            '*Runs out of the box in pure Contact Heat mode&mdash;no permit needed. Optional RF &amp; EMS stay off by default and require certification (e.g. NiSV in DE). <a class="d2-compliance-link" href="/en/d2/safety/">Safety &amp; compliance &rarr;</a>',
           venues: "Hotels & Spa · Beauty & Longevity",
           cta: "See how D2 works ↓"
         },
@@ -680,9 +682,9 @@ applyLanguage(currentLang);
           title: "Shockwave",
           badge: "Core Recovery · II",
           zones: "Shoulders · Upper Back · Lower Back",
-          desc: "Rapid mechanical pulses that reach deep into tight muscles — ideal after training or long desk days.",
+          desc: "Rapid mechanical pulses targeting tight muscles along the back\u2014built for post-training recovery and long desk days.",
           img: "/assets/effectors/shockwave-head.png",
-          pills: ["Loosens Tight Spots", "Post-Workout Relaxation", "Revitalising Feel"],
+          pills: ["Deep Pulse Recovery", "Post-Workout Feel"],
           venues: "Fitness & Recovery · Hotels & Spa",
           cta: "See how D2 works ↓"
         },
@@ -691,10 +693,10 @@ applyLanguage(currentLang);
           title: "Acupoint",
           badge: "Precision Touch · III",
           zones: "Shoulders · Upper Back · Lower Back",
-          desc: "Fingertip-inspired pressure, kneading and tapping along every contour of the back.",
+          desc: "Fingertip-inspired pressure, kneading and tapping along back contours, smoothly guided by real-time force control.",
           img: "/assets/effectors/acupoint-head.png",
-          pills: ["Releases Tension", "Eases Everyday Fatigue", "Deep Relaxation"],
-          venues: "Hotels & Spa · Physiotherapy Self-Pay",
+          pills: ["Precision Pressure", "Real-Time Force"],
+          venues: "Hotels & Spa · Physio Self-Pay",
           cta: "See how D2 works ↓"
         },
         {
@@ -702,9 +704,9 @@ applyLanguage(currentLang);
           title: "VitaCup · Cupping",
           badge: "Specialty Add-On · IV",
           zones: "Shoulders · Upper Back · Lower Back",
-          desc: "Rhythmic suction cupping, gua sha and gliding in one end effector — with sensor-controlled suction and release.",
+          desc: "Rhythmic suction cupping, gua sha and smooth gliding in one module\u2014with sensor-controlled suction and gentle release.",
           img: "/assets/effectors/vitacup-head.png",
-          pills: ["Sensor-Controlled Vacuum", "Rhythmic Gliding", "Soothing Release"],
+          pills: ["Sensor Vacuum", "Rhythmic Gliding"],
           venues: "Beauty & Longevity · Hotels & Spa",
           cta: "See how D2 works ↓"
         }
@@ -1433,8 +1435,10 @@ leadForm?.addEventListener("submit", async (event) => {
   const estimators = document.querySelectorAll("[data-business-estimator]");
   if (!estimators.length) return;
 
+  const isDe = document.documentElement.lang === "de";
+
   function formatEuro(val) {
-    return "€" + Math.round(val).toLocaleString("en-US");
+    return "€" + Math.round(val).toLocaleString(isDe ? "de-DE" : "en-US");
   }
 
   estimators.forEach((root) => {
@@ -1481,9 +1485,9 @@ leadForm?.addEventListener("submit", async (event) => {
     function syncSliderVisuals() {
       const sliderPairs = [
         { el: priceEl, out: root.querySelector('[data-slider-val="est_price"]'), fmt: (v) => `€${v}` },
-        { el: sessionsEl, out: root.querySelector('[data-slider-val="est_sessions"]'), fmt: (v) => `${v} / day` },
-        { el: daysEl, out: root.querySelector('[data-slider-val="est_days"]'), fmt: (v) => `${v} days` },
-        { el: unitsEl, out: root.querySelector('[data-slider-val="est_units"]'), fmt: (v) => `${v} ${Number(v) === 1 ? "unit" : "units"}` },
+        { el: sessionsEl, out: root.querySelector('[data-slider-val="est_sessions"]'), fmt: (v) => (isDe ? `${v} / Tag` : `${v} / day`) },
+        { el: daysEl, out: root.querySelector('[data-slider-val="est_days"]'), fmt: (v) => (isDe ? `${v} Tage` : `${v} days`) },
+        { el: unitsEl, out: root.querySelector('[data-slider-val="est_units"]'), fmt: (v) => (isDe ? `${v} ${Number(v) === 1 ? "System" : "Systeme"}` : `${v} ${Number(v) === 1 ? "unit" : "units"}`) },
       ];
       sliderPairs.forEach(({ el, out, fmt }) => {
         if (!el) return;
@@ -1508,7 +1512,7 @@ leadForm?.addEventListener("submit", async (event) => {
       const s = getSnapshot();
       if (monthlyOut) monthlyOut.textContent = formatEuro(s.monthlyGross);
       if (annualOut) annualOut.textContent = formatEuro(s.annualGross);
-      if (dailyOut) dailyOut.textContent = `${s.dailyUsage} / day`;
+      if (dailyOut) dailyOut.textContent = isDe ? `${s.dailyUsage} / Tag` : `${s.dailyUsage} / day`;
       if (utilOut) utilOut.textContent = `${s.utilisation}%`;
       if (isInteractive) {
         [monthlyOut, annualOut, dailyOut, utilOut].forEach(pulseMetric);
@@ -1624,6 +1628,7 @@ leadForm?.addEventListener("submit", async (event) => {
     function activate(idx, animate = true) {
       activeIdx = (idx + steps.length) % steps.length;
       const activeStep = steps[activeIdx];
+      if (!activeStep) return;
 
       steps.forEach((step, i) => {
         const isCurrent = i === activeIdx;
@@ -1641,18 +1646,20 @@ leadForm?.addEventListener("submit", async (event) => {
       const stepTitle = activeStep.querySelector("h3")?.textContent?.trim() || "";
       const stepDesc = activeStep.querySelector("p")?.textContent?.trim() || "";
 
-      if (mainReadout && animate) {
-        mainReadout.classList.add("is-transitioning");
-        window.setTimeout(() => {
-          if (numOut) numOut.textContent = `${stepNum} / 0${steps.length}`;
-          if (titleOut) titleOut.textContent = stepTitle;
-          if (descOut) descOut.textContent = stepDesc;
-          mainReadout.classList.remove("is-transitioning");
-        }, 120);
-      } else {
+      const applyReadout = () => {
         if (numOut) numOut.textContent = `${stepNum} / 0${steps.length}`;
         if (titleOut) titleOut.textContent = stepTitle;
         if (descOut) descOut.textContent = stepDesc;
+      };
+
+      if (mainReadout && animate && (titleOut || descOut || numOut)) {
+        mainReadout.classList.add("is-transitioning");
+        window.setTimeout(() => {
+          applyReadout();
+          mainReadout.classList.remove("is-transitioning");
+        }, 120);
+      } else {
+        applyReadout();
       }
     }
 

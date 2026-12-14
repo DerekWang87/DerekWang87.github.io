@@ -7730,8 +7730,8 @@ body:has(.subpage) {
   box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.08);
 }
 
-/* ── Cross-Device Responsive Hardening (Tablet <=1080px & Mobile <=720px) ── */
-@media (max-width: 1080px) {
+/* ── Cross-Device Responsive Hardening (Tablet <=1180px & Mobile <=720px) ── */
+@media (max-width: 1180px) {
   .site-header {
     min-height: 64px;
     padding: 0 4vw;
@@ -7930,7 +7930,7 @@ h2 {
   transform: translateY(-1px);
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .site-nav .nav-cta {
     border-radius: 4px;
     border-bottom: 1px solid rgba(226, 196, 130, 0.42);
@@ -8473,8 +8473,8 @@ body.legal-page .site-footer {
 
 .footer-matrix {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr));
-  gap: clamp(28px, 3.6vw, 56px);
+  grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr));
+  gap: clamp(22px, 2.8vw, 44px);
   align-items: start;
 }
 
@@ -8664,6 +8664,10 @@ body.legal-page .site-footer {
   .footer-matrix {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 28px;
+  }
+
+  .footer-brand-col {
+    grid-column: 1 / -1;
   }
 }
 
@@ -10159,6 +10163,7 @@ html[lang="de"] h1,
 html[lang="de"] h2 {
   text-wrap: balance;
   hyphens: manual;
+  overflow-wrap: break-word;
 }
 
 .d2-hotspot-title-group {
@@ -10168,4 +10173,169 @@ html[lang="de"] h2 {
 .d2-hotspot-title-group h1 {
   max-width: none;
   text-wrap: pretty;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   Wave 1 Copy & Anti-Overflow Guardrails (20261214-copyopt)
+   ══════════════════════════════════════════════════════════════════ */
+#end-effectors,
+#room-footprint,
+#how-it-works,
+#specifications,
+#intelligent-safety,
+#estimator {
+  scroll-margin-top: 132px;
+}
+
+.footprint-legend-body,
+.footprint-fact,
+.d2-vanta-tab,
+.estimator-slider-label {
+  overflow-wrap: break-word;
+}
+
+html[lang="de"] .footprint-legend-body,
+html[lang="de"] .footprint-fact,
+html[lang="de"] .d2-vanta-tab,
+html[lang="de"] .estimator-slider-label {
+  hyphens: auto;
+}
+
+.d2-chapter-bar {
+  gap: 10px;
+  padding: 14px 18px;
+}
+
+.d2-chapter-readout {
+  justify-content: flex-end;
+}
+
+.d2-chapter-readout-main {
+  gap: 6px 12px;
+}
+
+/* Inline spec & form sub-links (plain text links, not .button) */
+.spec-inline-link,
+.form-sub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--gold-lt);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.spec-inline-link:hover,
+.form-sub-link:hover {
+  color: var(--aqua);
+  transform: translateX(2px);
+}
+
+.form-micro-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: -2px;
+}
+
+.form-micro-row .form-micro-note {
+  grid-column: auto;
+  margin: 0;
+  text-align: left;
+}
+
+/* Option A1: Compact Berlin Cabin Integration Card on /experience/ */
+.berlin-cabin-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: clamp(22px, 3vw, 32px) clamp(24px, 3.4vw, 38px);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(25, 55, 47, 0.88) 0%, rgba(15, 34, 29, 0.92) 100%);
+  border: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.14), 0 18px 42px rgba(0, 0, 0, 0.24);
+}
+
+.berlin-cabin-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.berlin-cabin-copy .eyebrow {
+  margin: 0;
+}
+
+.berlin-cabin-copy h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.berlin-cabin-copy p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+.berlin-cabin-action {
+  flex-shrink: 0;
+}
+
+/* Unified Footer Compliance Footnote */
+.footer-compliance {
+  margin: 0 0 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(247, 245, 240, 0.06);
+  font-size: 0.74rem;
+  line-height: 1.58;
+  color: rgba(164, 184, 177, 0.82);
+  max-width: 96ch;
+}
+
+@media (max-width: 720px) {
+  .berlin-cabin-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .form-micro-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .button {
+    white-space: normal;
+    line-height: 1.3;
+    padding: 11px 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .d2-subnav-inner {
+    padding: 0 10px;
+  }
+
+  .d2-subnav-links {
+    gap: 2px;
+  }
+
+  .d2-subnav-links a {
+    padding: 0 6px;
+    font-size: 0.7rem;
+    letter-spacing: 0.01em;
+  }
 }

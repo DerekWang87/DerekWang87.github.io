@@ -10,7 +10,7 @@
     <link rel="alternate" hreflang="en" href="https://cedeno-tech.de/en/solutions/hotels-spa/" />
     <link rel="alternate" hreflang="de" href="https://cedeno-tech.de/de/solutions/hotels-spa/" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/styles.css?v=20261210-c1" />
+    <link rel="stylesheet" href="/styles.css?v=20261214-copyopt" />
   </head>
   <body>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -24,9 +24,9 @@
         <a href="/en/d2/">Cedeno D2</a>
         <a href="/en/solutions/" class="is-active">Solutions</a>
         <a href="/en/experience/">Live in Berlin</a>
-        <a href="/en/partner/">Partner with Cedeno</a>
-        <a href="/en/why-us/">Company &amp; Support</a>
-        <a href="/en/contact/#demo" class="nav-cta">Request a Demo</a>
+        <a href="/en/partner/">Partners</a>
+        <a href="/en/why-us/">Company</a>
+        <a href="/en/contact/#demo" class="nav-cta">Book a Demo</a>
       </nav>
       <div class="language-switch" aria-label="Language switcher">
         <button type="button" class="lang-button active" data-lang="en" aria-pressed="true">EN</button>
@@ -43,21 +43,21 @@
 
       <section class="page-section">
         <div class="card-grid">
-          <article><h3>01 · Operating Challenge</h3><p>Therapist bottlenecks often leave off-peak and evening demand unserved.</p></article>
-          <article><h3>02 · Scope &amp; Boundaries</h3><p>Standardised wellness sessions for defined hours; complements manual treatments without 24/7 unattended claims.</p></article>
-          <article><h3>03 · Guest Journey</h3><p>Reception booking, contour mapping, 20–45 min session with controls in reach, routine turnaround.</p></article>
-          <article><h3>04 · Pricing Models</h3><p>Pay-per-session menu add-on, suite package or extended-hour bookable slot.</p></article>
-          <article><h3>05 · Staffing &amp; Training</h3><p>Trained spa or reception staff guide setup and supervision.</p></article>
-          <article><h3>06 · Space &amp; Integration</h3><p>0.34 m² footprint; room layout and optional Experience Suite confirmed during site check.</p></article>
-          <article><h3>07 · Best-Fit Effectors</h3><p>Multiheat (contoured warmth) and Acupoint (fingertip-inspired gliding).</p></article>
-          <article><h3>08 · Live Proof</h3><p>Live Berlin hotel spa reference at THE Spa, Estrel Tower, alongside broader Asian spa deployments.</p></article>
+          <article><h3>01 &middot; Operating Challenge</h3><p>Therapist bottlenecks often leave off-peak and evening spa demand unserved.</p></article>
+          <article><h3>02 &middot; Scope &amp; Boundaries</h3><p>Standardised wellness sessions during staffed spa hours&mdash;designed to complement therapist treatments.</p></article>
+          <article><h3>03 &middot; Guest Journey</h3><p>Reception booking, contour mapping, guided session with controls in reach, and routine turnaround.</p></article>
+          <article><h3>04 &middot; Pricing Models</h3><p>Pay-per-session menu add-on, suite package, or extended-hour bookable wellness slot.</p></article>
+          <article><h3>05 &middot; Staffing &amp; Training</h3><p>Trained spa or reception staff handle room readiness, onboarding, and daily oversight.</p></article>
+          <article><h3>06 &middot; Space &amp; Integration</h3><p>Integrates into standard hotel treatment rooms without structural remodeling. <a href="/en/d2/#room-footprint">Specs &rarr;</a></p></article>
+          <article><h3>07 &middot; Best-Fit Effectors</h3><p>Multiheat (pure Contact Heat by default) and Acupoint (precision pressure sequences).</p></article>
+          <article><h3>08 &middot; Live Proof</h3><p>Live Berlin hotel spa reference at THE Spa, Estrel Tower, alongside broader Asian spa deployments.</p></article>
         </div>
       </section>
 
       <section class="page-section" id="estimator" data-business-estimator aria-label="Business Case Estimator">
         <div class="section-head">
           <p class="eyebrow">Business Case Estimator</p>
-          <h2>Estimate your operating case.</h2>
+          <h2>Estimate venue potential.</h2>
           <p class="section-lede">Model daily sessions and pricing in seconds.</p>
         </div>
         <div class="estimator-shell">
@@ -71,18 +71,6 @@
                 <option value="Physiotherapy Self-Pay">Physiotherapy Self-Pay</option>
                 </select>
               </label>
-              <label>Expected Session Price (&euro;)
-                <input type="number" name="est_price" min="10" max="500" step="1" value="55" />
-              </label>
-              <label>Paid Sessions per Day
-                <input type="number" name="est_sessions" min="1" max="20" step="1" value="6" />
-              </label>
-              <label>Operating Days per Month
-                <input type="number" name="est_days" min="1" max="31" step="1" value="26" />
-              </label>
-              <label>Number of D2 Units
-                <input type="number" name="est_units" min="1" max="20" step="1" value="1" />
-              </label>
               <label>Preferred Commercial Model
                 <select name="est_model">
                   <option value="Direct Purchase">Direct Purchase</option>
@@ -90,6 +78,46 @@
                   <option value="Partner / Project Model">Partner / Project Model</option>
                 </select>
               </label>
+              <div class="estimator-slider-field">
+                <div class="estimator-slider-head">
+                  <label class="estimator-slider-label" for="est-price-slider">Session Price (&euro;)</label>
+                  <strong class="estimator-slider-readout" data-slider-val="est_price">&euro;55</strong>
+                </div>
+                <div class="effort-slider-wrap">
+                  <input class="effort-slider" id="est-price-slider" type="range" name="est_price" min="10" max="200" step="1" value="55" />
+                  <div class="effort-slider-ticks" aria-hidden="true"><span>&euro;10</span><span>&euro;70</span><span>&euro;135</span><span>&euro;200</span></div>
+                </div>
+              </div>
+              <div class="estimator-slider-field">
+                <div class="estimator-slider-head">
+                  <label class="estimator-slider-label" for="est-sessions-slider">Sessions / Day</label>
+                  <strong class="estimator-slider-readout" data-slider-val="est_sessions">6 / day</strong>
+                </div>
+                <div class="effort-slider-wrap">
+                  <input class="effort-slider" id="est-sessions-slider" type="range" name="est_sessions" min="1" max="14" step="1" value="6" />
+                  <div class="effort-slider-ticks" aria-hidden="true"><span>1</span><span>5</span><span>10</span><span>14</span></div>
+                </div>
+              </div>
+              <div class="estimator-slider-field">
+                <div class="estimator-slider-head">
+                  <label class="estimator-slider-label" for="est-days-slider">Days / Month</label>
+                  <strong class="estimator-slider-readout" data-slider-val="est_days">26 days</strong>
+                </div>
+                <div class="effort-slider-wrap">
+                  <input class="effort-slider" id="est-days-slider" type="range" name="est_days" min="1" max="31" step="1" value="26" />
+                  <div class="effort-slider-ticks" aria-hidden="true"><span>1</span><span>10</span><span>20</span><span>31</span></div>
+                </div>
+              </div>
+              <div class="estimator-slider-field">
+                <div class="estimator-slider-head">
+                  <label class="estimator-slider-label" for="est-units-slider">D2 Units</label>
+                  <strong class="estimator-slider-readout" data-slider-val="est_units">1 unit</strong>
+                </div>
+                <div class="effort-slider-wrap">
+                  <input class="effort-slider" id="est-units-slider" type="range" name="est_units" min="1" max="10" step="1" value="1" />
+                  <div class="effort-slider-ticks" aria-hidden="true"><span>1</span><span>4</span><span>7</span><span>10</span></div>
+                </div>
+              </div>
             </div>
             <div class="estimator-results">
               <div class="estimator-metrics">
@@ -98,8 +126,8 @@
                 <div class="estimator-metric"><span>Estimated Daily Usage</span><strong data-est-daily>0 / day</strong></div>
                 <div class="estimator-metric"><span>Indicative Utilisation</span><strong data-est-util>0%</strong></div>
               </div>
-              <p class="estimator-disclaimer">Indicative estimate based on your inputs (14 slots/day ceiling) &mdash; not a profit or ROI guarantee.</p>
-              <button type="button" class="button primary" data-estimator-expand aria-expanded="false">Request a tailored operating case</button>
+              <p class="estimator-disclaimer">Illustrative planning estimate only&mdash;not a revenue guarantee.</p>
+              <button type="button" class="button primary" data-estimator-expand aria-expanded="false">Request operating case</button>
             </div>
           </div>
 
@@ -137,14 +165,13 @@
         </div>
         <div class="cta-action-col">
           <div class="cta-actions">
-          <a class="button primary" href="/en/contact/#demo">Request a video introduction</a>
-          <a class="button secondary" href="/en/experience/">See Berlin Reference</a>
-        </div>
-          <p class="cta-micro-note">15-minute walkthrough &middot; Live from Berlin &middot; DACH+ team &middot; No obligation</p>
+            <a class="button primary" href="/en/contact/#demo">Request video intro</a>
+            <a class="button secondary" href="/en/experience/">See Berlin Reference</a>
+          </div>
+          <p class="cta-micro-note">Direct from Berlin &middot; DACH+ team &middot; No obligation</p>
         </div>
       </section>
-      <p class="note-block">Interested in commercial representation or distribution? <a href="/en/partner/">Partner with Cedeno &rarr;</a></p>
-      <p class="compliance-footnote">All Cedeno D2 programmes are non-medical wellness applications. Configuration availability, PMS scope and operator requirements vary by local regulations.</p>
+      <p class="note-block">Interested in commercial representation or distribution? <a href="/en/partner/">Explore Partners &rarr;</a></p>
     </main>
     <section class="cookie-consent" id="data-protection" aria-label="Essential browser storage">
       <div class="consent-shell">
@@ -186,12 +213,13 @@
               </a>
             </div>
           </div>
-          <nav class="footer-col" aria-label="Platform">
-            <h2>Platform</h2>
+          <nav class="footer-col" aria-label="Cedeno D2">
+            <h2>Cedeno D2</h2>
             <ul class="footer-col-list">
-              <li><a href="/en/d2/">Cedeno D2</a></li>
-              <li><a href="/en/d2/#how-it-works">How D2 Works</a></li>
-              <li><a href="/en/solutions/#estimator">Business Case Estimator</a></li>
+              <li><a href="/en/d2/">System Overview</a></li>
+              <li><a href="/en/d2/#room-footprint">Room Integration</a></li>
+              <li><a href="/en/d2/specifications/">Specifications</a></li>
+              <li><a href="/en/d2/safety/">Safety &amp; Compliance</a></li>
             </ul>
           </nav>
           <nav class="footer-col" aria-label="Solutions">
@@ -200,22 +228,32 @@
               <li><a href="/en/solutions/hotels-spa/">Hotels &amp; Spa</a></li>
               <li><a href="/en/solutions/fitness-recovery/">Fitness &amp; Recovery</a></li>
               <li><a href="/en/solutions/beauty-longevity/">Beauty &amp; Longevity</a></li>
-              <li><a href="/en/solutions/physiotherapy-self-pay/">Physiotherapy Self-Pay</a></li>
+              <li><a href="/en/solutions/physiotherapy-self-pay/">Physio Self-Pay</a></li>
             </ul>
           </nav>
-          <nav class="footer-col" aria-label="Company and Events">
-            <h2>Company &amp; Events</h2>
+          <nav class="footer-col" aria-label="Company">
+            <h2>Company</h2>
             <ul class="footer-col-list">
               <li><a href="/en/experience/">Live in Berlin</a></li>
-              <li><a href="/en/partner/">Partner with Cedeno</a></li>
-              <li><a href="/en/why-us/">Company &amp; Support</a></li>
-              <li><a href="/en/contact/#fibo">FIBO Cologne &middot; Hall 1 &middot; 1D50-05</a></li>
+              <li><a href="/en/partner/">Partners</a></li>
+              <li><a href="/en/why-us/">About Cedeno</a></li>
+              <li><a href="/en/resources/">Resources</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Connect">
+            <h2>Connect</h2>
+            <ul class="footer-col-list">
+              <li><a href="/en/contact/#demo">Book a Demo</a></li>
+              <li><a href="/en/solutions/#estimator">Case Estimator</a></li>
+              <li><a href="/en/contact/#fibo">FIBO 2027 &middot; 1D50-05</a></li>
+              <li><a href="/en/d2/support/">Service &amp; Support</a></li>
             </ul>
           </nav>
         </div>
         <div class="footer-wordmark-wrap" aria-hidden="true">
           <span class="footer-wordmark">CEDENO</span>
         </div>
+        <p class="footer-compliance">Cedeno D2 is a commercial non-medical robotic wellness and recovery system. Standard setup operates via pure contact heat; optional RF &amp; gentle EMS require applicable local certification. Specifications verified at Berlin reference site.</p>
         <div class="footer-bottom">
           <div class="footer-meta">
             <p class="footer-copy">&copy; 2026 Cedeno Technologies. All rights reserved.</p>
@@ -230,6 +268,6 @@
       </div>
     </footer>
     <script src="/lead-capture.js?v=20261207-1" defer></script>
-    <script src="/script.js?v=20261210-c1" defer></script>
+    <script src="/script.js?v=20261214-copyopt" defer></script>
   </body>
 </html>

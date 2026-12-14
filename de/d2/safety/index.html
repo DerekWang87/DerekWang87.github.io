@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cedeno D2 Sicherheit & Zertifikate</title>
-    <meta name="description" content="Sicherheitsmechanismen des Cedeno D2: redundante Kraftüberwachung, Kollisionserkennung, Soft Limits, Not-Aus und Konformitätsdokumentation." />
+    <title>Sicherheit &amp; Compliance | Technik &amp; Betrieb | Cedeno D2</title>
+    <meta name="description" content="Sicherheitsarchitektur, Doppel-Not-Aus, dokumentierte CE-Konformität und lokale RAM-Datenlöschung für das robotische Recovery-System Cedeno D2." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://cedeno-tech.de/de/d2/safety/" />
     <link rel="alternate" hreflang="en" href="https://cedeno-tech.de/en/d2/safety/" />
     <link rel="alternate" hreflang="de" href="https://cedeno-tech.de/de/d2/safety/" />
     <link rel="alternate" hreflang="x-default" href="https://cedeno-tech.de/en/d2/safety/" />
-    <meta property="og:title" content="Cedeno D2 Sicherheit & Zertifikate" />
-    <meta property="og:description" content="Sicherheitsmechanismen des Cedeno D2: redundante Kraftüberwachung, Kollisionserkennung, Soft Limits, Not-Aus und Konformitätsdokumentation." />
+    <meta property="og:title" content="Sicherheit &amp; Compliance | Technik &amp; Betrieb | Cedeno D2" />
+    <meta property="og:description" content="Sicherheitsarchitektur, Doppel-Not-Aus, dokumentierte CE-Konformität und lokale RAM-Datenlöschung für das robotische Recovery-System Cedeno D2." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cedeno-tech.de/de/d2/safety/" />
     <meta property="og:image" content="https://cedeno-tech.de/assets/hero-d2-session.jpg" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/styles.css?v=20261210-c1" />
+    <link rel="stylesheet" href="/styles.css?v=20261214-copyopt" />
   </head>
   <body>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -30,8 +30,8 @@
         <a href="/de/d2/" class="is-active">Cedeno D2</a>
         <a href="/de/solutions/">Lösungen</a>
         <a href="/de/experience/">Live in Berlin</a>
-        <a href="/de/partner/">Partner werden</a>
-        <a href="/de/why-us/">Unternehmen &amp; Support</a>
+        <a href="/de/partner/">Partner</a>
+        <a href="/de/why-us/">Unternehmen</a>
         <a href="/de/contact/#demo" class="nav-cta">Demo anfragen</a>
       </nav>
       <div class="language-switch" aria-label="Sprachauswahl">
@@ -39,94 +39,117 @@
         <button type="button" class="lang-button active" data-lang="de" aria-pressed="true">DE</button>
       </div>
     </header>
+    <nav class="d2-subnav" aria-label="Cedeno D2 Navigation">
+      <div class="d2-subnav-inner">
+        <a class="d2-subnav-title" href="/de/d2/">Cedeno D2</a>
+        <div class="d2-subnav-links">
+          <a href="/de/d2/#end-effectors">Effektoren</a>
+          <a href="/de/d2/#room-footprint">Raumplan</a>
+          <a href="/de/d2/#how-it-works">Ablauf</a>
+          <a href="/de/d2/specifications/">Technik</a>
+          <a href="/de/d2/safety/" class="is-current">Sicherheit</a>
+        </div>
+      </div>
+    </nav>
     <main class="subpage">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/de/">Startseite</a><a href="/de/d2/">Cedeno D2</a><span>Sicherheit</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/de/">Startseite</a><a href="/de/d2/">Cedeno D2</a><span>Sicherheit &amp; Compliance</span></nav>
       <section class="page-hero">
-        <p class="eyebrow">Sicherheit</p>
-        <h1>Sicherheit &amp; Zertifikate</h1>
-        <p class="page-lede">Zertifiziert nach internationalen Mensch-Roboter-Sicherheitsstandards kombiniert der Cedeno D2 feinfühlige Kraftsensorik, 3D-Körpergrenzschutz und direkte Gastkontrolle für ein rundum sicheres Erlebnis.</p>
+        <p class="eyebrow">Sicherheit &amp; Compliance</p>
+        <h1>Sicherheit, mehrstufig gedacht.</h1>
+        <p class="page-lede">Drehmomentsensorik, Doppelbremse, Raumüberwachung und Doppel-Not-Aus.</p>
       </section>
+
       <section class="page-section">
         <div class="safety-figma-showcase">
           <div class="safety-figma-copy">
             <p class="eyebrow">Schutzarchitektur</p>
-            <h2>Mehrschichtiger Schutz – entwickelt für höchste Sicherheit.</h2>
-            <p class="section-lede">Integrierte Sicherheitssteuerungen erfüllen internationale Mensch-Roboter-Sicherheitsnormen (zertifiziert nach PL d / Kat. 3) und sorgen während der gesamten Recovery für sanften, verlässlichen Schutz.</p>
+            <h2>Gebaut für kontrollierten Kontakt.</h2>
+            <p class="section-lede">Durchgehende Kraft- und Bereichsüberwachung in jeder Session.</p>
 
-            <div class="safety-figma-rows" aria-label="Hardware-Sicherheitsmerkmale">
+            <div class="safety-figma-rows" aria-label="Zentrale Hardware-Schutzfunktionen">
               <div class="safety-figma-row">
-                <div class="safety-figma-metric">0,1<small>Nm</small></div>
+                <div class="safety-figma-metric">Drehmoment</div>
                 <div class="safety-figma-divider" aria-hidden="true"></div>
                 <div class="safety-figma-detail">
-                  <strong>Integrierter Gelenk-Drehmomentsensor</strong>
-                  <span>Erkennt bereits feinste Widerstandsänderungen (0,1 Nm Genauigkeit) und passt die Bewegung sofort an oder stoppt.</span>
+                  <strong>Gelenk-Drehmomentsensorik</strong>
+                  <span>Löst bei überschrittenen Kraftgrenzen sofort einen kontrollierten Stopp aus.</span>
                 </div>
               </div>
               <div class="safety-figma-row">
-                <div class="safety-figma-metric">1<small>mm</small></div>
+                <div class="safety-figma-metric">Doppelbremse</div>
                 <div class="safety-figma-divider" aria-hidden="true"></div>
                 <div class="safety-figma-detail">
-                  <strong>Redundantes Doppelbremsen-Design</strong>
-                  <span>Sofortige mechanische Arretierung innerhalb von 1 mm — hält den Arm selbst bei plötzlichem Stromausfall sicher in Position.</span>
+                  <strong>Redundanter mechanischer Halt</strong>
+                  <span>Hält den Arm bei Störung oder Stromausfall sicher in seiner Position.</span>
                 </div>
               </div>
               <div class="safety-figma-row">
-                <div class="safety-figma-metric">1<small>kHz</small></div>
+                <div class="safety-figma-metric">Kraftregelung</div>
                 <div class="safety-figma-divider" aria-hidden="true"></div>
                 <div class="safety-figma-detail">
-                  <strong>Hochdynamische Gelenk-Kraftregelung</strong>
-                  <span>Überprüft und regelt den Anpressdruck 1.000-mal pro Sekunde für einen gleichmäßigen, angenehmen Kontakt.</span>
+                  <strong>Echtzeit-Kraftregelung</strong>
+                  <span>Regelt den aufgebrachten Druck kontinuierlich für gleichmäßigen Kontakt.</span>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="safety-figma-visual">
-            <img src="/assets/effectors/d2-safety-xray.jpg" alt="Röntgenansicht des Cedeno D2 Roboterarms mit integrierten Drehmomentsensoren und Doppelbremse" loading="lazy" />
-            <span class="os-visual-tag"><span class="berlin-live-dot" aria-hidden="true"></span>Zertifiziert PL d / Kat. 3 &middot; EN 60204-1</span>
+            <img src="/assets/effectors/d2-safety-xray.jpg" alt="Cedeno D2 Roboterarm mit interner Drehmomentsensorik und Doppelbremsen" loading="lazy" />
+            <span class="os-visual-tag"><span class="berlin-live-dot" aria-hidden="true"></span>Dokumentierte Sicherheitsfunktionen</span>
           </div>
         </div>
 
-        <div class="safety-intuitive-grid" aria-label="Vier intuitive Schutzebenen während der Sitzung">
+        <div class="safety-intuitive-grid" aria-label="Vier Schutzebenen im Betrieb">
           <article class="safety-intuitive-card">
-            <span class="safety-intuitive-step">Ebene 01 &middot; Körpergrenzen</span>
+            <span class="safety-intuitive-step">Ebene 01 &middot; Weiche Grenzen</span>
             <h3>Wirbelsäulen- &amp; Knochenschutz</h3>
-            <p>Auf Basis des persönlichen 3D-Rückenscans bleibt der Arm strikt auf weichem Muskelgewebe und innerhalb der individuellen Behandlungszone.</p>
+            <p>Konturgeführte Software-Grenzen halten Bewegungen innerhalb der Zielzonen.</p>
           </article>
           <article class="safety-intuitive-card">
             <span class="safety-intuitive-step">Ebene 02 &middot; Haltungserkennung</span>
-            <h3>Live-Bewegungsanpassung</h3>
-            <p>Bewegt sich der Gast während der Anwendung, erkennt das System dies sofort und pausiert oder passt den Druck in Echtzeit an.</p>
+            <h3>Laufende Bewegungsanpassung</h3>
+            <p>Erkennt Positionswechsel des Gastes und pausiert oder passt die Bahn zügig an.</p>
           </article>
           <article class="safety-intuitive-card">
-            <span class="safety-intuitive-step">Ebene 03 &middot; Raumüberwachung</span>
-            <h3>3D-Zonen- &amp; Handschutz</h3>
-            <p>Optische Tiefensensoren überwachen den Arbeitsbereich kontinuierlich — greift eine Hand in die Zone, stoppt die Bewegung sofort.</p>
+            <span class="safety-intuitive-step">Ebene 03 &middot; Arbeitsraum-Schutz</span>
+            <h3>Zonen- &amp; Handerkennung</h3>
+            <p>Tiefensensoren überwachen den Arbeitsbereich und stoppen bei unerwartetem Eingriff.</p>
           </article>
           <article class="safety-intuitive-card">
-            <span class="safety-intuitive-step">Ebene 04 &middot; Gastkontrolle</span>
-            <h3>Stopp-Taster immer in Griffweite</h3>
-            <p>Ein physischer Not-Halt-Taster liegt während der gesamten Sitzung direkt neben dem Gast, ergänzt durch die Pause-Taste am Tablet.</p>
+            <span class="safety-intuitive-step">Ebene 04 &middot; Doppel-Not-Aus</span>
+            <h3>04 &middot; Doppel-Not-Aus (Gerät + Funk-Taster)</h3>
+            <p>Ein physischer Not-Aus am Gerät und ein Funk-Taster an der Liege stoppen den Antrieb sofort, gestützt durch zweifache Bremsen.</p>
           </article>
         </div>
       </section>
+
       <section class="page-section">
-        <div class="section-head"><p class="eyebrow">Dokumentation</p><h2>Unterlagen für Versicherer &amp; Behörden.</h2></div>
-        <ul class="doc-list">
-          <li><strong>CE-Konformitätserklärung</strong><span>Vom Hersteller für die ausgelieferte Konfiguration ausgestellt.</span></li>
-          <li><strong>Maschinen- und EMV-Prüfberichte</strong><span>Von benannten Prüfstellen.</span></li>
-          <li><strong>Zusammenfassung der Risikobeurteilung</strong><span>Geeignet zur Vorlage bei Ihrer Betriebshaftpflicht.</span></li>
-          <li><strong>Produkthaftpflicht-Nachweis</strong><span>Gültig in Deutschland.</span></li>
-          <li><strong>Bedienungs- und Reinigungsanleitung</strong><span>Auf Deutsch für das Betriebsteam vor Ort.</span></li>
-        </ul>
-      </section>
-      <section class="page-section">
-        <div class="section-head"><p class="eyebrow">Kontraindikationen</p><h2>Wer das System nicht nutzen sollte.</h2></div>
-        <div class="placeholder-note">
-          <span class="placeholder-tag">Platzhalter &middot; Medizinische Prüfung</span>
-          <p>Die vollständige Liste absoluter und relativer Kontraindikationen sowie die deutschsprachige Einverständniserklärung werden mit den Betriebsunterlagen übergeben.</p>
+        <div class="section-head">
+          <p class="eyebrow">Dokumentation</p>
+          <h2>Geprüftes Compliance-Dossier.</h2>
+          <p class="section-lede">CE-, Prüf- und Versicherungsunterlagen im Rahmen der Qualifizierung.</p>
+        </div>
+        <div class="compact-accordion">
+          <details open>
+            <summary>CE-Konformität &amp; akkreditierte Prüfberichte</summary>
+            <p>Umfasst die CE-Konformitätserklärung des Herstellers sowie Maschinen- und EMV-Prüfberichte für die ausgelieferte Konfiguration.</p>
+          </details>
+          <details>
+            <summary>Risikobeurteilung &amp; Produkthaftung</summary>
+            <p>Strukturierte Sicherheitsübersicht für die Versicherungsprüfung sowie marktspezifische Produkthaftung im kommerziellen Vertrag.</p>
+          </details>
+          <details>
+            <summary>Bedienungsanleitungen &amp; Screening-Hinweise</summary>
+            <p>Zweisprachige DE/EN-Bedienungs- und Reinigungsanleitungen inklusive verbindlichem Gäste-Screening und Kontraindikationen vor der Session.</p>
+          </details>
+          <details>
+            <summary>Konturerfassung &amp; RAM-Löschung</summary>
+            <p>Konturdaten werden ausschließlich flüchtig im lokalen Arbeitsspeicher verarbeitet und nach jeder Session sofort verworfen&mdash;ohne Speicherung oder Cloud-Upload.</p>
+          </details>
         </div>
       </section>
+
       <section class="cta-band">
         <svg class="cta-contours" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false">
           <g stroke="#7de3d2" stroke-opacity="0.11" stroke-width="1">
@@ -141,23 +164,24 @@
           </g>
         </svg>
         <div>
-          <h2>Erleben Sie das System im realen Einsatz.</h2>
-          <p>Testen Sie den D2 in Berlin, auf der FIBO (Halle 1 &middot; 1D50-05) oder vor Ort.</p>
+          <h2>Compliance-Dossier anfordern.</h2>
+          <p>Fordern Sie technische Unterlagen oder eine Live-Einweisung an.</p>
         </div>
         <div class="cta-action-col">
           <div class="cta-actions">
-          <a class="button primary" href="/de/contact/#demo">Demo in Berlin / vor Ort buchen</a>
-          <a class="button secondary" href="/de/contact/#brochure">Broschüre &amp; ROI-Blatt herunterladen</a>
-        </div>
-          <p class="cta-micro-note">15-min&uuml;tige Einf&uuml;hrung &middot; Live aus Berlin &middot; DACH+-Team &middot; Unverbindlich</p>
+            <a class="button primary" href="/de/contact/#demo">Video-Intro anfragen</a>
+            <a class="button secondary" href="/de/d2/specifications/">Technische Daten</a>
+          </div>
+          <p class="cta-micro-note">Direkt aus Berlin &middot; DACH+-Team &middot; Unverbindlich</p>
         </div>
       </section>
+      <p class="compliance-footnote">Formale Sicherheitsbewertungen und akkreditierte Laborprüfberichte werden ausschließlich im Rahmen kontrollierter Projektdokumentation bereitgestellt.</p>
     </main>
-    <section class="cookie-consent" id="data-protection" aria-label="Technisch notwendige Speicherung">
+    <section class="cookie-consent" id="data-protection" aria-label="Technisch notwendiger Speicher">
       <div class="consent-shell">
         <div class="consent-copy">
-          <h2>Technisch notwendige Speicherung</h2>
-          <p>Diese Website nutzt ausschließlich technisch notwendige lokale Speicherung (Sprachauswahl und Speichern dieses Hinweises). Wir setzen keine Analyse- oder Tracking-Cookies ein. Details finden Sie in unseren <a href="/cookies.html">Cookie-Hinweisen</a> und der <a href="/privacy.html">Datenschutzerklärung</a>.</p>
+          <h2>Technisch notwendiger Speicher</h2>
+          <p>Diese Website nutzt ausschließlich technisch notwendigen Browser-Speicher (Sprachauswahl und Speicherung dieses Hinweises). Wir setzen keine Analyse- oder Tracking-Cookies Dritter ein. Details finden Sie in unseren <a href="/cookies.html">Cookie-Hinweisen</a> und unserer <a href="/privacy.html">Datenschutzerklärung</a>.</p>
         </div>
         <div class="consent-actions">
           <button type="button" class="button consent-confirm" data-consent-action="necessary">Verstanden</button>
@@ -169,7 +193,7 @@
         <div class="footer-matrix">
           <div class="footer-brand-col">
             <a class="footer-brand-title" href="/de/">Cedeno Technologies</a>
-            <p class="footer-brand-tagline">Robotische Recovery-Systeme f&uuml;r professionelle Betreiber in Europa.</p>
+            <p class="footer-brand-tagline">Robotische Recovery-Systeme für gewerbliche Standorte in Europa.</p>
             <div class="footer-coords">
               <a class="footer-contact" href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a>
               <span class="footer-location"><span class="footer-location-dot" aria-hidden="true"></span>Berlin &middot; DACH+</span>
@@ -193,36 +217,47 @@
               </a>
             </div>
           </div>
-          <nav class="footer-col" aria-label="Plattform">
-            <h2>Plattform</h2>
+          <nav class="footer-col" aria-label="Cedeno D2">
+            <h2>Cedeno D2</h2>
             <ul class="footer-col-list">
-              <li><a href="/de/d2/">Cedeno D2</a></li>
-              <li><a href="/de/d2/#how-it-works">So funktioniert D2</a></li>
-              <li><a href="/de/solutions/#direct-enquiry">Wirtschaftlichkeit</a></li>
+              <li><a href="/de/d2/">Systemübersicht</a></li>
+              <li><a href="/de/d2/#room-footprint">Raumintegration</a></li>
+              <li><a href="/de/d2/specifications/">Technische Daten</a></li>
+              <li><a href="/de/d2/safety/">Sicherheit</a></li>
             </ul>
           </nav>
-          <nav class="footer-col" aria-label="L&ouml;sungen">
-            <h2>L&ouml;sungen</h2>
+          <nav class="footer-col" aria-label="Lösungen">
+            <h2>Lösungen</h2>
             <ul class="footer-col-list">
               <li><a href="/de/solutions/hotels-spa/">Hotels &amp; Spa</a></li>
               <li><a href="/de/solutions/fitness-recovery/">Fitness &amp; Recovery</a></li>
               <li><a href="/de/solutions/beauty-longevity/">Beauty &amp; Longevity</a></li>
-              <li><a href="/de/solutions/physiotherapy-self-pay/">Physiotherapie Selbstzahler</a></li>
+              <li><a href="/de/solutions/physiotherapy-self-pay/">Physio-Selbstzahler</a></li>
             </ul>
           </nav>
-          <nav class="footer-col" aria-label="Unternehmen und Events">
-            <h2>Unternehmen &amp; Events</h2>
+          <nav class="footer-col" aria-label="Unternehmen">
+            <h2>Unternehmen</h2>
             <ul class="footer-col-list">
               <li><a href="/de/experience/">Live in Berlin</a></li>
-              <li><a href="/de/partner/">Partner werden</a></li>
-              <li><a href="/de/why-us/">Unternehmen &amp; Support</a></li>
-              <li><a href="/de/contact/#fibo">FIBO K&ouml;ln &middot; Halle 1 &middot; 1D50-05</a></li>
+              <li><a href="/de/partner/">Partner</a></li>
+              <li><a href="/de/why-us/">Über Cedeno</a></li>
+              <li><a href="/de/resources/">Ressourcen</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-col" aria-label="Kontakt">
+            <h2>Kontakt</h2>
+            <ul class="footer-col-list">
+              <li><a href="/de/contact/#demo">Demo anfragen</a></li>
+              <li><a href="/de/solutions/#estimator">Potenzialrechner</a></li>
+              <li><a href="/de/contact/#fibo">FIBO 2027 &middot; 1D50-05</a></li>
+              <li><a href="/de/d2/support/">Service &amp; Support</a></li>
             </ul>
           </nav>
         </div>
         <div class="footer-wordmark-wrap" aria-hidden="true">
           <span class="footer-wordmark">CEDENO</span>
         </div>
+        <p class="footer-compliance">Cedeno D2 ist ein gewerbliches, nicht-medizinisches Wellness- und Recovery-System. Standardbetrieb mit reiner Kontaktwärme; optionale RF &amp; sanfte EMS erfordern lokale Fachkunde. Angaben am Berliner Referenzstandort verifiziert.</p>
         <div class="footer-bottom">
           <div class="footer-meta">
             <p class="footer-copy">&copy; 2026 Cedeno Technologies. Alle Rechte vorbehalten.</p>
@@ -231,11 +266,11 @@
             <a href="/impressum.html">Impressum</a>
             <a href="/privacy.html">Datenschutz</a>
             <a href="/cookies.html">Cookie-Hinweise</a>
-            <a href="/terms.html">Nutzungsbedingungen</a>
+            <a href="/terms.html">AGB</a>
           </div>
         </div>
       </div>
     </footer>
-    <script src="/script.js?v=20261210-c1" defer></script>
+    <script src="/script.js?v=20261214-copyopt" defer></script>
   </body>
 </html>
