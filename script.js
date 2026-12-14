@@ -995,8 +995,8 @@ applyLanguage(currentLang);
   const isDe = currentLang === "de" || document.documentElement.lang === "de";
 
   const expectedSrc = isDe
-    ? "/assets/cedeno-d2-showcase-de.mp4?v=20261214-estrel"
-    : "/assets/cedeno-d2-showcase.mp4?v=20261214-estrel";
+    ? "/assets/cedeno-d2-showcase-de.mp4?v=20261214-vo3"
+    : "/assets/cedeno-d2-showcase.mp4?v=20261214-vo3";
   if (source && source.getAttribute("src") !== expectedSrc) {
     source.setAttribute("src", expectedSrc);
     video.load();
@@ -1008,7 +1008,7 @@ applyLanguage(currentLang);
     if (label) {
       label.textContent = unmuted
         ? (isDe ? "Ton aus" : "Sound Off")
-        : (isDe ? "Ton an" : "Sound On");
+        : (isDe ? "Ton an · DE-Stimme" : "Sound On · EN Voiceover");
     }
   }
 
