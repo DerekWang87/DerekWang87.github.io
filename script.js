@@ -983,7 +983,7 @@ applyLanguage(currentLang);
   updateRoi();
 })();
 
-// Homepage Showcase Video Sound / Bilingual Voiceover Toggle
+// Homepage Showcase Video Sound Toggle
 (function initVideoSoundToggle() {
   const frame = document.querySelector(".home-video-frame");
   if (!frame) return;
@@ -995,8 +995,8 @@ applyLanguage(currentLang);
   const isDe = currentLang === "de" || document.documentElement.lang === "de";
 
   const expectedSrc = isDe
-    ? "/assets/cedeno-d2-showcase-de.mp4?v=20261124-de1"
-    : "/assets/cedeno-d2-showcase.mp4?v=20261124-vo1";
+    ? "/assets/cedeno-d2-showcase-de.mp4?v=20261214-vo2"
+    : "/assets/cedeno-d2-showcase.mp4?v=20261214-vo2";
   if (source && source.getAttribute("src") !== expectedSrc) {
     source.setAttribute("src", expectedSrc);
     video.load();
@@ -1007,8 +1007,8 @@ applyLanguage(currentLang);
     btn.setAttribute("aria-pressed", unmuted ? "true" : "false");
     if (label) {
       label.textContent = unmuted
-        ? (isDe ? "Ton aus · DE Voiceover" : "Mute · EN Voiceover")
-        : (isDe ? "Ton an · DE Voiceover" : "Sound On · EN Voiceover");
+        ? (isDe ? "Ton aus" : "Sound Off")
+        : (isDe ? "Ton an" : "Sound On");
     }
   }
 

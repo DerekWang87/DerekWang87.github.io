@@ -46,7 +46,7 @@
           {
             heading: "Company & Events",
             links: [
-              { text: "Live in Berlin · THE Spa", href: "/en/experience/" },
+              { text: "Live in Berlin", href: "/en/experience/" },
               { text: "Partner with Cedeno", href: "/en/partner/" },
               { text: "Company & Support", href: "/en/why-us/" },
               { text: "FIBO Cologne · Hall 1 · 1D50-05", href: "/en/contact/#fibo" }
@@ -100,7 +100,7 @@
           {
             heading: "Unternehmen & Events",
             links: [
-              { text: "Live in Berlin · THE Spa", href: "/de/experience/" },
+              { text: "Live in Berlin", href: "/de/experience/" },
               { text: "Partner werden", href: "/de/partner/" },
               { text: "Unternehmen & Support", href: "/de/why-us/" },
               { text: "FIBO Köln · Halle 1 · 1D50-05", href: "/de/contact/#fibo" }

@@ -3767,8 +3767,10 @@ textarea:focus-visible {
 
 .home-video-frame video {
   display: block;
-  width: 100%;
-  aspect-ratio: 1920 / 860;
+  width: min(100%, calc(78vh * 16 / 9));
+  max-height: 78vh;
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
   object-fit: contain;
   background: #050c0b;
 }
@@ -9390,8 +9392,13 @@ body:has(.subpage) .d2-hotspot-node.is-active .d2-hotspot-label {
 }
 
 .footprint-blueprint-band:has(.footprint-arch-frame) {
-  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
-  align-items: start;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+}
+
+.footprint-arch-frame .footprint-svg-stage svg {
+  max-width: 530px;
+  margin-inline: auto;
 }
 
 .footprint-svg-stage {
@@ -9414,12 +9421,17 @@ body:has(.subpage) .d2-hotspot-node.is-active .d2-hotspot-label {
 }
 
 .footprint-svg-stage.has-focus .fp-group {
-  opacity: 0.3;
+  opacity: 0.28;
 }
 
 .footprint-svg-stage.has-focus .fp-group.is-hot {
   opacity: 1;
-  filter: drop-shadow(0 0 8px rgba(226, 196, 130, 0.35));
+  filter: drop-shadow(0 0 8px rgba(226, 196, 130, 0.38));
+}
+
+.footprint-svg-stage.has-focus .fp-group[data-pin="3"].is-hot,
+.footprint-svg-stage.has-focus .fp-group[data-pin="5"].is-hot {
+  filter: drop-shadow(0 0 8px rgba(125, 227, 210, 0.45));
 }
 
 .footprint-legend-grid {
@@ -9564,6 +9576,25 @@ body:has(.subpage) .d2-hotspot-node.is-active .d2-hotspot-label {
 @media (max-width: 520px) {
   .footprint-facts {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footprint-blueprint-band:has(.footprint-arch-frame) .footprint-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .footprint-blueprint-band:has(.footprint-arch-frame) .footprint-fact {
+    padding: 9px 10px;
+  }
+
+  .footprint-blueprint-band:has(.footprint-arch-frame) .footprint-fact strong {
+    font-size: 0.84rem;
+    line-height: 1.25;
+  }
+
+  .footprint-blueprint-band:has(.footprint-arch-frame) .footprint-fact span {
+    font-size: 0.68rem;
+    line-height: 1.32;
   }
 }
 
