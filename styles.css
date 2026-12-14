@@ -9392,12 +9392,12 @@ body:has(.subpage) .d2-hotspot-node.is-active .d2-hotspot-label {
 }
 
 .footprint-blueprint-band:has(.footprint-arch-frame) {
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: center;
 }
 
 .footprint-arch-frame .footprint-svg-stage svg {
-  max-width: 530px;
+  max-width: 470px;
   margin-inline: auto;
 }
 
@@ -9544,8 +9544,12 @@ body:has(.subpage) .d2-hotspot-node.is-active .d2-hotspot-label {
 }
 
 @media (max-width: 640px) {
+  .footprint-blueprint-band:has(.footprint-arch-frame) {
+    padding: 20px 14px;
+  }
+
   .footprint-arch-frame {
-    padding: 12px;
+    padding: 10px;
   }
 
   .footprint-legend-grid {
