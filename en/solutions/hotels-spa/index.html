@@ -23,7 +23,7 @@
     <meta name="twitter:description" content="Improve off-peak session-room yield (RevPATR) with robotic recovery bookable beyond therapist hours, operated by trained spa or reception teams." />
     <meta name="twitter:image" content="https://cedeno-tech.de/assets/og/og-home.jpg" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/styles.css?v=20261213-w3m" />
+    <link rel="stylesheet" href="/styles.css?v=20261214-w4" />
   </head>
   <body>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -51,118 +51,44 @@
       <section class="page-hero page-hero-wide">
         <p class="eyebrow">Hotels &amp; Spa</p>
         <h1>Bookable beyond therapist hours.</h1>
-        <p class="page-lede">Lift off-peak session-room yield (RevPATR) across weekday, early-evening and peak hotel stays.</p>
+        <p class="page-lede">Turn idle evening and weekday spa rooms into steady revenue.</p>
       </section>
 
-      <section class="page-section">
-        <div class="card-grid">
-          <article><h3>01 &middot; Operating Challenge</h3><p>Therapist shortages leave idle session rooms and unserved guest demand during check-in evenings and off-peak weekday windows, suppressing RevPATR.</p></article>
-          <article><h3>02 &middot; Scope &amp; Boundaries</h3><p>Standardised non-medical wellness sessions bookable beyond therapist hours; complements manual spa menus during staffed hotel hours without 24/7 unmanned claims.</p></article>
-          <article><h3>03 &middot; Guest Journey</h3><p>Reception booking, contraindication screening, local RAM-only back-contour mapping, 20&ndash;45 min session with a dedicated bedside wireless stop button paired with the physical system E-Stop, and predictable VAH turnaround.</p></article>
-          <article><h3>04 &middot; Pricing Models</h3><p>Pay-per-session spa menu add-on (indicative DACH range ~&euro;49), suite package inclusion or extended-hour bookable wellness slot.</p></article>
-          <article><h3>05 &middot; Staffing &amp; Training</h3><p>Trained spa hosts or front-desk teams handle staggered 3&ndash;5 min touchpoints (check-in, drape/launch, safe park &amp; wipe-down).</p></article>
-          <article><h3>06 &middot; Space &amp; Integration</h3><p>580 &times; 580 mm (0.34 m&sup2;) confirmed system base beside an existing wellness bed in ~8&ndash;10 m&sup2;+ session rooms, 240 W rated power (220&ndash;230 V AC, RCD/FI) &mdash; zero plumbing and zero structural renovation.</p></article>
-          <article><h3>07 &middot; Best-Fit Effectors</h3><p>Multiheat &middot; Contoured Thermal Glide (contoured contact warmth and smooth mechanical gliding for oil wellness rituals &mdash; EU thermal-only default) and Acupoint (fingertip-inspired myofascial-line gliding).</p></article>
-          <article><h3>08 &middot; Live Proof</h3><p>Live in daily hotel spa operation at THE Spa, Radisson Collection Hotel Berlin, backed by Asian hospitality deployments.</p></article>
+      <figure class="vertical-hero-scene">
+        <img src="/assets/scenes/hotel.jpg?v=20261214-w4" alt="Cedeno D2 prepared beside a wellness bed in a luxury hotel spa suite" loading="eager" />
+      </figure>
+
+      <section class="page-section" aria-label="Hotels and Spa value drivers">
+        <div class="vertical-focus-grid">
+          <article class="vertical-focus-card">
+            <h2>Off-Peak Yield</h2>
+            <p>Capture late check-in and weekday bookings when manual therapists are off duty (staffed hotel hours only).</p>
+          </article>
+          <article class="vertical-focus-card">
+            <h2>Spa Menu Fit</h2>
+            <p>Offer as a standalone ~&euro;49 add-on, suite package or extended-hour wellness slot.</p>
+          </article>
+          <article class="vertical-focus-card">
+            <h2>Recommended Heads</h2>
+            <p>Multiheat (warm oil gliding, EU thermal-only) and Acupoint for calm back sessions.</p>
+          </article>
+          <article class="vertical-focus-card">
+            <h2>Berlin Proof</h2>
+            <p>Running daily at THE Spa, Radisson Collection Hotel Berlin with the hotel&rsquo;s own staff.</p>
+          </article>
+        </div>
+        <div class="vertical-specs-link-row">
+          <a class="link-more" href="/en/d2/installation/">Room &amp; technical specs &rarr;</a>
         </div>
       </section>
 
-      <section class="page-section" id="estimator" data-business-estimator aria-label="Business Case Estimator">
-        <div class="section-head">
-          <p class="eyebrow">Business Case Estimator</p>
-          <h2>Estimate your Hotels &amp; Spa case.</h2>
-          <p class="section-lede">Pre-loaded with indicative DACH hotel spa assumptions (&euro;49 gross, 5 sessions/day, 28 days/month).</p>
-        </div>
-        <div class="estimator-shell">
-          <div class="estimator-grid">
-            <div class="estimator-inputs">
-              <label>Venue Type
-                <select name="est_venue">
-                  <option value="Hotels &amp; Spa" selected>Hotels &amp; Spa</option>
-                  <option value="Fitness &amp; Recovery">Fitness &amp; Recovery</option>
-                  <option value="Beauty &amp; Longevity">Beauty &amp; Longevity</option>
-                  <option value="Physiotherapy Self-Pay">Physiotherapy Self-Pay</option>
-                </select>
-              </label>
-              <label>Preferred Commercial Model
-                <select name="est_model">
-                  <option value="Direct Purchase">Direct Purchase</option>
-                  <option value="Leasing / Financing (via local partner / third-party)">Leasing / Financing (via local partner / third-party)</option>
-                  <option value="Partner / Project Model">Partner / Project Model</option>
-                </select>
-              </label>
-              <p class="estimator-context-note" data-est-model-note>Direct capital purchase with commissioning, onboarding and contractual European service SLA options.</p>
-              <p class="estimator-context-note" data-est-venue-note hidden></p>
-              <div class="estimator-slider-field">
-                <div class="estimator-slider-head">
-                  <label class="estimator-slider-label" for="est-price-slider">Gross Session Price (&euro;, incl. 19% VAT)</label>
-                  <strong class="estimator-slider-readout" data-slider-val="est_price">&euro;49</strong>
-                </div>
-                <div class="effort-slider-wrap">
-                  <input class="effort-slider" id="est-price-slider" type="range" name="est_price" min="15" max="150" step="1" value="49" />
-                  <div class="effort-slider-ticks" aria-hidden="true"><span>&euro;15</span><span>&euro;60</span><span>&euro;105</span><span>&euro;150</span></div>
-                </div>
-              </div>
-              <div class="estimator-slider-field">
-                <div class="estimator-slider-head">
-                  <label class="estimator-slider-label" for="est-sessions-slider">Paid Sessions per Day (max 14)</label>
-                  <strong class="estimator-slider-readout" data-slider-val="est_sessions">5 / day</strong>
-                </div>
-                <div class="effort-slider-wrap">
-                  <input class="effort-slider" id="est-sessions-slider" type="range" name="est_sessions" min="1" max="14" step="1" value="5" />
-                  <div class="effort-slider-ticks" aria-hidden="true"><span>1</span><span>5</span><span>10</span><span>14</span></div>
-                </div>
-              </div>
-              <div class="estimator-slider-field">
-                <div class="estimator-slider-head">
-                  <label class="estimator-slider-label" for="est-days-slider">Operating Days per Month</label>
-                  <strong class="estimator-slider-readout" data-slider-val="est_days">28 days</strong>
-                </div>
-                <div class="effort-slider-wrap">
-                  <input class="effort-slider" id="est-days-slider" type="range" name="est_days" min="1" max="31" step="1" value="28" />
-                  <div class="effort-slider-ticks" aria-hidden="true"><span>1</span><span>10</span><span>21</span><span>31</span></div>
-                </div>
-              </div>
-              <div class="estimator-slider-field">
-                <div class="estimator-slider-head">
-                  <label class="estimator-slider-label" for="est-units-slider">Number of D2 Units</label>
-                  <strong class="estimator-slider-readout" data-slider-val="est_units">1 unit</strong>
-                </div>
-                <div class="effort-slider-wrap">
-                  <input class="effort-slider" id="est-units-slider" type="range" name="est_units" min="1" max="10" step="1" value="1" />
-                  <div class="effort-slider-ticks" aria-hidden="true"><span>1</span><span>4</span><span>7</span><span>10</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="estimator-results">
-              <div class="estimator-metrics">
-                <div class="estimator-metric"><span>Monthly Gross (incl. 19% VAT)</span><strong data-est-monthly-gross>&euro;0</strong></div>
-                <div class="estimator-metric"><span>Est. Monthly Net (excl. VAT)</span><strong data-est-monthly-net>&euro;0</strong></div>
-                <div class="estimator-metric"><span>Annual Net Potential</span><strong data-est-annual-net>&euro;0</strong></div>
-                <div class="estimator-metric"><span>Indicative Utilisation (vs. 14/day)</span><strong data-est-util>0%</strong></div>
-              </div>
-              <p class="estimator-disclaimer">Illustrative gross/net revenue model only &mdash; excludes equipment purchase or leasing costs, staff supervision, room rent, consumables, maintenance, insurance, taxes and downtime. Actual results depend on venue-specific occupancy and pricing. Non-binding illustration; not a commercial offer or a revenue, profit or ROI guarantee.</p>
-              <div class="estimator-actions">
-                <button type="button" class="button primary" data-estimator-expand aria-expanded="false">Request a tailored operating case</button>
-                <button type="button" class="button secondary" data-estimator-copy>Copy estimate summary</button>
-              </div>
-              <p class="estimator-copy-status" data-estimator-copy-status role="status" aria-live="polite"></p>
-            </div>
+      <section class="page-section" aria-label="Hotel revenue preset">
+        <div class="preset-estimator-bar">
+          <div class="preset-estimator-copy">
+            <span class="preset-estimator-label">Indicative Hotel Preset</span>
+            <p class="preset-estimator-values">&euro;49 &middot; 5 sessions/day &middot; 28 days/month</p>
           </div>
-
-          <div class="estimator-stage2" data-estimator-stage2 hidden>
-            <form class="quote-form" data-estimator-form data-submit-label="Discuss this estimate" novalidate>
-              <label>Name *<input type="text" name="name" required autocomplete="name" placeholder="Full name" /></label>
-              <label>Business email *<input type="email" name="email" required autocomplete="email" placeholder="name@company.de" /></label>
-              <label>Company or organisation *<input type="text" name="company" required autocomplete="organization" placeholder="Company name" /></label>
-              <label>Country and city *<input type="text" name="country_city" required placeholder="e.g. Berlin, Germany" /></label>
-              <label class="full">Short message (optional)<textarea name="message" rows="3" placeholder="Project stage, timeline or specific operating assumptions."></textarea></label>
-              <label class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
-              <button class="button primary full" type="submit">Discuss this estimate</button>
-              <p class="form-status" role="status" aria-live="polite"></p>
-              <p class="form-note" data-estimator-note>Your calculator inputs are attached automatically. Your enquiry is processed via our EU/US cloud processors and our headquarters in China solely to handle your request (Art. 6(1)(b)/(f) GDPR). You may object or request deletion at any time via <a href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a>. Details: <a href="/privacy.html">Privacy Policy</a>. Please do not submit medical records or sensitive health information.</p>
-            </form>
-          </div>
+          <a class="button primary" href="/en/solutions/?venue=hotels-spa#estimator">Open in Estimator &rarr;</a>
         </div>
       </section>
 
@@ -181,18 +107,16 @@
         </svg>
         <div>
           <h2>See D2 for Hotels &amp; Spa.</h2>
-          <p>Book a 15-minute walkthrough or live Berlin demo.</p>
+          <p>15-minute walkthrough or live visit at THE Spa Berlin.</p>
         </div>
         <div class="cta-action-col">
           <div class="cta-actions">
-            <a class="button primary" href="/en/contact/?intent=video-intro#enquiry">Request a video introduction</a>
-            <a class="button secondary" href="/en/experience/">See Berlin Reference</a>
+            <a class="button primary" href="/en/contact/?intent=video-intro#enquiry">Book a walkthrough</a>
+            <a class="button secondary" href="/en/experience/">See Berlin setup</a>
           </div>
-          <p class="cta-micro-note">15-minute walkthrough &middot; Live from Berlin &middot; DACH+ team &middot; No obligation</p>
         </div>
       </section>
-      <p class="note-block">Interested in commercial representation or distribution? <a href="/en/partner/">Partner with Cedeno &rarr;</a></p>
-      <p class="compliance-footnote">All Cedeno D2 programmes are non-medical wellness applications. European standard configurations operate with external contact warmth only (RF/EMS deactivated). Optional RF/EMS-enabled configurations are supplied solely to operators fulfilling applicable national qualification, authority notification and documentation requirements (e.g., German NiSV Fachkunde). PMS scope and operator requirements vary by local regulations.</p>
+      <p class="compliance-footnote">Non-medical commercial wellness system. EU standard Multiheat runs thermal-only; optional RF/EMS requires local qualification (e.g. German NiSV). <a href="/en/d2/safety/">Compliance details &rarr;</a></p>
     </main>
     <footer class="site-footer">
       <div class="footer-inner">
@@ -267,7 +191,7 @@
         </div>
       </div>
     </footer>
-    <script src="/lead-capture.js?v=20261213-w3m" defer></script>
-    <script src="/script.js?v=20261213-w3m" defer></script>
+    <script src="/lead-capture.js?v=20261214-w4" defer></script>
+    <script src="/script.js?v=20261214-w4" defer></script>
   </body>
 </html>

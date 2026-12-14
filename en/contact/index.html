@@ -23,7 +23,7 @@
     <meta name="twitter:description" content="Schedule a 15-minute video walkthrough, book a live demo at THE Spa Berlin, meet Cedeno at FIBO Cologne or discuss European partnerships." />
     <meta name="twitter:image" content="https://cedeno-tech.de/assets/og/og-home.jpg" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/styles.css?v=20261213-w3m" />
+    <link rel="stylesheet" href="/styles.css?v=20261214-w4" />
   </head>
   <body>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -50,49 +50,20 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span>Contact</span></nav>
       <section class="page-hero page-hero-wide">
         <p class="eyebrow">Contact</p>
-        <h1>Start a conversation.</h1>
-        <p class="page-lede">Book a 15-minute video walkthrough, Berlin live demo, FIBO meeting or partner call.</p>
+        <h1>Speak with our European team.</h1>
+        <p class="page-lede">Choose a topic below &mdash; we reply directly from Berlin.</p>
       </section>
 
-      <div class="contact-flow">
-        <div class="route-grid">
-          <section class="route-card" id="discuss">
-            <p class="eyebrow">01 &middot; Venue Operators</p>
-            <h2>Discuss Your Venue</h2>
-            <p>Hotels, spas, fitness clubs, aesthetic &amp; longevity studios and self-pay wellness venues.</p>
-            <a class="button primary" href="?intent=discuss#enquiry" data-intent="discuss">Discuss Your Venue</a>
-          </section>
-          <section class="route-card" id="demo">
-            <span id="fibo" class="sr-anchor" aria-hidden="true"></span>
-            <p class="eyebrow">02 &middot; Live &amp; Video Demos</p>
-            <h2>Request a Demo</h2>
-            <p>15-minute video walkthrough, THE Spa Berlin live demo or FIBO Cologne &middot; April 8&ndash;11, 2027 &middot; Hall 1 &middot; Booth <span class="nowrap">1D50-05</span>.</p>
-            <div class="route-card-actions">
-              <a class="button secondary" href="?intent=video-intro#enquiry" data-intent="video-intro">15-Min Video Intro</a>
-              <a class="button secondary" href="?intent=berlin-demo#enquiry" data-intent="berlin-demo">Berlin Live Demo</a>
-              <a class="button secondary" href="?intent=fibo#enquiry" data-intent="fibo">FIBO Meeting</a>
-            </div>
-          </section>
-          <section class="route-card" id="partner">
-            <p class="eyebrow">03 &middot; European Channels</p>
-            <h2>Partner with Cedeno</h2>
-            <p>Sales agents, distributors, resellers and project partners.</p>
-            <a class="button secondary" href="/en/partner/">Explore Partner Page</a>
-          </section>
-          <section class="route-card" id="support">
-            <p class="eyebrow">04 &middot; Contracted Operators</p>
-            <h2>Existing Customer Support</h2>
-            <p>Dedicated operator support coordination for live Cedeno venues (separate from commercial enquiries).</p>
-            <a class="button secondary" href="?intent=support#enquiry" data-intent="support">Contact Support</a>
-          </section>
+      <div class="contact-flow" id="enquiry">
+        <span id="fibo" class="sr-anchor" aria-hidden="true"></span>
+        <div class="intent-pill-bar" role="group" aria-label="Choose your enquiry topic">
+          <button type="button" class="intent-pill" data-intent="discuss" aria-pressed="false">Venue Project</button>
+          <button type="button" class="intent-pill is-active" data-intent="video-intro" aria-pressed="true">Video / Berlin Demo</button>
+          <button type="button" class="intent-pill" data-intent="fibo" aria-pressed="false">FIBO 2027</button>
+          <button type="button" class="intent-pill" data-intent="partner" aria-pressed="false">Partner / Support</button>
         </div>
 
-        <section class="page-section" id="enquiry">
-          <div class="section-head">
-            <p class="eyebrow">Enquiry Form</p>
-            <h2>Share a few details.</h2>
-            <p class="section-lede">Our European team responds directly.</p>
-          </div>
+        <section class="page-section" aria-label="Enquiry form and Berlin coordinates">
           <div class="contact-bespoke-grid">
             <aside class="contact-bespoke-aside" aria-label="Berlin reference and FIBO meeting coordinates">
               <div class="contact-aside-media">
@@ -100,12 +71,11 @@
                 <span class="contact-aside-badge"><span class="berlin-live-dot" aria-hidden="true"></span>Live in Berlin &middot; THE Spa</span>
               </div>
               <div class="contact-aside-body">
-                <h3>Speak directly with our European team.</h3>
-                <p>Walk through your room layout, modular end-effector options, or reserve an in-person session in Berlin or at FIBO Cologne.</p>
+                <h3>Live in Berlin &amp; FIBO 2027.</h3>
                 <ul class="contact-aside-points">
-                  <li><small>Berlin Reference</small><span>THE Spa &middot; Radisson Collection Hotel</span></li>
-                  <li><small>Upcoming Exhibition</small><span>FIBO Cologne &middot; April 8&ndash;11, 2027 &middot; Hall 1 &middot; Booth <span class="nowrap">1D50-05</span></span></li>
-                  <li><small>Direct Contact</small><a class="footer-contact" href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a></li>
+                  <li><small>Berlin</small><span>THE Spa &middot; Radisson Collection Hotel</span></li>
+                  <li><small>FIBO 2027</small><span>Apr 8&ndash;11 &middot; Hall 1, <span class="nowrap">1D50-05</span></span></li>
+                  <li><small>Direct</small><a class="footer-contact" href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a></li>
                 </ul>
               </div>
             </aside>
@@ -130,54 +100,27 @@
               </label>
               <label>Main interest *
                 <select name="product" required>
-                  <option value="15-Min Video Walkthrough">15-Min Video Walkthrough</option>
-                  <option value="Berlin Live Demo (THE Spa)">Berlin Live Demo (THE Spa)</option>
-                  <option value="Discuss a Venue Project">Discuss a Venue Project</option>
-                  <option value="FIBO Meeting">FIBO Meeting</option>
-                  <option value="Business Case Estimate">Business Case Estimate</option>
-                  <option value="Partnership">Partnership</option>
-                  <option value="Support">Support</option>
+                  <option value="15-Min Video Walkthrough" data-intent-key="video-intro">15-Min Video Walkthrough</option>
+                  <option value="Berlin Live Demo (THE Spa)" data-intent-key="berlin-demo">Berlin Live Demo (THE Spa)</option>
+                  <option value="Discuss a Venue Project" data-intent-key="discuss">Discuss a Venue Project</option>
+                  <option value="FIBO Meeting" data-intent-key="fibo">FIBO Meeting</option>
+                  <option value="Business Case Estimate" data-intent-key="estimator">Business Case Estimate</option>
+                  <option value="Partnership" data-intent-key="partner">Partnership</option>
+                  <option value="Support" data-intent-key="support">Support</option>
                 </select>
               </label>
               <label>Website or phone (optional)<input type="text" name="phone" placeholder="https://company.de or +49..." /></label>
-              <label class="full">Short message (optional)<textarea name="message" rows="4" placeholder="Venue type, city, questions or preferred next step."></textarea></label>
+              <label class="full">Short message (optional)<textarea name="message" rows="4" placeholder="Venue type, city or preferred next step."></textarea></label>
               <label class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
               <button class="button primary full" type="submit">Submit Enquiry</button>
-              <p class="form-micro-note">15-minute walkthrough &middot; Live from Berlin &middot; DACH+ team &middot; No obligation</p>
               <p class="form-status" role="status" aria-live="polite"></p>
-              <p class="form-note" id="form-note">Your enquiry is processed via our EU/US cloud processors and our headquarters in China solely to handle your request (Art. 6(1)(b)/(f) GDPR). You may object or request deletion at any time via <a href="mailto:info@cedeno-tech.de">info@cedeno-tech.de</a>. Details: <a href="/privacy.html">Privacy Policy</a>. <strong>Please do not submit medical records or sensitive health information through this form.</strong></p>
+              <p class="form-note" id="form-note">Processed via EU/US cloud services and our China HQ solely to answer your enquiry (Art. 6(1)(b)/(f) GDPR). <a href="/privacy.html">Privacy</a> &middot; Please omit medical or health data.</p>
             </form>
           </div>
         </section>
       </div>
 
-      <section class="page-section" aria-label="Business Case Estimator link">
-        <div class="cta-band">
-        <svg class="cta-contours" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false">
-          <g stroke="#7de3d2" stroke-opacity="0.11" stroke-width="1">
-            <path d="M-80 265C110 198 250 108 455 128C650 147 765 256 975 212C1105 184 1190 120 1285 96" />
-            <path d="M-70 232C125 162 275 82 475 104C668 125 780 226 985 184C1110 158 1195 95 1285 72" />
-            <path d="M-60 196C140 128 298 58 492 80C686 102 798 196 996 154C1118 128 1202 72 1285 48" />
-            <path d="M-50 158C155 94 318 34 510 56C704 78 815 165 1008 124C1125 99 1208 48 1285 24" />
-          </g>
-          <g stroke="#e2c482" stroke-opacity="0.09" stroke-width="0.9">
-            <path d="M-90 296C105 232 238 142 442 158C635 173 754 282 965 240C1098 214 1188 150 1285 126" />
-            <path d="M-40 122C168 62 340 12 528 34C720 56 832 136 1020 96C1132 72 1212 24 1285 4" />
-          </g>
-        </svg>
-          <div>
-            <h2>Model your numbers first?</h2>
-            <p>Estimate monthly gross/net revenue and utilisation before we speak.</p>
-          </div>
-          <div class="cta-action-col">
-            <div class="cta-actions">
-              <a class="button primary" href="/en/solutions/#estimator">Open Business Case Estimator</a>
-              <a class="button secondary" href="mailto:info@cedeno-tech.de">Email info@cedeno-tech.de</a>
-            </div>
-            <p class="cta-micro-note">15-minute walkthrough &middot; Live from Berlin &middot; DACH+ team &middot; No obligation</p>
-          </div>
-        </div>
-      </section>
+      <p class="contact-quiet-link">Prefer to model your numbers first? <a href="/en/solutions/#estimator">Open the Business Case Estimator &rarr;</a></p>
     </main>
     <footer class="site-footer">
       <div class="footer-inner">
@@ -252,7 +195,7 @@
         </div>
       </div>
     </footer>
-    <script src="/lead-capture.js?v=20261213-w3m" defer></script>
-    <script src="/script.js?v=20261213-w3m" defer></script>
+    <script src="/lead-capture.js?v=20261214-w4" defer></script>
+    <script src="/script.js?v=20261214-w4" defer></script>
   </body>
 </html>

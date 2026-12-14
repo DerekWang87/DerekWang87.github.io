@@ -10427,3 +10427,386 @@ html[lang="de"] h2 {
   font-weight: 500;
   color: var(--ink);
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   Wave 4 — Quiet Precision Editorial Whitespace & Slimmed Components
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Refined prose reading measure & editorial breathing room */
+.page-lede,
+.section-lede,
+.airy-minimal-card p,
+.card-grid article p {
+  max-width: 52ch;
+  line-height: 1.55;
+}
+
+.journey-step-meta p {
+  max-width: 44ch;
+  line-height: 1.55;
+}
+
+main.airy-home {
+  gap: clamp(80px, 9.5vw, 136px);
+}
+
+main.subpage > .page-section {
+  margin-top: clamp(20px, 2.4vw, 36px);
+}
+
+/* Unified 1-line compliance micro-footnote */
+.compliance-footnote {
+  max-width: min(var(--max-w), calc(100% - 48px));
+  margin: 0 auto;
+  padding: 18px 0 8px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--dim);
+}
+
+main.subpage .compliance-footnote {
+  max-width: 100%;
+  margin: 0;
+}
+
+.compliance-footnote a {
+  color: var(--gold-lt);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(226, 196, 130, 0.32);
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.compliance-footnote a:hover {
+  color: var(--ink);
+  border-bottom-color: rgba(247, 245, 240, 0.6);
+}
+
+/* Support direct <details class="compact-accordion"> drawer (e.g. /d2/ 4-head table) */
+details.compact-accordion {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(22, 49, 42, 0.56) 0%, rgba(13, 30, 25, 0.72) 100%);
+  border: 1px solid rgba(247, 245, 240, 0.08);
+  padding: 0 clamp(18px, 2.4vw, 28px);
+}
+
+details.compact-accordion > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 18px 36px 18px 0;
+  position: relative;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+details.compact-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.compact-accordion > summary::after {
+  content: "+";
+  position: absolute;
+  right: 4px;
+  top: 14px;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--gold);
+  transition: transform 0.25s ease;
+}
+
+details.compact-accordion[open] > summary::after {
+  transform: rotate(45deg);
+}
+
+details.compact-accordion[open] > .effector-compare-grid {
+  padding-top: 8px;
+  padding-bottom: clamp(20px, 2.6vw, 28px);
+}
+
+/* Vertical pages: wide 16:9 scene photo frame */
+.vertical-hero-scene {
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(247, 245, 240, 0.09);
+  border-top: 1px solid rgba(226, 196, 130, 0.34);
+  background: #091512;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.32);
+}
+
+.vertical-hero-scene img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 480px;
+  object-fit: cover;
+}
+
+/* Vertical pages: 2x2 focused value cards */
+.vertical-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 26px);
+}
+
+.vertical-focus-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(22px, 2.6vw, 30px);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(22, 49, 42, 0.82) 0%, rgba(13, 30, 25, 0.92) 100%);
+  border: 1px solid rgba(247, 245, 240, 0.08);
+  border-top: 1px solid rgba(226, 196, 130, 0.28);
+}
+
+.vertical-focus-card h2,
+.vertical-focus-card h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.vertical-focus-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 48ch;
+}
+
+.vertical-specs-link-row {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Vertical pages: sleek Preset Estimator Bar */
+.preset-estimator-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: clamp(20px, 2.5vw, 28px) clamp(22px, 2.8vw, 32px);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(22, 49, 42, 0.9) 0%, rgba(13, 30, 25, 0.96) 100%);
+  border: 1px solid rgba(247, 245, 240, 0.09);
+  border-top: 1px solid rgba(226, 196, 130, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 240, 0.12), 0 18px 42px rgba(0, 0, 0, 0.28);
+}
+
+.preset-estimator-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.preset-estimator-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+}
+
+.preset-estimator-values {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Contact page: 1-row 4-button Intent Selector Pill Bar */
+.intent-pill-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: clamp(20px, 2.4vw, 30px);
+}
+
+.intent-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 245, 240, 0.14);
+  background: rgba(15, 34, 29, 0.72);
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.intent-pill:hover {
+  border-color: rgba(226, 196, 130, 0.45);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.intent-pill:focus-visible {
+  outline: 2px solid var(--gold-lt);
+  outline-offset: 2px;
+}
+
+.intent-pill.is-active,
+.intent-pill[aria-pressed="true"] {
+  background: rgba(226, 196, 130, 0.14);
+  border-color: rgba(226, 196, 130, 0.65);
+  color: var(--gold-lt);
+}
+
+.contact-quiet-link {
+  margin: 0;
+  padding: 18px 0 4px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.contact-quiet-link a {
+  color: var(--gold-lt);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.contact-quiet-link a:hover {
+  text-decoration: underline;
+}
+
+/* Partner inline 3-bullet list & compact quiet proof strips */
+.partner-inline-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid rgba(247, 245, 240, 0.08);
+  padding-top: 16px;
+}
+
+.partner-inline-list li {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.partner-inline-list strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.quiet-proof-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.quiet-proof-item {
+  padding: clamp(20px, 2.4vw, 26px);
+  border-radius: 8px;
+  background: rgba(15, 34, 29, 0.66);
+  border: 1px solid rgba(247, 245, 240, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiet-proof-item strong {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.quiet-proof-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.quiet-proof-item a {
+  color: var(--gold-lt);
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+.quiet-proof-item a:hover {
+  text-decoration: underline;
+}
+
+.experience-inline-note {
+  margin: 18px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.experience-inline-note a {
+  color: var(--gold-lt);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.experience-inline-note a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .intent-pill-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .vertical-focus-grid,
+  .quiet-proof-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vertical-hero-scene img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .preset-estimator-bar .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .compliance-footnote {
+    max-width: calc(100% - 32px);
+  }
+
+  main.subpage .compliance-footnote {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .intent-pill-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

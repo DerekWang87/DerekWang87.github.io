@@ -272,6 +272,25 @@ if (!isLegalPage) {
     support: ["Support", "Bestandskunden-Support"]
   };
 
+  const intentPills = Array.from(document.querySelectorAll(".intent-pill[data-intent]"));
+
+  function syncIntentPills(activeKey) {
+    if (!intentPills.length) return;
+    const normalized = String(activeKey || "").trim().toLowerCase();
+    const mappedKey =
+      normalized === "berlin-demo" || normalized === "demo"
+        ? "video-intro"
+        : normalized === "support"
+          ? "partner"
+          : normalized;
+    intentPills.forEach((pill) => {
+      const pillIntent = (pill.getAttribute("data-intent") || "").trim().toLowerCase();
+      const active = pillIntent === normalized || pillIntent === mappedKey;
+      pill.classList.toggle("is-active", active);
+      pill.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
   function selectProductByIntent(rawIntent) {
     if (!interestSelect || !rawIntent) return false;
     const key = String(rawIntent).replace(/^#/, "").trim().toLowerCase();
@@ -292,6 +311,7 @@ if (!isLegalPage) {
     if (opt) {
       interestSelect.value = opt.value;
       interestSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      syncIntentPills(key);
       return true;
     }
     return false;
@@ -303,6 +323,11 @@ if (!isLegalPage) {
     const queryIntent = (params.get("intent") || "").trim().toLowerCase();
     const hashIntent = window.location.hash.replace(/^#/, "").trim().toLowerCase();
     const matched = selectProductByIntent(queryIntent) || selectProductByIntent(hashIntent);
+    if (!matched && intentPills.length) {
+      const firstSelectedOpt = interestSelect.options[interestSelect.selectedIndex];
+      const optKey = firstSelectedOpt?.dataset?.intentKey || "";
+      if (optKey) syncIntentPills(optKey);
+    }
 
     if (matched && scrollIfEnquiry && enquirySection && window.location.hash === "#enquiry") {
       window.setTimeout(() => {
@@ -314,6 +339,21 @@ if (!isLegalPage) {
   if (interestSelect) {
     applyContactIntentFromUrl(false);
     window.addEventListener("hashchange", () => applyContactIntentFromUrl(false));
+
+    interestSelect.addEventListener("change", () => {
+      if (!intentPills.length) return;
+      const selectedOpt = interestSelect.options[interestSelect.selectedIndex];
+      const key = (selectedOpt?.dataset?.intentKey || "").toLowerCase();
+      if (key) {
+        syncIntentPills(key);
+      } else {
+        const val = (interestSelect.value || "").toLowerCase();
+        if (val.includes("venue") || val.includes("standort")) syncIntentPills("discuss");
+        else if (val.includes("video") || val.includes("berlin")) syncIntentPills("video-intro");
+        else if (val.includes("fibo")) syncIntentPills("fibo");
+        else if (val.includes("partner") || val.includes("support")) syncIntentPills("partner");
+      }
+    });
 
     document.querySelectorAll("[data-intent]").forEach((trigger) => {
       trigger.addEventListener("click", (event) => {
@@ -327,7 +367,9 @@ if (!isLegalPage) {
           nextUrl.hash = "enquiry";
           window.history.replaceState(null, "", nextUrl.toString());
         } catch {}
-        enquirySection?.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (!trigger.classList.contains("intent-pill")) {
+          enquirySection?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
     });
   }
@@ -395,12 +437,12 @@ if (!isLegalPage) {
     ? [
         {
           num: "01",
-          title: "Multiheat · Konturierte Kontaktwärme",
-          badge: "★ Flaggschiff-Hauptaufsatz · I",
+          title: "Multiheat · Kontaktwärme",
+          badge: "★ Hauptaufsatz · I",
           zones: "Schultern · Oberer Rücken · Unterer Rücken · Bauch",
-          desc: "Konturierte Kontaktwärme und gleichmäßiges mechanisches Gleiten für Öl-Anwendungen — konfiguriert für europäische Gewerbestandorte ohne strahlenrechtliche Zulassungshürden.",
+          desc: "Konturierte Kontaktwärme und ruhiges Gleiten für Öl-Anwendungen.",
           img: "/assets/effectors/multiheat-head.png",
-          pills: ["Konturierte Kontaktwärme", "EU-Standardkonfiguration", "Für Öl-Anwendungen"],
+          pills: ["Kontaktwärme (EU-Standard)", "Öl-Anwendungen", "Schnellwechsel"],
           venues: "Hotels & Spa · Beauty & Longevity",
           cta: "So funktioniert D2 ↓"
         },
@@ -409,9 +451,9 @@ if (!isLegalPage) {
           title: "Shockwave",
           badge: "Kern-Recovery · II",
           zones: "Schultern · Oberer Rücken · Unterer Rücken",
-          desc: "Nicht-medizinische mechanische Perkussionsimpulse (keine medizinische ESWT oder Ultraschallanwendung) — ideal nach dem Training oder langen Bürotagen.",
+          desc: "Trockene mechanische Perkussion über leichter Sportkleidung – ideal nach dem Training oder Bürotag.",
           img: "/assets/effectors/shockwave-head.png",
-          pills: ["Nicht-medizinische Perkussion", "Post-Workout-Recovery", "Über leichter Kleidung oder Tuch"],
+          pills: ["Trocken-Perkussion", "Über Kleidung", "Kurze Wechselzeit"],
           venues: "Fitness & Recovery · Hotels & Spa",
           cta: "So funktioniert D2 ↓"
         },
@@ -420,9 +462,9 @@ if (!isLegalPage) {
           title: "Acupoint",
           badge: "Präzisionsdruck · III",
           zones: "Schultern · Oberer Rücken · Unterer Rücken",
-          desc: "Den Fingerspitzen nachempfundener Druck, Kneten und myofasziales Ausstreichen entlang jeder Rückenkontur.",
+          desc: "Präziser Druck, Kneten und myofasziales Ausstreichen entlang der Rückenkontur.",
           img: "/assets/effectors/acupoint-head.png",
-          pills: ["Myofasziales Ausstreichen", "Mildert Alltagsbelastung", "Über Tuch oder mit Öl"],
+          pills: ["Präzisionsdruck", "Trocken oder Öl", "Leiser Lauf"],
           venues: "Hotels & Spa · Physiotherapie Selbstzahler",
           cta: "So funktioniert D2 ↓"
         },
@@ -431,9 +473,9 @@ if (!isLegalPage) {
           title: "VitaCup · Schröpfen",
           badge: "Spezial-Erweiterung · IV",
           zones: "Schultern · Oberer Rücken · Unterer Rücken",
-          desc: "Rhythmisches Unterdruck-Schröpfen, myofasziales Ausstreichen und gezielte Faszien-Anwendung mit sensorgesteuertem Vakuum. Hinweis: Kann vorübergehende Schröpfmale (Cupping Marks) hinterlassen.",
+          desc: "Sensorgesteuertes Schröpfen und Faszien-Gleiten mit Öl. Vorübergehende Schröpfmale möglich.",
           img: "/assets/effectors/vitacup-head.png",
-          pills: ["Sensorgesteuertes Vakuum", "Gezielte Faszien-Anwendung", "Schröpfmale möglich"],
+          pills: ["Sensor-Vakuum", "Öl-Anwendung", "Schröpfmale möglich"],
           venues: "Beauty & Longevity · Hotels & Spa",
           cta: "So funktioniert D2 ↓"
         }
@@ -444,9 +486,9 @@ if (!isLegalPage) {
           title: "Multiheat · Contoured Thermal Glide",
           badge: "★ Flagship Primary · I",
           zones: "Shoulders · Upper Back · Lower Back · Abdomen",
-          desc: "Contoured contact warmth and smooth mechanical gliding for oil wellness rituals — configured for EU commercial venues without mandatory radiation-licensing hurdles.",
+          desc: "Contoured contact warmth and smooth gliding for oil wellness rituals.",
           img: "/assets/effectors/multiheat-head.png",
-          pills: ["Contoured Contact Warmth", "EU Standard Config", "Made for Oil Rituals"],
+          pills: ["Contact Warmth (EU Standard)", "Oil Rituals", "Tool-Free Swap"],
           venues: "Hotels & Spa · Beauty & Longevity",
           cta: "See how D2 works ↓"
         },
@@ -455,9 +497,9 @@ if (!isLegalPage) {
           title: "Shockwave",
           badge: "Core Recovery · II",
           zones: "Shoulders · Upper Back · Lower Back",
-          desc: "Non-medical mechanical percussion pulses (not medical ESWT or ultrasound) — ideal after training or long desk days.",
+          desc: "Dry mechanical percussion pulses over light athletic wear — ideal after training or long workdays.",
           img: "/assets/effectors/shockwave-head.png",
-          pills: ["Non-Medical Percussion", "Post-Workout Recovery", "Over Light Clothing or Sheet"],
+          pills: ["Dry Percussion", "Over Clothing", "Fast Turnaround"],
           venues: "Fitness & Recovery · Hotels & Spa",
           cta: "See how D2 works ↓"
         },
@@ -466,9 +508,9 @@ if (!isLegalPage) {
           title: "Acupoint",
           badge: "Precision Touch · III",
           zones: "Shoulders · Upper Back · Lower Back",
-          desc: "Fingertip-inspired pressure, kneading and myofascial-line gliding along every contour of the back.",
+          desc: "Fingertip-inspired kneading and myofascial gliding along the natural contours of the back.",
           img: "/assets/effectors/acupoint-head.png",
-          pills: ["Myofascial-Line Gliding", "Eases Everyday Fatigue", "Over Sheet or Oil"],
+          pills: ["Precision Pressure", "Dry or Light Oil", "Quiet Glide"],
           venues: "Hotels & Spa · Physiotherapy Self-Pay",
           cta: "See how D2 works ↓"
         },
@@ -477,9 +519,9 @@ if (!isLegalPage) {
           title: "VitaCup · Cupping",
           badge: "Specialty Add-On · IV",
           zones: "Shoulders · Upper Back · Lower Back",
-          desc: "Rhythmic suction cupping, myofascial-line gliding and targeted fascia release with sensor-controlled vacuum. Note: vacuum cupping protocols may leave temporary cupping marks.",
+          desc: "Sensor-controlled rhythmic cupping and fascia gliding with oil. Temporary cupping marks may occur.",
           img: "/assets/effectors/vitacup-head.png",
-          pills: ["Sensor-Controlled Vacuum", "Targeted Fascia Release", "May Leave Temporary Marks"],
+          pills: ["Sensor Vacuum", "Oil Ritual", "Marks Possible"],
           venues: "Beauty & Longevity · Hotels & Spa",
           cta: "See how D2 works ↓"
         }
@@ -1199,25 +1241,33 @@ leadForm?.addEventListener("submit", async (event) => {
 
   const MODEL_NOTES = {
     "Direct Purchase":
-      "Direct capital purchase with commissioning, onboarding and contractual European service SLA options.",
+      "Capital purchase with commissioning, onboarding and SLA options.",
     "Direktkauf":
-      "Direktkauf inklusive Inbetriebnahme, Team-Einweisung und vertraglichen europäischen Service-SLA-Optionen.",
+      "Direktkauf inkl. Inbetriebnahme, Einweisung und SLA-Optionen.",
     "Leasing / Financing (via local partner / third-party)":
-      "Leasing or financing is arranged via independent local partners or third-party providers, subject to credit approval and local contract terms.",
+      "Arranged via independent local partners, subject to credit approval.",
     "Leasing / Finanzierung (über lokale Partner / Drittanbieter)":
-      "Leasing oder Finanzierung erfolgt über unabhängige lokale Partner oder Drittanbieter, vorbehaltlich Bonitätsprüfung und lokaler Vertragsbedingungen.",
+      "Über unabhängige lokale Partner, vorbehaltlich Bonitätsprüfung.",
     "Partner / Project Model":
-      "Revenue-share or multi-site project rollout structures evaluated per venue group, site traffic and territory.",
+      "Multi-site or revenue-share structures evaluated per venue group.",
     "Partner- / Projektmodell":
-      "Umsatzbeteiligungs- oder Multi-Standort-Rollout-Modelle werden individuell nach Betreibergruppe, Standortfrequenz und Region geprüft."
+      "Multi-Standort- oder Beteiligungsmodelle nach Standortprüfung."
+  };
+
+  const VENUE_SLUG_MAP = {
+    "hotels-spa": "Hotels & Spa",
+    "fitness-recovery": "Fitness & Recovery",
+    "beauty-longevity": "Beauty & Longevity",
+    "physiotherapy-self-pay": isDe ? "Physiotherapie Selbstzahler" : "Physiotherapy Self-Pay"
   };
 
   const DISCLAIMER_TEXT = isDe
-    ? "Unverbindliche Brutto-/Netto-Umsatzmodellierung — ohne Berücksichtigung von Geräteanschaffungs- oder Leasingkosten, Personalbetreuung, Raummiete, Verbrauchsmaterialien, Wartung, Versicherung, Steuern und Ausfallzeiten. Tatsächliche Ergebnisse hängen von der standortspezifischen Auslastung und Preisgestaltung ab. Keine verbindliche Offerte und keine Umsatz-, Gewinn- oder ROI-Garantie."
-    : "Illustrative gross/net revenue model only — excludes equipment purchase or leasing costs, staff supervision, room rent, consumables, maintenance, insurance, taxes and downtime. Actual results depend on venue-specific occupancy and pricing. Non-binding illustration; not a commercial offer or a revenue, profit or ROI guarantee.";
+    ? "Unverbindliches Umsatzmodell ohne Geräte-, Personal-, Raum-, Wartungs- und Steuerkosten. Kein Angebot und keine Umsatz-, Gewinn- oder ROI-Garantie."
+    : "Illustrative revenue model only. Excludes hardware, staffing, rent, consumables, maintenance and taxes. Non-binding; no revenue, profit or ROI guarantee.";
 
   function formatEuro(val) {
-    return "€" + Math.round(val).toLocaleString(isDe ? "de-DE" : "en-US");
+    const formatted = Math.round(val).toLocaleString(isDe ? "de-DE" : "en-US");
+    return isDe ? `${formatted} €` : `€${formatted}`;
   }
 
   async function copyText(text) {
@@ -1320,7 +1370,7 @@ leadForm?.addEventListener("submit", async (event) => {
 
     function syncSliderVisuals() {
       const sliderPairs = [
-        { el: priceEl, out: root.querySelector('[data-slider-val="est_price"]'), fmt: (v) => `€${v}` },
+        { el: priceEl, out: root.querySelector('[data-slider-val="est_price"]'), fmt: (v) => (isDe ? `${v} €` : `€${v}`) },
         { el: sessionsEl, out: root.querySelector('[data-slider-val="est_sessions"]'), fmt: (v) => isDe ? `${v} / Tag` : `${v} / day` },
         { el: daysEl, out: root.querySelector('[data-slider-val="est_days"]'), fmt: (v) => isDe ? `${v} Tage` : `${v} days` },
         { el: unitsEl, out: root.querySelector('[data-slider-val="est_units"]'), fmt: (v) => isDe ? `${v} ${Number(v) === 1 ? "System" : "Systeme"}` : `${v} ${Number(v) === 1 ? "unit" : "units"}` }
@@ -1373,7 +1423,7 @@ leadForm?.addEventListener("submit", async (event) => {
             "Cedeno D2 — Unverbindliche Wirtschaftlichkeitsübersicht",
             `Standorttyp: ${s.venue}`,
             `Bevorzugtes Geschäftsmodell: ${s.model}`,
-            `Annahmen: €${s.price} Brutto/Sitzung | ${s.sessions} Sitzungen/Tag | ${s.days} Betriebstage/Monat | ${s.units} ${s.units === 1 ? "System" : "Systeme"}`,
+            `Annahmen: ${s.price} € Brutto/Sitzung | ${s.sessions} Sitzungen/Tag | ${s.days} Betriebstage/Monat | ${s.units} ${s.units === 1 ? "System" : "Systeme"}`,
             `Monatl. Brutto (inkl. 19 % MwSt.): ${formatEuro(s.monthlyGross)}`,
             `Gesch. Monatl. Netto (exkl. MwSt.): ${formatEuro(s.monthlyNet)}`,
             `Jährl. Nettopotenzial: ${formatEuro(s.annualNet)}`,
@@ -1499,6 +1549,16 @@ leadForm?.addEventListener("submit", async (event) => {
         }
       }
     });
+
+    const urlVenueSlug = (new URLSearchParams(window.location.search).get("venue") || "").trim().toLowerCase();
+    const mappedVenue = VENUE_SLUG_MAP[urlVenueSlug];
+    if (mappedVenue && venueEl) {
+      const matchOpt = Array.from(venueEl.options).find((o) => o.value === mappedVenue);
+      if (matchOpt) {
+        venueEl.value = matchOpt.value;
+        applyVenuePreset(matchOpt.value);
+      }
+    }
 
     render(false);
   });
