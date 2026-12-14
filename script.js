@@ -615,9 +615,15 @@ applyLanguage(currentLang);
           title: "Multiheat",
           badge: "★ Flaggschiff-Hauptaufsatz · I",
           zones: "Schultern · Oberer Rücken · Unterer Rücken · Bauch",
-          desc: "RF-Tiefenwärme, Kontaktwärme und sanfte EMS-Impulse in einem konturgenauen Gleiten — unser wichtigstes Signature-Ritual.",
+          desc: "Konturgenaue Kontaktwärme für gleichmäßige Öl-Recovery — unser wichtigstes Signature-Ritual. Optional mit RF-Tiefenwärme und sanftem EMS konfigurierbar, sofern lokale Qualifikationen vorliegen.",
           img: "/assets/effectors/multiheat-head.png",
-          pills: ["RF · Wärme · EMS kombiniert", "Tiefe, gleichmäßige Wärme", "Optimal für Öl-Recoveryn"],
+          pills: [
+            "Reiner Kontaktwärme-Modus",
+            { label: "RF & EMS optional*", switchable: true },
+            "Für Öl-Recovery"
+          ],
+          complianceNote:
+            '<strong>*Compliance-bereit ab Werk:</strong> Standardmäßig im reinen Kontaktwärme-Modus ohne Zusatzqualifikation betreibbar (RF &amp; EMS deaktiviert). Die Aktivierung von RF/EMS setzt je nach Markt qualifiziertes Fachpersonal voraus (in Deutschland: NiSV-Fachkunde). <a class="d2-compliance-link" href="/de/d2/safety/">Sicherheit &amp; Compliance &rarr;</a>',
           cta: "Multiheat im Detail ansehen ↓"
         },
         {
@@ -657,9 +663,15 @@ applyLanguage(currentLang);
           title: "Multiheat",
           badge: "★ Flagship Primary · I",
           zones: "Shoulders · Upper Back · Lower Back · Abdomen",
-          desc: "RF deep warmth, contact heat and gentle EMS in one contoured glide — our #1 commercial signature ritual.",
+          desc: "Contoured contact warmth for smooth, full-back oil recovery — our #1 commercial signature ritual. Configurable with RF deep warmth and gentle EMS where local qualifications apply.",
           img: "/assets/effectors/multiheat-head.png",
-          pills: ["RF · Heat · EMS Combined", "Deep, Even Warmth", "Made for Oil Recovery"],
+          pills: [
+            "Pure Contact Heat Mode",
+            { label: "Optional RF & EMS*", switchable: true },
+            "Made for Oil Recovery"
+          ],
+          complianceNote:
+            '<strong>*Compliance-ready setup:</strong> Runs out of the box in pure Contact Heat mode with RF &amp; EMS disabled &mdash; no special certification required. RF and EMS activation requires qualified personnel where regulated (e.g., NiSV certification in Germany). <a class="d2-compliance-link" href="/en/d2/safety/">Safety &amp; compliance &rarr;</a>',
           venues: "Hotels & Spa · Beauty & Longevity",
           cta: "See how D2 works ↓"
         },
@@ -711,6 +723,7 @@ applyLanguage(currentLang);
   const zonesEl = hero.querySelector("[data-inspector-zones]");
   const descEl = hero.querySelector("[data-inspector-desc]");
   const pillsEl = hero.querySelector("[data-inspector-pills]");
+  const complianceEl = hero.querySelector("[data-inspector-compliance]");
   const venuesEl = hero.querySelector("[data-inspector-venues]");
   const jumpBtn = hero.querySelector("[data-inspector-jump]");
 
@@ -748,8 +761,24 @@ applyLanguage(currentLang);
         if (descEl) descEl.textContent = item.desc;
         if (pillsEl) {
           pillsEl.innerHTML = item.pills
-            .map((p) => `<span class="d2-inspector-pill">${p}</span>`)
+            .map((p) => {
+              if (typeof p === "string") {
+                return `<span class="d2-inspector-pill">${p}</span>`;
+              }
+              const cls = p.switchable ? "d2-inspector-pill is-switchable" : "d2-inspector-pill";
+              const ico = p.switchable ? '<span class="d2-pill-toggle" aria-hidden="true"></span>' : "";
+              return `<span class="${cls}">${ico}${p.label}</span>`;
+            })
             .join("");
+        }
+        if (complianceEl) {
+          if (item.complianceNote) {
+            complianceEl.innerHTML = item.complianceNote;
+            complianceEl.hidden = false;
+          } else {
+            complianceEl.hidden = true;
+            complianceEl.innerHTML = "";
+          }
         }
         if (venuesEl && item.venues) {
           venuesEl.textContent = item.venues;
@@ -1691,5 +1720,81 @@ leadForm?.addEventListener("submit", async (event) => {
       document.fonts.ready.then(() => movePill(currentLink));
     }
     movePill(currentLink);
+  });
+})();
+
+/* ── Room Integration Architectural Top-Down Blueprint Bidirectional Sync ── */
+(function initRoomFootprintInteractive() {
+  const frames = document.querySelectorAll("[data-room-footprint]");
+  if (!frames.length) return;
+
+  frames.forEach((frame) => {
+    const stage = frame.querySelector("[data-footprint-stage]");
+    const cards = Array.from(frame.querySelectorAll("[data-footprint-legend] [data-target]"));
+    const groups = Array.from(frame.querySelectorAll("[data-footprint-stage] [data-pin]"));
+    if (!stage || !cards.length || !groups.length) return;
+
+    let locked = null;
+
+    function highlight(id) {
+      if (!id) {
+        stage.classList.remove("has-focus");
+        cards.forEach((card) => {
+          card.classList.remove("is-hot");
+          card.setAttribute("aria-pressed", "false");
+        });
+        groups.forEach((group) => group.classList.remove("is-hot"));
+        return;
+      }
+
+      stage.classList.add("has-focus");
+      cards.forEach((card) => {
+        const active = card.getAttribute("data-target") === id;
+        card.classList.toggle("is-hot", active);
+        card.setAttribute("aria-pressed", locked === id && active ? "true" : "false");
+      });
+      groups.forEach((group) => {
+        group.classList.toggle("is-hot", group.getAttribute("data-pin") === id);
+      });
+    }
+
+    function toggleLock(id) {
+      locked = locked === id ? null : id;
+      highlight(locked);
+    }
+
+    cards.forEach((card) => {
+      const id = card.getAttribute("data-target");
+      card.addEventListener("mouseenter", () => {
+        if (!locked) highlight(id);
+      });
+      card.addEventListener("mouseleave", () => {
+        if (!locked) highlight(null);
+      });
+      card.addEventListener("focus", () => {
+        if (!locked) highlight(id);
+      });
+      card.addEventListener("blur", () => {
+        if (!locked) highlight(null);
+      });
+      card.addEventListener("click", () => toggleLock(id));
+    });
+
+    groups.forEach((group) => {
+      const id = group.getAttribute("data-pin");
+      group.addEventListener("mouseenter", () => {
+        if (!locked) highlight(id);
+      });
+      group.addEventListener("mouseleave", () => {
+        if (!locked) highlight(null);
+      });
+      group.addEventListener("click", () => toggleLock(id));
+      group.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleLock(id);
+        }
+      });
+    });
   });
 })();

@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://cedeno-tech.de/en/d2/" />
     <meta property="og:image" content="https://cedeno-tech.de/assets/hero-d2-session.jpg" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/styles.css?v=20261210-c1" />
+    <link rel="stylesheet" href="/styles.css?v=20261214-d2" />
   </head>
   <body>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -78,7 +78,7 @@
             <button type="button" class="d2-hotspot-node pos-multiheat align-left is-active" data-hotspot-node="0" aria-pressed="true">
               <span class="d2-hotspot-label">
                 <span class="d2-hotspot-tier-tag">&#9733; I</span>
-                <span>Multiheat &middot; RF + EMS</span>
+                <span>Multiheat &middot; Contact Heat (+RF/EMS)</span>
               </span>
               <span class="d2-hotspot-plus" aria-hidden="true"><span>+</span></span>
             </button>
@@ -121,11 +121,14 @@
               <h2 data-inspector-title>Multiheat</h2>
               <span class="d2-inspector-kicker" data-inspector-zones>Shoulders &middot; Upper Back &middot; Lower Back &middot; Abdomen</span>
             </div>
-            <p class="d2-inspector-desc" data-inspector-desc>RF deep warmth, contact heat and gentle EMS in one contoured glide &mdash; our #1 commercial signature ritual.</p>
+            <p class="d2-inspector-desc" data-inspector-desc>Contoured contact warmth for smooth, full-back oil recovery &mdash; our #1 commercial signature ritual. Configurable with RF deep warmth and gentle EMS where local qualifications apply.</p>
             <div class="d2-inspector-pills" data-inspector-pills>
-              <span class="d2-inspector-pill">RF &middot; Heat &middot; EMS Combined</span>
-              <span class="d2-inspector-pill">Deep, Even Warmth</span>
+              <span class="d2-inspector-pill">Pure Contact Heat Mode</span>
+              <span class="d2-inspector-pill is-switchable"><span class="d2-pill-toggle" aria-hidden="true"></span>Optional RF &amp; EMS*</span>
               <span class="d2-inspector-pill">Made for Oil Recovery</span>
+            </div>
+            <div class="d2-compliance-note" data-inspector-compliance>
+              <strong>*Compliance-ready setup:</strong> Runs out of the box in pure Contact Heat mode with RF &amp; EMS disabled &mdash; no special certification required. RF and EMS activation requires qualified personnel where regulated (e.g., NiSV certification in Germany). <a class="d2-compliance-link" href="/en/d2/safety/">Safety &amp; compliance &rarr;</a>
             </div>
             <div class="d2-inspector-venues">
               <span class="d2-inspector-venues-label">Venue Fit</span>
@@ -140,7 +143,7 @@
             <button type="button" class="d2-vanta-tab is-active" data-hotspot-dot="0" role="tab" aria-selected="true">
               <span class="d2-vanta-tab-top"><span class="d2-vanta-tab-dot" aria-hidden="true"></span>01</span>
               <strong>Multiheat</strong>
-              <small>RF + Heat + EMS</small>
+              <small>Contact Heat &middot; Optional RF/EMS</small>
             </button>
             <button type="button" class="d2-vanta-tab" data-hotspot-dot="1" role="tab" aria-selected="false">
               <span class="d2-vanta-tab-top"><span class="d2-vanta-tab-dot" aria-hidden="true"></span>02</span>
@@ -173,7 +176,7 @@
         <div class="footprint-copy">
           <p class="eyebrow">Room Integration &middot; Footprint Blueprint</p>
           <h2>Compact base. Clear room envelope.</h2>
-          <p>Positioned beside an existing treatment bed with clear guest entry, dedicated 220&ndash;230 V AC socket and physical E-Stop within reach.</p>
+          <p>Positioned beside an existing treatment bed with clear guest entry, dedicated 220&ndash;230 V AC socket and machine-body and bedside wireless E-Stop within reach.</p>
           <div class="footprint-facts">
             <div class="footprint-fact"><strong>580 &times; 580 mm</strong><span>0.34 m&sup2; machine base</span></div>
             <div class="footprint-fact"><strong>&ge; 800 mm</strong><span>Delivery door fit</span></div>
@@ -181,53 +184,183 @@
             <div class="footprint-fact"><strong>&le; 55 dB(A) &middot; IPX4</strong><span>Quiet &amp; splash-proof</span></div>
           </div>
         </div>
-        <div class="footprint-svg-frame">
-          <svg viewBox="0 0 640 320" role="img" aria-label="Schematic top-down room layout showing Cedeno D2 580 by 580 mm base positioned next to an existing treatment bed with guest entry clearance and 800 mm doorway access">
-            <defs>
-              <pattern id="fp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(125,227,210,0.06)" stroke-width="0.7" />
-              </pattern>
-            </defs>
-            <rect x="8" y="8" width="624" height="304" rx="4" fill="url(#fp-grid)" stroke="rgba(247,245,240,0.16)" stroke-width="1.2" stroke-dasharray="6 5" />
-            <!-- Doorway opening >= 800 mm -->
-            <line x1="8" y1="226" x2="8" y2="286" stroke="#091512" stroke-width="4" />
-            <path d="M 8 226 A 60 60 0 0 1 68 286" fill="none" stroke="#e2c482" stroke-width="1.1" stroke-dasharray="4 3" />
-            <line x1="8" y1="286" x2="68" y2="286" stroke="#e2c482" stroke-width="1.4" />
-            <text x="18" y="216" fill="#f5e2b5" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" letter-spacing="1.2">&ge; 800 MM DOOR FIT</text>
+        <div class="footprint-svg-frame footprint-arch-frame" data-room-footprint>
+          <div class="footprint-svg-stage" data-footprint-stage>
+            <svg viewBox="0 0 640 400" role="img" aria-label="Architectural top-down room integration blueprint showing Cedeno D2 580 by 580 mm base beside an existing recovery bed, back coverage zone, doorway fit, wall power and dual E-Stop controls">
+              <defs>
+                <pattern id="arch-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(125,227,210,0.045)" stroke-width="0.7" />
+                </pattern>
+                <radialGradient id="arm-sweep" cx="28%" cy="46%" r="68%">
+                  <stop offset="0%" stop-color="#7de3d2" stop-opacity="0.22" />
+                  <stop offset="68%" stop-color="#7de3d2" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#7de3d2" stop-opacity="0.0" />
+                </radialGradient>
+                <linearGradient id="bed-surf" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#193931" />
+                  <stop offset="100%" stop-color="#122923" />
+                </linearGradient>
+                <marker id="flow-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#b7c9c2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="dim-tick" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                  <line x1="4" y1="0" x2="4" y2="8" stroke="#e2c482" stroke-width="1.5" />
+                </marker>
+              </defs>
 
-            <!-- Operating arm reach envelope (schematic arc) -->
-            <circle cx="246" cy="112" r="96" fill="rgba(125,227,210,0.05)" stroke="rgba(125,227,210,0.34)" stroke-width="1" stroke-dasharray="4 4" />
+              <!-- Background Grid -->
+              <rect x="0" y="0" width="640" height="400" fill="#091512" />
+              <rect x="28" y="26" width="584" height="348" fill="url(#arch-grid)" />
 
-            <!-- Cedeno D2 Base Unit 580 x 580 mm -->
-            <rect x="210" y="68" width="72" height="72" rx="4" fill="rgba(226,196,130,0.14)" stroke="#e2c482" stroke-width="1.6" />
-            <circle cx="246" cy="104" r="14" fill="rgba(125,227,210,0.16)" stroke="#7de3d2" stroke-width="1.2" />
-            <circle cx="246" cy="104" r="4" fill="#7de3d2" />
-            <text x="246" y="48" text-anchor="middle" fill="#f7f5f0" font-family="Outfit, Plus Jakarta Sans, sans-serif" font-size="12" font-weight="500">CEDENO D2 BASE</text>
-            <text x="246" y="61" text-anchor="middle" fill="#e2c482" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" letter-spacing="0.8">580 &times; 580 mm (0.34 m&sup2;)</text>
+              <!-- Architectural Double Walls (doorway opening on left wall y=272..350) -->
+              <g fill="rgba(247,245,240,0.07)" stroke="rgba(247,245,240,0.34)" stroke-width="1.3">
+                <rect x="22" y="20" width="596" height="8" />
+                <rect x="610" y="28" width="8" height="346" />
+                <rect x="22" y="368" width="596" height="8" />
+                <rect x="22" y="28" width="8" height="244" />
+                <rect x="22" y="350" width="8" height="18" />
+              </g>
 
-            <!-- Power socket callout -->
-            <rect x="234" y="8" width="24" height="10" rx="2" fill="#7de3d2" fill-opacity="0.32" stroke="#7de3d2" stroke-width="1" />
-            <text x="268" y="24" fill="#7de3d2" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" letter-spacing="0.8">220&ndash;230 V AC &middot; 240 W</text>
+              <!-- 04 Doorway >= 800 mm, Guest Entry & Staff Setup Zone -->
+              <g class="fp-group" data-pin="4" tabindex="0" role="button" aria-label="04 Guest Entry and Staff Zone">
+                <path d="M 30 272 A 78 78 0 0 1 108 350" fill="rgba(226,196,130,0.05)" stroke="rgba(226,196,130,0.65)" stroke-width="1.2" stroke-dasharray="4 3" />
+                <line x1="30" y1="350" x2="108" y2="350" stroke="#e2c482" stroke-width="2.2" stroke-linecap="round" />
+                <line x1="14" y1="274" x2="14" y2="348" stroke="#e2c482" stroke-width="1.1" marker-start="url(#dim-tick)" marker-end="url(#dim-tick)" />
+                <rect x="38" y="246" width="96" height="20" rx="4" fill="#0d1e19" stroke="rgba(226,196,130,0.45)" />
+                <text x="86" y="259.5" text-anchor="middle" fill="#e2c482" font-size="10.5" font-weight="600" letter-spacing="0.4">&ge; 800 mm</text>
+                <rect x="132" y="270" width="446" height="82" rx="10" fill="rgba(247,245,240,0.03)" stroke="rgba(247,245,240,0.09)" stroke-dasharray="4 4" />
+                <path d="M 118 318 C 165 318, 210 318, 286 318 C 340 318, 368 300, 384 268" fill="none" stroke="rgba(183,201,194,0.65)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#flow-arrow)" />
+                <rect x="128" y="42" width="166" height="82" rx="8" fill="rgba(125,227,210,0.025)" stroke="rgba(125,227,210,0.12)" stroke-dasharray="3 4" />
+                <g transform="translate(248, 318)">
+                  <circle r="12" fill="#091512" stroke="#e2c482" stroke-width="1.6" />
+                  <text y="4" text-anchor="middle" fill="#f7f5f0" font-size="10.5" font-weight="700">04</text>
+                </g>
+              </g>
 
-            <!-- Existing Treatment Bed -->
-            <rect x="316" y="76" width="212" height="96" rx="8" fill="rgba(25,55,47,0.68)" stroke="rgba(247,245,240,0.32)" stroke-width="1.3" />
-            <rect x="488" y="96" width="26" height="56" rx="4" fill="rgba(247,245,240,0.08)" stroke="rgba(247,245,240,0.22)" stroke-width="1" />
-            <line x1="256" y1="104" x2="386" y2="124" stroke="#7de3d2" stroke-width="1.6" />
-            <circle cx="386" cy="124" r="5" fill="#e2c482" />
-            <text x="412" y="120" text-anchor="middle" fill="#f7f5f0" font-family="Outfit, Plus Jakarta Sans, sans-serif" font-size="12" font-weight="500">EXISTING TREATMENT BED</text>
-            <text x="412" y="137" text-anchor="middle" fill="#b7c9c2" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5">Contour-mapped session zone</text>
+              <!-- 03 Back Recovery Coverage Sector -->
+              <g class="fp-group" data-pin="3" tabindex="0" role="button" aria-label="03 Back Recovery Coverage">
+                <path d="M 278 138 L 478 106 A 148 112 0 0 1 462 252 L 278 138 Z" fill="url(#arm-sweep)" stroke="rgba(125,227,210,0.45)" stroke-width="1.15" stroke-dasharray="5 4" />
+                <g transform="translate(466, 126)">
+                  <circle r="12" fill="#091512" stroke="#7de3d2" stroke-width="1.6" />
+                  <text y="4" text-anchor="middle" fill="#7de3d2" font-size="10.5" font-weight="700">03</text>
+                </g>
+              </g>
 
-            <!-- E-Stop & Tablet Control Callout -->
-            <rect x="336" y="186" width="216" height="30" rx="4" fill="rgba(15,34,29,0.9)" stroke="rgba(125,227,210,0.34)" stroke-width="1" />
-            <circle cx="352" cy="201" r="4" fill="#e2c482" />
-            <text x="364" y="205" fill="#f7f5f0" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" letter-spacing="0.7">PHYSICAL E-STOP &middot; TABLET &middot; STAFF ALERT</text>
+              <!-- 02 Existing Treatment Bed + Prone Guest Silhouette -->
+              <g class="fp-group" data-pin="2" tabindex="0" role="button" aria-label="02 Your Existing Recovery Bed">
+                <rect x="296" y="138" width="268" height="114" rx="14" fill="rgba(0,0,0,0.38)" />
+                <rect x="292" y="132" width="268" height="112" rx="13" fill="url(#bed-surf)" stroke="rgba(247,245,240,0.34)" stroke-width="1.5" />
+                <rect x="301" y="141" width="250" height="94" rx="8" fill="none" stroke="rgba(247,245,240,0.09)" stroke-width="1" />
+                <rect x="520" y="160" width="32" height="56" rx="10" fill="rgba(247,245,240,0.05)" stroke="rgba(247,245,240,0.24)" stroke-width="1.1" />
+                <ellipse cx="536" cy="188" rx="9" ry="13" fill="#091512" stroke="rgba(247,245,240,0.22)" stroke-width="1" />
+                <g fill="rgba(247,245,240,0.11)" stroke="rgba(247,245,240,0.22)" stroke-width="1">
+                  <circle cx="530" cy="188" r="14" />
+                  <path d="M 512 162 C 504 156, 480 156, 462 162 L 410 168 C 398 170, 396 206, 410 208 L 462 214 C 480 220, 504 220, 512 214 C 517 204, 517 172, 512 162 Z" />
+                  <path d="M 405 171 L 318 175 C 312 175, 312 184, 318 185 L 404 185 Z" />
+                  <path d="M 405 191 L 318 191 C 312 192, 312 201, 318 201 L 404 205 Z" />
+                </g>
+                <ellipse cx="464" cy="188" rx="40" ry="20" fill="rgba(125,227,210,0.12)" stroke="rgba(125,227,210,0.48)" stroke-width="1" stroke-dasharray="3 3" />
+                <g transform="translate(338, 188)">
+                  <circle r="12" fill="#091512" stroke="#e2c482" stroke-width="1.6" />
+                  <text y="4" text-anchor="middle" fill="#f7f5f0" font-size="10.5" font-weight="700">02</text>
+                </g>
+              </g>
 
-            <!-- Guest Entry & Staff Clearance Zone -->
-            <path d="M 96 256 L 268 256" stroke="rgba(183,201,194,0.45)" stroke-width="1.1" stroke-dasharray="4 3" />
-            <text x="182" y="274" text-anchor="middle" fill="#b7c9c2" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" letter-spacing="1">GUEST ENTRY &amp; SAFETY CLEARANCE</text>
-            <text x="588" y="294" text-anchor="end" fill="#88a097" font-family="Plus Jakarta Sans, sans-serif" font-size="9">TOP-DOWN SCHEMATIC</text>
-          </svg>
-          <p class="footprint-caption">Schematic top-down layout &middot; Full room operating envelope, bed clearances and access path are verified per venue prior to delivery.</p>
+              <!-- 05 Standard Wall Socket & Neat Cord -->
+              <g class="fp-group" data-pin="5" tabindex="0" role="button" aria-label="05 Standard Wall Power">
+                <rect x="234" y="28" width="32" height="12" rx="2" fill="rgba(125,227,210,0.22)" stroke="#7de3d2" stroke-width="1.2" />
+                <circle cx="245" cy="34" r="1.8" fill="#7de3d2" />
+                <circle cx="255" cy="34" r="1.8" fill="#7de3d2" />
+                <path d="M 250 40 L 250 86" fill="none" stroke="#7de3d2" stroke-width="1.6" stroke-dasharray="3 3" />
+                <g transform="translate(290, 48)">
+                  <circle r="12" fill="#091512" stroke="#7de3d2" stroke-width="1.6" />
+                  <text y="4" text-anchor="middle" fill="#7de3d2" font-size="10.5" font-weight="700">05</text>
+                </g>
+              </g>
+
+              <!-- 01 Cedeno D2 Compact Base (580 x 580 mm) & 6-DOF Arm -->
+              <g class="fp-group" data-pin="1" tabindex="0" role="button" aria-label="01 Cedeno D2 Base">
+                <rect x="202" y="86" width="84" height="84" rx="10" fill="rgba(226,196,130,0.08)" />
+                <rect x="208" y="92" width="72" height="72" rx="8" fill="rgba(226,196,130,0.16)" stroke="#e2c482" stroke-width="2" />
+                <circle cx="244" cy="128" r="17" fill="#0f221d" stroke="#7de3d2" stroke-width="1.5" />
+                <circle cx="244" cy="128" r="6" fill="#7de3d2" />
+                <path d="M 248 131 L 348 164 L 448 184" fill="none" stroke="#f7f5f0" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.22" />
+                <path d="M 248 131 L 348 164 L 448 184" fill="none" stroke="#7de3d2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="348" cy="164" r="4.5" fill="#0f221d" stroke="#7de3d2" stroke-width="1.6" />
+                <circle cx="448" cy="184" r="6" fill="#e2c482" stroke="#091512" stroke-width="1.4" />
+                <line x1="208" y1="178" x2="280" y2="178" stroke="#e2c482" stroke-width="1.2" marker-start="url(#dim-tick)" marker-end="url(#dim-tick)" />
+                <rect x="176" y="186" width="108" height="22" rx="4" fill="#0d1e19" stroke="rgba(226,196,130,0.5)" />
+                <text x="230" y="200.5" text-anchor="middle" fill="#e2c482" font-size="10.5" font-weight="600">580 &times; 580 mm</text>
+                <g transform="translate(198, 92)">
+                  <circle r="12" fill="#e2c482" stroke="#091512" stroke-width="1.6" />
+                  <text y="4" text-anchor="middle" fill="#091512" font-size="10.5" font-weight="800">01</text>
+                </g>
+              </g>
+
+              <!-- 06 Dual E-Stop (Machine + Bedside Wireless) & Staff Tablet -->
+              <g class="fp-group" data-pin="6" tabindex="0" role="button" aria-label="06 Dual E-Stop and Tablet">
+                <circle cx="215" cy="156" r="6.5" fill="rgba(226,196,130,0.22)" stroke="#e2c482" stroke-width="1.4" />
+                <circle cx="215" cy="156" r="2.6" fill="#e2c482" />
+                <rect x="170" y="114" width="22" height="30" rx="3" fill="#132a24" stroke="#7de3d2" stroke-width="1.3" />
+                <line x1="175" y1="123" x2="187" y2="123" stroke="rgba(125,227,210,0.6)" stroke-width="1.2" />
+                <line x1="175" y1="129" x2="184" y2="129" stroke="rgba(125,227,210,0.4)" stroke-width="1.2" />
+                <circle cx="546" cy="252" r="9" fill="rgba(226,196,130,0.16)" stroke="#e2c482" stroke-width="1.4" />
+                <circle cx="546" cy="252" r="3.5" fill="#e2c482" />
+                <path d="M 546 242 L 546 226" stroke="rgba(226,196,130,0.45)" stroke-width="1" stroke-dasharray="2 2" />
+                <g transform="translate(546, 276)">
+                  <circle r="12" fill="#091512" stroke="#e2c482" stroke-width="1.6" />
+                  <text y="4" text-anchor="middle" fill="#f7f5f0" font-size="10.5" font-weight="700">06</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="footprint-legend-grid" data-footprint-legend aria-label="Room integration callout legend">
+            <button type="button" class="footprint-legend-card" data-target="1" aria-pressed="false">
+              <span class="footprint-legend-num">01</span>
+              <span class="footprint-legend-body">
+                <span class="footprint-legend-title">Cedeno D2 Base</span>
+                <span class="footprint-legend-sub">580 &times; 580 mm (0.34 m&sup2;) compact footprint beside bed</span>
+              </span>
+            </button>
+            <button type="button" class="footprint-legend-card" data-target="2" aria-pressed="false">
+              <span class="footprint-legend-num">02</span>
+              <span class="footprint-legend-body">
+                <span class="footprint-legend-title">Your Existing Recovery Bed</span>
+                <span class="footprint-legend-sub">Keep current spa or physio table &mdash; zero renovation</span>
+              </span>
+            </button>
+            <button type="button" class="footprint-legend-card" data-target="3" data-accent="aqua" aria-pressed="false">
+              <span class="footprint-legend-num">03</span>
+              <span class="footprint-legend-body">
+                <span class="footprint-legend-title">Back Recovery Coverage</span>
+                <span class="footprint-legend-sub">6-DOF force-controlled reach over prone back zone</span>
+              </span>
+            </button>
+            <button type="button" class="footprint-legend-card" data-target="4" aria-pressed="false">
+              <span class="footprint-legend-num">04</span>
+              <span class="footprint-legend-body">
+                <span class="footprint-legend-title">Guest Entry &amp; Staff Zone</span>
+                <span class="footprint-legend-sub">&ge; 800 mm door fit &middot; clear opposite-side guest access</span>
+              </span>
+            </button>
+            <button type="button" class="footprint-legend-card" data-target="5" data-accent="aqua" aria-pressed="false">
+              <span class="footprint-legend-num">05</span>
+              <span class="footprint-legend-body">
+                <span class="footprint-legend-title">Standard Wall Power</span>
+                <span class="footprint-legend-sub">220&ndash;230 V AC &middot; 240 W &middot; neat wall-side routing</span>
+              </span>
+            </button>
+            <button type="button" class="footprint-legend-card" data-target="6" aria-pressed="false">
+              <span class="footprint-legend-num">06</span>
+              <span class="footprint-legend-body">
+                <span class="footprint-legend-title">Dual E-Stop &amp; Tablet</span>
+                <span class="footprint-legend-sub">Bedside wireless E-Stop + machine E-Stop + staff tablet</span>
+              </span>
+            </button>
+          </div>
+
+          <p class="footprint-caption">Illustrative room layout &middot; Final positioning and room clearance are confirmed during site planning.</p>
         </div>
       </section>
 
@@ -497,7 +630,7 @@
           <p class="cta-micro-note">15-minute walkthrough &middot; Live from Berlin &middot; DACH+ team &middot; No obligation</p>
         </div>
       </section>
-      <p class="compliance-footnote">All Cedeno D2 programmes are non-medical wellness applications. Configuration availability, VitaCup screening notices and operator requirements vary by jurisdiction and local regulations.</p>
+      <p class="compliance-footnote">All Cedeno D2 programmes are non-medical wellness applications. Multiheat runs out of the box in pure Contact Heat mode; optional RF/EMS activation, VitaCup screening notices and operator qualification requirements (e.g., NiSV in Germany) vary by jurisdiction and local regulations.</p>
     </main>
     <section class="cookie-consent" id="data-protection" aria-label="Essential browser storage">
       <div class="consent-shell">
@@ -582,6 +715,6 @@
         </div>
       </div>
     </footer>
-    <script src="/script.js?v=20261210-c1" defer></script>
+    <script src="/script.js?v=20261214-d2" defer></script>
   </body>
 </html>
