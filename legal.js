@@ -18,7 +18,7 @@
         { text: "Live in Berlin", href: "/en/experience/" },
         { text: "Partner with Cedeno", href: "/en/partner/" },
         { text: "Company & Support", href: "/en/why-us/" },
-        { text: "Request a Demo", href: "/en/contact/?intent=berlin-demo#enquiry" }
+        { text: "Request a Demo", href: "/en/contact/#demo" }
       ],
       followHeading: "Follow us",
       copyright: "© 2026 Cedeno Technologies. All rights reserved.",
@@ -31,8 +31,7 @@
             links: [
               { text: "Cedeno D2", href: "/en/d2/" },
               { text: "How D2 Works", href: "/en/d2/#how-it-works" },
-              { text: "Business Case Estimator", href: "/en/solutions/#estimator" },
-              { text: "Resources & FAQs", href: "/en/resources/" }
+              { text: "Business Case Estimator", href: "/en/solutions/#estimator" }
             ]
           },
           {
@@ -50,7 +49,7 @@
               { text: "Live in Berlin · THE Spa", href: "/en/experience/" },
               { text: "Partner with Cedeno", href: "/en/partner/" },
               { text: "Company & Support", href: "/en/why-us/" },
-              { text: "FIBO Cologne · Apr 8–11, 2027 · Hall 1 · 1D50-05", href: "/en/contact/?intent=fibo#enquiry" }
+              { text: "FIBO Cologne · Hall 1 · 1D50-05", href: "/en/contact/#fibo" }
             ]
           }
         ],
@@ -73,7 +72,7 @@
         { text: "Live in Berlin", href: "/de/experience/" },
         { text: "Partner werden", href: "/de/partner/" },
         { text: "Unternehmen & Support", href: "/de/why-us/" },
-        { text: "Demo anfragen", href: "/de/contact/?intent=berlin-demo#enquiry" }
+        { text: "Demo anfragen", href: "/de/contact/#demo" }
       ],
       followHeading: "Folgen Sie uns",
       copyright: "© 2026 Cedeno Technologies. Alle Rechte vorbehalten.",
@@ -86,8 +85,7 @@
             links: [
               { text: "Cedeno D2", href: "/de/d2/" },
               { text: "So funktioniert D2", href: "/de/d2/#how-it-works" },
-              { text: "Wirtschaftlichkeitsrechner", href: "/de/solutions/#estimator" },
-              { text: "Ressourcen & FAQ", href: "/de/resources/" }
+              { text: "Wirtschaftlichkeit", href: "/de/solutions/#direct-enquiry" }
             ]
           },
           {
@@ -105,15 +103,15 @@
               { text: "Live in Berlin · THE Spa", href: "/de/experience/" },
               { text: "Partner werden", href: "/de/partner/" },
               { text: "Unternehmen & Support", href: "/de/why-us/" },
-              { text: "FIBO Köln · 8.–11. April 2027 · Halle 1 · Stand 1D50-05", href: "/de/contact/?intent=fibo#enquiry" }
+              { text: "FIBO Köln · Halle 1 · 1D50-05", href: "/de/contact/#fibo" }
             ]
           }
         ],
         legal: [
-          { text: "Impressum", href: "/impressum.html?lang=de" },
-          { text: "Datenschutz", href: "/privacy.html?lang=de" },
-          { text: "Cookie-Hinweise", href: "/cookies.html?lang=de" },
-          { text: "Nutzungsbedingungen", href: "/terms.html?lang=de" }
+          { text: "Impressum", href: "/impressum.html" },
+          { text: "Datenschutz", href: "/privacy.html" },
+          { text: "Cookie-Hinweise", href: "/cookies.html" },
+          { text: "Nutzungsbedingungen", href: "/terms.html" }
         ]
       }
     }
@@ -121,36 +119,18 @@
 
   function readLanguage() {
     try {
-      const params = new URLSearchParams(window.location.search);
-      const queryLang = (params.get("lang") || "").toLowerCase();
-      if (supportedLanguages.has(queryLang)) {
-        return queryLang;
-      }
-    } catch (error) {
-      // Ignore URL parsing issues
-    }
-
-    try {
       const storedLanguage = localStorage.getItem(storageKey);
-      if (supportedLanguages.has(storedLanguage)) {
-        return storedLanguage;
-      }
+      return supportedLanguages.has(storedLanguage) ? storedLanguage : "en";
     } catch (error) {
-      // Ignore storage access issues
+      return "en";
     }
-
-    if (typeof navigator !== "undefined" && navigator.language && navigator.language.toLowerCase().startsWith("de")) {
-      return "de";
-    }
-    return "en";
   }
 
   function applyLegalLanguage(language) {
     const nextLanguage = supportedLanguages.has(language) ? language : "en";
     const cfg = navConfig[nextLanguage];
     document.documentElement.lang = nextLanguage;
-    const titleKey = nextLanguage === "de" ? "titleDe" : "titleEn";
-    document.title = document.body.dataset[titleKey] || document.title;
+    document.title = document.body.dataset[`title${nextLanguage.toUpperCase()}`] || document.title;
 
     languageBlocks.forEach((block) => {
       const isActive = block.dataset.langContent === nextLanguage;

@@ -4,26 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Installation &amp; Hygiene | Technical &amp; Operations Hub | Cedeno D2</title>
-    <meta name="description" content="7-point site-readiness engineering guide, scaled room layout, delivery access, electrical power, network, commissioning and VAH hygiene workflow for Cedeno D2." />
+    <meta name="description" content="Site-readiness survey, room layout, delivery access, connectivity, commissioning and daily hygiene routine for the Cedeno D2 robotic recovery system." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://cedeno-tech.de/en/d2/installation/" />
     <link rel="alternate" hreflang="en" href="https://cedeno-tech.de/en/d2/installation/" />
     <link rel="alternate" hreflang="de" href="https://cedeno-tech.de/de/d2/installation/" />
     <link rel="alternate" hreflang="x-default" href="https://cedeno-tech.de/en/d2/installation/" />
-    <meta property="og:site_name" content="Cedeno Technologies" />
+    <meta property="og:title" content="Cedeno D2 Space Requirements, Installation and Hygiene" />
+    <meta property="og:description" content="Site requirements for the Cedeno D2: floor area, ceiling height, minimum door width and delivery route, power and network - plus commissioning, team instruction and the hygiene routine between guests." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cedeno-tech.de/en/d2/installation/" />
-    <meta property="og:title" content="Cedeno D2 Space Requirements, Installation and Hygiene" />
-    <meta property="og:description" content="7-point B2B engineering checklist for Cedeno D2: footprint vs room envelope, ceiling clearance, floor load and doorway access, power, network and VAH hygiene workflow." />
-    <meta property="og:image" content="https://cedeno-tech.de/assets/og/og-d2.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Cedeno D2 Space Requirements, Installation and Hygiene" />
-    <meta name="twitter:description" content="7-point B2B engineering checklist for Cedeno D2: footprint vs room envelope, ceiling clearance, floor load and doorway access, power, network and VAH hygiene workflow." />
-    <meta name="twitter:image" content="https://cedeno-tech.de/assets/og/og-d2.jpg" />
+    <meta property="og:image" content="https://cedeno-tech.de/assets/hero-d2-session.jpg" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/styles.css?v=20261214-w4" />
+    <link rel="stylesheet" href="/styles.css?v=20261210-c1" />
   </head>
   <body>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -39,7 +32,7 @@
         <a href="/en/experience/">Live in Berlin</a>
         <a href="/en/partner/">Partner with Cedeno</a>
         <a href="/en/why-us/">Company &amp; Support</a>
-        <a href="/en/contact/?intent=berlin-demo#enquiry" class="nav-cta">Request a Demo</a>
+        <a href="/en/contact/#demo" class="nav-cta">Request a Demo</a>
       </nav>
       <div class="language-switch" aria-label="Language switcher">
         <button type="button" class="lang-button active" data-lang="en" aria-pressed="true">EN</button>
@@ -61,150 +54,61 @@
     <main class="subpage">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><a href="/en/d2/">Cedeno D2</a><span>Installation &amp; Hygiene</span></nav>
       <section class="page-hero">
-        <p class="eyebrow">Installation &amp; Hygiene</p>
-        <h1>Space, setup and hygiene.</h1>
-        <p class="page-lede">Fits an existing session room &mdash; zero plumbing or structural work.</p>
+        <p class="eyebrow">Site Readiness &amp; Hygiene</p>
+        <h1>Space, setup &amp; hygiene.</h1>
+        <p class="page-lede">Six-point site check before delivery and launch.</p>
       </section>
 
-      <section class="page-section" id="room-layout" aria-label="Scaled overhead room footprint schematic">
-        <div class="footprint-blueprint-band">
-          <div class="footprint-copy">
-            <p class="eyebrow">Room Schematic</p>
-            <h2>Positioned beside your bed.</h2>
-            <p>The 580 &times; 580 mm base aligns with the centre of an existing wellness bed, keeping doorway access and staff movement clear.</p>
-            <div class="footprint-facts">
-              <div class="footprint-fact"><strong>0.34 m&sup2;</strong><span>System base</span></div>
-              <div class="footprint-fact"><strong>&ge; 800 mm</strong><span>Doorway</span></div>
-              <div class="footprint-fact"><strong>~140 kg</strong><span>Net weight</span></div>
-              <div class="footprint-fact"><strong>Zero</strong><span>Plumbing</span></div>
-            </div>
-          </div>
-          <div class="footprint-svg-frame">
-            <svg viewBox="0 0 640 380" role="img" aria-label="Scaled top-down room layout showing Cedeno D2 580 by 580 mm base centered along the long side of a 2000 by 800 mm wellness bed, arm reach covering shoulders and back, bedside E-Stop, and doorway of at least 800 mm">
-              <defs>
-                <pattern id="fp-grid-inst" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(125,227,210,0.06)" stroke-width="0.7" />
-                </pattern>
-              </defs>
-              <rect x="16" y="16" width="608" height="348" rx="6" fill="url(#fp-grid-inst)" stroke="rgba(247,245,240,0.22)" stroke-width="1.4" stroke-dasharray="7 5" />
-
-              <!-- Dedicated power socket on top wall behind D2 base -->
-              <rect x="368" y="16" width="30" height="10" rx="2" fill="#7de3d2" fill-opacity="0.38" stroke="#7de3d2" stroke-width="1.2" />
-              <text x="410" y="38" fill="#7de3d2" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" letter-spacing="0.4">220&ndash;230 V AC (RCD / FI)</text>
-
-              <!-- Robotic arm reach envelope centered on D2 pivot (383, 108) -->
-              <circle cx="383" cy="108" r="142" fill="rgba(125,227,210,0.06)" stroke="rgba(125,227,210,0.42)" stroke-width="1.2" stroke-dasharray="5 4" />
-
-              <!-- Cedeno D2 Base Unit 580 x 580 mm (83 x 83 px at 1 px = 7 mm) -->
-              <rect x="342" y="66" width="83" height="83" rx="5" fill="rgba(226,196,130,0.18)" stroke="#e2c482" stroke-width="2" />
-              <circle cx="383" cy="108" r="15" fill="rgba(125,227,210,0.18)" stroke="#7de3d2" stroke-width="1.4" />
-              <circle cx="383" cy="108" r="4.5" fill="#7de3d2" />
-
-              <!-- Leader line and legible D2 Base label -->
-              <line x1="234" y1="92" x2="340" y2="92" stroke="rgba(226,196,130,0.6)" stroke-width="1.2" />
-              <text x="224" y="84" text-anchor="end" fill="#f7f5f0" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">CEDENO D2 BASE</text>
-              <text x="224" y="102" text-anchor="end" fill="#f5e2b5" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600">580 &times; 580 mm (0.34 m&sup2;)</text>
-              <text x="224" y="119" text-anchor="end" fill="#cfe0da" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Long-side mid-bed placement</text>
-
-              <!-- Guest entry & circulation zone label -->
-              <line x1="42" y1="168" x2="210" y2="168" stroke="rgba(183,201,194,0.5)" stroke-width="1.2" stroke-dasharray="4 3" />
-              <text x="126" y="158" text-anchor="middle" fill="#cfe0da" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.5">GUEST ENTRY &amp; CIRCULATION</text>
-
-              <!-- Doorway opening >= 800 mm (115 px at 1 px = 7 mm — visibly wider than 83 px D2 base) -->
-              <line x1="16" y1="226" x2="16" y2="341" stroke="#091512" stroke-width="5" />
-              <path d="M 16 226 A 115 115 0 0 1 131 341" fill="none" stroke="#e2c482" stroke-width="1.4" stroke-dasharray="5 4" />
-              <line x1="16" y1="341" x2="131" y2="341" stroke="#e2c482" stroke-width="2" />
-              <text x="28" y="214" fill="#f5e2b5" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" letter-spacing="0.5">&ge; 800 MM DOOR FIT</text>
-
-              <!-- Wellness Bed (~2000 x 800 mm -> 286 x 114 px) -->
-              <rect x="240" y="162" width="286" height="114" rx="10" fill="rgba(25,55,47,0.82)" stroke="rgba(247,245,240,0.42)" stroke-width="1.6" />
-              <!-- Headrest cushion -->
-              <rect x="486" y="182" width="30" height="74" rx="6" fill="rgba(247,245,240,0.12)" stroke="rgba(247,245,240,0.28)" stroke-width="1.1" />
-              <!-- Articulated arm reaching over shoulder/back/lumbar zone -->
-              <line x1="383" y1="108" x2="368" y2="192" stroke="#7de3d2" stroke-width="2.2" />
-              <circle cx="368" cy="192" r="5.5" fill="#e2c482" />
-
-              <text x="364" y="218" text-anchor="middle" fill="#f7f5f0" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">WELLNESS BED (~2000 &times; 800 mm)</text>
-              <text x="364" y="238" text-anchor="middle" fill="#7de3d2" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="500">Shoulder &middot; Back &middot; Lumbar Reach Zone</text>
-
-              <!-- Bedside E-Stop & Tablet Control Callout -->
-              <rect x="240" y="294" width="286" height="34" rx="5" fill="rgba(11,25,21,0.94)" stroke="rgba(125,227,210,0.42)" stroke-width="1.2" />
-              <circle cx="258" cy="311" r="4.5" fill="#e2c482" />
-              <text x="272" y="315" fill="#f7f5f0" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.4">WIRELESS STOP &middot; SYSTEM E-STOP &middot; TABLET</text>
-
-              <text x="612" y="354" text-anchor="end" fill="#b7c9c2" font-family="Plus Jakarta Sans, sans-serif" font-size="11">SCALED SCHEMATIC &middot; TYPICAL 8&ndash;10 m&sup2;+ SUITE</text>
-            </svg>
-            <p class="footprint-caption">Indicative scaled layout. Final clearances and access path verified pre-delivery.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="page-section" id="site-engineering">
+      <section class="page-section">
         <div class="section-head">
-          <p class="eyebrow">Site Readiness</p>
-          <h2>7-point engineering checklist.</h2>
+          <p class="eyebrow">Before Deployment</p>
+          <h2>Pre-delivery site check.</h2>
+          <p class="section-lede">Verified on site or via guided video walkthrough.</p>
         </div>
-        <div class="table-wrap">
-          <table class="engineering-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Area</th>
-                <th>Specification &amp; Check</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>01</strong></td>
-                <td><strong>Footprint &amp; Room</strong></td>
-                <td>580 &times; 580 mm (0.34 m&sup2;) base; typical ~8&ndash;10 m&sup2;+ room; zero plumbing.</td>
-              </tr>
-              <tr>
-                <td><strong>02</strong></td>
-                <td><strong>Ceiling Clearance</strong></td>
-                <td>&ge; 2.3&ndash;2.4 m clear height for full arm movement and parking.</td>
-              </tr>
-              <tr>
-                <td><strong>03</strong></td>
-                <td><strong>Access &amp; Floor Load</strong></td>
-                <td>&ge; 800 mm doorway; ~140 kg (~4.1 kN/m&sup2; base load); lift/threshold verified pre-delivery.</td>
-              </tr>
-              <tr>
-                <td><strong>04</strong></td>
-                <td><strong>Wellness Bed</strong></td>
-                <td>Existing or supplied bed (~2000 &times; 800 mm), fixed session height, wipeable upholstery.</td>
-              </tr>
-              <tr>
-                <td><strong>05</strong></td>
-                <td><strong>Power</strong></td>
-                <td>240 W rated &middot; dedicated 220&ndash;230 V AC (50 Hz) circuit with local RCD/FI.</td>
-              </tr>
-              <tr>
-                <td><strong>06</strong></td>
-                <td><strong>Network</strong></td>
-                <td>Encrypted Wi-Fi or wired RJ45 Ethernet (no guest captive portal).</td>
-              </tr>
-              <tr>
-                <td><strong>07</strong></td>
-                <td><strong>Hygiene &amp; Turnaround</strong></td>
-                <td>VAH-compatible surface wipe + fresh cover &middot; 5&ndash;8 min dry / 10&ndash;15 min oil.</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="compact-accordion">
+          <details open>
+            <summary>Room Area, Ceiling Height &amp; Access Route</summary>
+            <ul>
+              <li>Full operating envelope covering D2 unit, table, guest entry and safety clearances.</li>
+              <li>Sufficient overhead clearance for the arm&rsquo;s operating range.</li>
+              <li>Doorways, corners, lifts and thresholds verified along the delivery path.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Power, Ventilation &amp; Connectivity</summary>
+            <ul>
+              <li>Dedicated 220&ndash;230 V AC socket position and circuit suitability.</li>
+              <li>Room temperature, humidity and ventilation suitable for continuous sessions.</li>
+              <li>Connectivity for diagnostics/updates plus optional Experience Suite IoT scope.</li>
+            </ul>
+          </details>
         </div>
       </section>
 
       <section class="page-section">
         <div class="section-head">
-          <p class="eyebrow">Commissioning</p>
+          <p class="eyebrow">Delivery &amp; Commissioning</p>
           <h2>Delivery to first session.</h2>
         </div>
-        <div class="card-grid">
-          <article><h3>Site Check</h3><p>Access, floor load, power and bed fit verified.</p></article>
-          <article><h3>Positioning</h3><p>Installed and calibrated beside your wellness bed.</p></article>
-          <article><h3>Sign-Off</h3><p>Safety interlocks tested with formal acceptance.</p></article>
-          <article><h3>Onboarding</h3><p>Hands-on bilingual training for your team.</p></article>
+      <div class="card-grid">
+        <article><h3>Delivery Planning</h3><p>Crate dimensions and access requirements shared in advance.</p></article>
+        <article><h3>Coordinated Setup</h3><p>Positioning, mechanical setup and calibration with local partners.</p></article>
+        <article><h3>Commissioning</h3><p>Functional verification, test run and acceptance sign-off.</p></article>
+        <article><h3>Team Onboarding</h3><p>Hands-on staff training and bilingual documentation.</p></article>
+      </div>
+      </section>
+
+      <section class="page-section">
+        <div class="section-head">
+          <p class="eyebrow">Hygiene</p>
+          <h2>Predictable room hygiene.</h2>
+          <p class="section-lede">Approved disinfectants and checklists confirmed per project.</p>
         </div>
+      <ul class="doc-list">
+        <li><strong>Between sessions</strong><span>Contact-point wipe-down and fresh disposable cover placement.</span></li>
+        <li><strong>Daily care</strong><span>Routine cleaning of arm surfaces, end effectors and table.</span></li>
+        <li><strong>Consumables &amp; logs</strong><span>Approved materials and structured hygiene checklist templates.</span></li>
+      </ul>
       </section>
 
       <section class="cta-band">
@@ -221,17 +125,29 @@
           </g>
         </svg>
         <div>
-          <h2>Review your room layout.</h2>
-          <p>Share a floor plan for a quick readiness check.</p>
+          <h2>Check your room readiness.</h2>
+          <p>Schedule a quick site-readiness call with our team.</p>
         </div>
         <div class="cta-action-col">
           <div class="cta-actions">
-            <a class="button primary" href="/en/contact/?intent=discuss#enquiry">Discuss your venue</a>
-            <a class="button secondary" href="/en/d2/support/">Service &amp; Support</a>
-          </div>
+          <a class="button primary" href="/en/contact/#discuss">Discuss your venue</a>
+          <a class="button secondary" href="/en/d2/support/">View Service &amp; Support</a>
+        </div>
+          <p class="cta-micro-note">15-minute walkthrough &middot; Live from Berlin &middot; DACH+ team &middot; No obligation</p>
         </div>
       </section>
     </main>
+    <section class="cookie-consent" id="data-protection" aria-label="Essential browser storage">
+      <div class="consent-shell">
+        <div class="consent-copy">
+          <h2>Essential browser storage</h2>
+          <p>This website uses only essential browser storage (language selection and saving this notice). We do not use analytics or third-party tracking cookies. Details are available in our <a href="/cookies.html">cookie information</a> and <a href="/privacy.html">privacy policy</a>.</p>
+        </div>
+        <div class="consent-actions">
+          <button type="button" class="button consent-confirm" data-consent-action="necessary">Understood</button>
+        </div>
+      </div>
+    </section>
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-matrix">
@@ -267,7 +183,6 @@
               <li><a href="/en/d2/">Cedeno D2</a></li>
               <li><a href="/en/d2/#how-it-works">How D2 Works</a></li>
               <li><a href="/en/solutions/#estimator">Business Case Estimator</a></li>
-              <li><a href="/en/resources/">Resources &amp; FAQs</a></li>
             </ul>
           </nav>
           <nav class="footer-col" aria-label="Solutions">
@@ -285,7 +200,7 @@
               <li><a href="/en/experience/">Live in Berlin &middot; THE Spa</a></li>
               <li><a href="/en/partner/">Partner with Cedeno</a></li>
               <li><a href="/en/why-us/">Company &amp; Support</a></li>
-              <li><a href="/en/contact/?intent=fibo#enquiry">FIBO Cologne &middot; April 8&ndash;11, 2027 &middot; Hall 1 &middot; Booth <span class="nowrap">1D50-05</span></a></li>
+              <li><a href="/en/contact/#fibo">FIBO Cologne &middot; Hall 1 &middot; 1D50-05</a></li>
             </ul>
           </nav>
         </div>
@@ -305,6 +220,6 @@
         </div>
       </div>
     </footer>
-    <script src="/script.js?v=20261214-w4" defer></script>
+    <script src="/script.js?v=20261210-c1" defer></script>
   </body>
 </html>

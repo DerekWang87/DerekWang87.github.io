@@ -2,45 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cedeno Technologies | Robotic Recovery Solutions for Professional Operators in Europe</title>
-    <meta name="description" content="Cedeno provides robotic recovery solutions for hotels and spas, fitness and recovery, beauty and longevity, and non-medical self-pay wellness environments across Europe." />
-    <meta name="robots" content="noindex,follow" />
+    <title>Cedeno Technologies</title>
     <link rel="canonical" href="https://cedeno-tech.de/en/" />
-    <meta property="og:site_name" content="Cedeno Technologies" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://cedeno-tech.de/" />
-    <meta property="og:title" content="Cedeno Technologies | Robotic Recovery Solutions for Professional Operators in Europe" />
-    <meta property="og:description" content="Cedeno provides robotic recovery solutions for hotels and spas, fitness and recovery, beauty and longevity, and non-medical self-pay wellness environments across Europe." />
-    <meta property="og:image" content="https://cedeno-tech.de/assets/og/og-home.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Cedeno Technologies | Robotic Recovery Solutions for Professional Operators in Europe" />
-    <meta name="twitter:description" content="Cedeno provides robotic recovery solutions for hotels and spas, fitness and recovery, beauty and longevity, and non-medical self-pay wellness environments across Europe." />
-    <meta name="twitter:image" content="https://cedeno-tech.de/assets/og/og-home.jpg" />
-    <link rel="icon" href="/favicon.ico" />
+    <meta http-equiv="refresh" content="0; url=/en/" />
+    <meta name="robots" content="noindex,follow" />
     <script>
       (function () {
-        var target = '/en/';
-        try {
-          var saved = localStorage.getItem('cedeno-lang');
-          if (saved === 'de') {
-            target = '/de/';
-          } else if (saved === 'en') {
-            target = '/en/';
-          } else if (typeof navigator !== 'undefined' && /^de/i.test(navigator.language || '')) {
-            target = '/de/';
-          }
-        } catch (e) {
-          if (typeof navigator !== 'undefined' && /^de/i.test(navigator.language || '')) {
-            target = '/de/';
-          }
-        }
-        window.location.replace(target + window.location.search + window.location.hash);
+        var saved = null;
+        try { saved = localStorage.getItem('cedeno-lang'); } catch (e) {}
+        var isDe = saved === 'de' || (!saved && navigator.language && navigator.language.toLowerCase().indexOf('de') === 0);
+        window.location.replace((isDe ? '/de/' : '/en/') + window.location.hash);
       })();
     </script>
-    <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
   </head>
-  <body><p>Redirecting to <a href="/en/">cedeno-tech.de/en/</a> (<a href="/de/">Deutsch</a>)&hellip;</p></body>
+  <body><p>Redirecting to <a href="/en/">cedeno-tech.de/en/</a>&hellip;</p></body>
 </html>
