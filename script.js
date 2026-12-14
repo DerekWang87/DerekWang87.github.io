@@ -995,8 +995,8 @@ applyLanguage(currentLang);
   const isDe = currentLang === "de" || document.documentElement.lang === "de";
 
   const expectedSrc = isDe
-    ? "/assets/cedeno-d2-showcase-de.mp4?v=20261214-vo2"
-    : "/assets/cedeno-d2-showcase.mp4?v=20261214-vo2";
+    ? "/assets/cedeno-d2-showcase-de.mp4?v=20261214-estrel"
+    : "/assets/cedeno-d2-showcase.mp4?v=20261214-estrel";
   if (source && source.getAttribute("src") !== expectedSrc) {
     source.setAttribute("src", expectedSrc);
     video.load();
