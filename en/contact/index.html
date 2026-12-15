@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://cedeno-tech.de/en/contact/" />
     <meta property="og:image" content="https://cedeno-tech.de/assets/hero-d2-session.jpg" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/styles.css?v=20261215-cards" />
+    <link rel="stylesheet" href="/styles.css?v=20261215-contact-opt1" />
   </head>
   <body>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -47,39 +47,29 @@
         <p class="page-lede">Book a 15-minute walkthrough, Berlin demo or partner call.</p>
       </section>
 
-      <div class="route-grid">
-        <section class="route-card" id="discuss">
-          <p class="eyebrow">01 &middot; Venue Operators</p>
-          <h2>Discuss Your Venue</h2>
-          <p>Hotels, spas, fitness clubs, beauty, and self-pay venues.</p>
-          <a class="button primary" href="#enquiry" onclick="window.location.hash='discuss'">Discuss Your Venue</a>
-        </section>
-        <section class="route-card" id="demo">
-          <span id="fibo" class="sr-anchor" aria-hidden="true"></span>
-          <p class="eyebrow">02 &middot; Staged Demo</p>
-          <h2>Book a Demo</h2>
-          <p>Video intro, Berlin walkthrough, or FIBO Hall 1 &middot; 1D50-05.</p>
-          <a class="button secondary" href="#enquiry" onclick="window.location.hash='demo'">Book a Demo</a>
-        </section>
-        <section class="route-card" id="partner">
-          <p class="eyebrow">03 &middot; EU Channels</p>
-          <h2>Partners</h2>
-          <p>Independent sales agents and regional EU distributors.</p>
-          <a class="button secondary" href="/en/partner/">Explore Partners</a>
-        </section>
-        <section class="route-card" id="support">
-          <p class="eyebrow">04 &middot; Live Operators</p>
-          <h2>Customer Support</h2>
-          <p>Direct Berlin technical desk for active Cedeno operators.</p>
-          <a class="button secondary" href="#enquiry" onclick="window.location.hash='support'">Contact Support</a>
-        </section>
-      </div>
-
       <section class="page-section" id="enquiry">
         <div class="section-head">
           <p class="eyebrow">Enquiry Form</p>
           <h2>Share a few details.</h2>
           <p class="section-lede">Short 15-minute scope walkthrough to align room fit and demo format.</p>
+        </div>
+        <div class="intent-switcher" role="tablist" aria-label="Contact Intent">
+          <button type="button" role="tab" aria-selected="false" aria-controls="intent-discuss" id="tab-discuss" class="intent-tab" data-intent="discuss">
+            <span class="intent-tab-num">01 &middot; Venue Operators</span>
+            <span class="intent-tab-title">Discuss Your Venue</span>
+          </button>
+          <button type="button" role="tab" aria-selected="true" aria-controls="intent-demo" id="tab-demo" class="intent-tab" data-intent="demo">
+            <span class="intent-tab-num">02 &middot; Staged Demo</span>
+            <span class="intent-tab-title">Book a Demo</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="intent-partner" id="tab-partner" class="intent-tab" data-intent="partner">
+            <span class="intent-tab-num">03 &middot; EU Channels</span>
+            <span class="intent-tab-title">Partners</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="intent-support" id="tab-support" class="intent-tab" data-intent="support">
+            <span class="intent-tab-num">04 &middot; Live Operators</span>
+            <span class="intent-tab-title">Customer Support</span>
+          </button>
         </div>
         <div class="contact-bespoke-grid">
           <aside class="contact-bespoke-aside" aria-label="Berlin reference and FIBO meeting coordinates">
@@ -97,12 +87,45 @@
               </ul>
             </div>
           </aside>
-          <form class="quote-form lead-form" id="lead-form" data-form-kind="contact" data-submit-label="Submit Enquiry" novalidate>
+          
+        
+        
+        <form class="quote-form lead-form" id="lead-form" data-form-kind="contact" data-submit-label="Submit Enquiry" novalidate>
+
+          <div class="intent-form-headers" style="grid-column: 1 / -1;">
+              <div id="intent-discuss" class="intent-form-header" role="tabpanel" aria-labelledby="tab-discuss" hidden>
+                <p class="intent-desc">Hotels, spas, fitness clubs, beauty, and self-pay venues. Please tell us about your venue type, city, and room or project plans.</p>
+              </div>
+              <div id="intent-demo" class="intent-form-header active" role="tabpanel" aria-labelledby="tab-demo">
+                <p class="intent-desc">Select your preferred demo format:</p>
+                <div class="demo-radios">
+                  <label class="demo-radio-label">
+                    <input type="radio" name="demo_type" value="Product Introduction" checked>
+                    <span>15-min Video Intro</span>
+                  </label>
+                  <label class="demo-radio-label">
+                    <input type="radio" name="demo_type" value="Berlin Demo">
+                    <span>Berlin &middot; Estrel Tower</span>
+                  </label>
+                  <label class="demo-radio-label">
+                    <input type="radio" name="demo_type" value="FIBO Meeting">
+                    <span>FIBO Hall 1 &middot; 1D50-05</span>
+                  </label>
+                </div>
+              </div>
+              <div id="intent-partner" class="intent-form-header" role="tabpanel" aria-labelledby="tab-partner" hidden>
+                <p class="partner-notice">Independent sales agents and regional EU distributors. <a href="/en/partner/">Read partner program details &rarr;</a>. Please tell us about your region and distribution experience.</p>
+              </div>
+              <div id="intent-support" class="intent-form-header" role="tabpanel" aria-labelledby="tab-support" hidden>
+                <p class="support-notice">Direct technical desk for active operators. <a href="mailto:info@cedeno-tech.de?subject=Cedeno%20D2%20Support">Email directly</a> or <a href="/en/d2/support/">view support SLA &rarr;</a>. Please include venue name, device status and issue details.</p>
+              </div>
+          </div>
+        
           <label>Name *<input type="text" name="name" autocomplete="name" placeholder="Your full name" required /></label>
           <label>Business email *<input type="email" name="email" autocomplete="email" placeholder="name@company.de" required /></label>
           <label>Company or organisation *<input type="text" name="company" autocomplete="organization" placeholder="Company or venue name" required /></label>
           <label>Country and city *<input type="text" name="country_city" placeholder="e.g. Berlin, Germany" required /></label>
-          <label>Organisation type *
+          <label class="field-org">Organisation type *
             <select name="type" required>
               <option value="">Select one</option>
               <option value="Hotels &amp; Spa">Hotels &amp; Spa</option>
@@ -235,6 +258,6 @@
       </div>
     </footer>
     <script src="/lead-capture.js?v=20261207-1" defer></script>
-    <script src="/script.js?v=20261215-cards" defer></script>
+    <script src="/script.js?v=20261215-contact-opt1" defer></script>
   </body>
 </html>

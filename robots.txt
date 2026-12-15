@@ -1,1 +1,4 @@
-Disallow: /
+User-agent: *
+Allow: /
+
+Sitemap: https://cedeno-tech.de/sitemap.xml

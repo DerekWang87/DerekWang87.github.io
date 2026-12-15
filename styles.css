@@ -10386,3 +10386,131 @@ html[lang="de"] .estimator-slider-label {
   flex-basis: 100%;
   margin-top: 2px;
 }
+
+/* Contact Intent Switcher (Option 1) */
+.intent-switcher {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.intent-tab {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--dur-micro) var(--ease-precision), border-color var(--dur-micro) var(--ease-precision), color var(--dur-micro) var(--ease-precision);
+  outline: none;
+}
+.intent-tab:hover, .intent-tab:focus-visible {
+  background: rgba(255,255,255,0.03);
+  border-color: rgba(247,245,240,0.2);
+}
+.intent-tab[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #0f221d;
+}
+.intent-tab-num {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+.intent-tab-title {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.intent-tab[aria-selected="true"] .intent-tab-num,
+.intent-tab[aria-selected="true"] .intent-tab-title {
+  color: #0f221d;
+}
+
+/* Form Dynamic Headers */
+.intent-form-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  display: none;
+}
+.intent-form-header.active {
+  display: block;
+}
+
+.demo-radios {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.demo-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: rgba(255,255,255,0.05);
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  transition: background var(--dur-micro) var(--ease-precision), border-color var(--dur-micro) var(--ease-precision);
+}
+.demo-radio-label:has(input:checked) {
+  background: rgba(125,227,210,0.15);
+  border-color: var(--aqua);
+}
+.demo-radio-label input {
+  margin: 0;
+  accent-color: var(--aqua);
+}
+.partner-notice, .support-notice {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.partner-notice a, .support-notice a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 500;
+}
+.partner-notice a:hover, .support-notice a:hover {
+  text-decoration: underline;
+}
+
+.intent-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* Hide old route grid */
+
+
+/* Hide org type based on class */
+.hide-org-type .field-org {
+  display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 979px) {
+  .intent-switcher {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .intent-switcher {
+    grid-template-columns: 1fr;
+  }
+}
+
+#enquiry { scroll-margin-top: 96px; }

@@ -1805,3 +1805,145 @@ leadForm?.addEventListener("submit", async (event) => {
     });
   });
 })();
+
+
+// Contact Intent Switcher Logic
+document.addEventListener('DOMContentLoaded', () => {
+  const tabs = document.querySelectorAll('.intent-tab');
+  const headers = document.querySelectorAll('.intent-form-header');
+  const productSelect = document.querySelector('select[name="product"]');
+  const typeSelect = document.querySelector('select[name="type"]');
+  const orgLabel = document.querySelector('.field-org');
+  const demoRadios = document.querySelectorAll('input[name="demo_type"]');
+
+  if (!tabs.length || !productSelect) return;
+
+  function switchIntent(intentId) {
+    tabs.forEach(tab => {
+      const isSelected = tab.getAttribute('data-intent') === intentId;
+      tab.setAttribute('aria-selected', isSelected);
+    });
+
+    headers.forEach(header => {
+      if (header.id === 'intent-' + intentId) {
+        header.classList.add('active');
+        header.hidden = false;
+      } else {
+        header.classList.remove('active');
+        header.hidden = true;
+      }
+    });
+
+    // Handle form adaptations based on intent
+    if (intentId === 'discuss') {
+      productSelect.value = 'Discuss a Venue Project';
+      // German fallback
+      if (!productSelect.value) productSelect.value = 'Standortprojekt besprechen';
+      
+      if (orgLabel) orgLabel.style.display = '';
+      if (typeSelect && typeSelect.value === 'Existing Customer') typeSelect.value = '';
+    } else if (intentId === 'demo') {
+      const selectedDemo = document.querySelector('input[name="demo_type"]:checked');
+      if (selectedDemo) {
+        productSelect.value = selectedDemo.value;
+      } else {
+        productSelect.value = 'Product Introduction'; // default
+        if (!productSelect.value) productSelect.value = 'Produkteinführung';
+      }
+      
+      if (orgLabel) orgLabel.style.display = '';
+      if (typeSelect && typeSelect.value === 'Existing Customer') typeSelect.value = '';
+    } else if (intentId === 'partner') {
+      productSelect.value = 'Partnership';
+      if (!productSelect.value) productSelect.value = 'Partnerschaft';
+      
+      if (orgLabel) orgLabel.style.display = '';
+      if (typeSelect && typeSelect.value === 'Existing Customer') typeSelect.value = '';
+    } else if (intentId === 'support') {
+      productSelect.value = 'Support';
+      if (!productSelect.value) productSelect.value = 'Support';
+      
+      if (orgLabel) orgLabel.style.display = 'none';
+      if (typeSelect) {
+        // Set type to 'Existing Customer' implicitly
+        Array.from(typeSelect.options).forEach(opt => {
+          if (opt.value === 'Existing Customer' || opt.value === 'Bestandskunde') {
+            typeSelect.value = opt.value;
+          }
+        });
+      }
+    }
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      switchIntent(tab.getAttribute('data-intent'));
+    });
+  });
+  
+  demoRadios.forEach(radio => {
+    radio.addEventListener('change', (e) => {
+      const activeTab = document.querySelector('.intent-tab[aria-selected="true"]');
+      if (activeTab && activeTab.getAttribute('data-intent') === 'demo') {
+        productSelect.value = e.target.value;
+      }
+    });
+  });
+
+  // Hash handling
+  function handleHash() {
+    const hash = window.location.hash;
+    if (!hash) return;
+    
+    let intentMap = {
+      '#discuss': 'discuss',
+      '#demo': 'demo',
+      '#fibo': 'demo',
+      '#partner': 'partner',
+      '#support': 'support',
+      '#enquiry': null
+    };
+
+    const targetIntent = intentMap[hash];
+    if (targetIntent) {
+      switchIntent(targetIntent);
+      if (hash === '#fibo') {
+        const fiboRadio = document.querySelector('input[name="demo_type"][value="FIBO Meeting"]');
+        if (fiboRadio) {
+          fiboRadio.checked = true;
+          productSelect.value = fiboRadio.value;
+        }
+      }
+    }
+    
+    // Scroll to #enquiry
+    const enquiryEl = document.getElementById('enquiry');
+    if (enquiryEl) {
+      // scroll-margin-top is handled in CSS, so just scrollIntoView
+      setTimeout(() => {
+        enquiryEl.scrollIntoView({ behavior: 'smooth' });
+      }, 100); // slight delay for layout
+    }
+  }
+
+  window.addEventListener('hashchange', handleHash);
+  
+  // Also handle links on the same page
+  document.querySelectorAll('a[href^="#"], a[href^="/en/contact/#"], a[href^="/de/contact/#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const url = new URL(link.href, window.location.href);
+      if (url.pathname === window.location.pathname && url.hash) {
+        // Let it naturally change hash, which triggers hashchange
+        // But if it's the exact same hash, hashchange might not fire
+        if (window.location.hash === url.hash) {
+           e.preventDefault();
+           handleHash();
+        }
+      }
+    });
+  });
+
+  // Initial load
+  handleHash();
+});
+
