@@ -812,7 +812,8 @@ h3 {
 .check-list li {
   position: relative;
   padding: 10px 0 10px 28px;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .check-list li::before {
@@ -841,7 +842,8 @@ h3 {
   grid-template-columns: 0.84fr 1fr;
   gap: 12px;
   padding: 12px 0;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .spec-card dt {
@@ -983,7 +985,8 @@ h3 {
   margin: auto 0 0;
   padding: 16px 0 0;
   list-style: none;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .solution-card li {
@@ -1118,7 +1121,8 @@ h3 {
 
 .table-row > div {
   padding: 18px;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .table-row > div + div {
@@ -1315,7 +1319,8 @@ details p {
 .site-footer {
   width: 100%;
   background: #050c0b;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   padding: 16px 0 14px;
   color: var(--muted);
 }
@@ -1420,7 +1425,8 @@ details p {
   align-items: center;
   gap: 8px 24px;
   padding-top: 12px;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .footer-meta {
@@ -2688,7 +2694,8 @@ textarea:focus-visible {
 .solution-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.7; margin: 0; }
 
 /* numbered steps */
-.step-list { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.step-list { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 0; border: 1px solid var(--line);
+  border-radius: var(--radius); }
 .step-list li { counter-increment: s; display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--line); }
 .step-list li::before { content: counter(s, decimal-leading-zero); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--gold); padding-top: 9px; }
 .step-list h3 { font-size: 1.3rem; margin: 0 0 6px; }
@@ -2696,7 +2703,8 @@ textarea:focus-visible {
 .step-list.compact li { padding: 20px 0; }
 
 /* document / commitment lists */
-.doc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.doc-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line);
+  border-radius: var(--radius); }
 .doc-list li { display: grid; grid-template-columns: minmax(170px, 0.9fr) minmax(0, 2fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .doc-list strong { font-weight: 500; }
 .doc-list span { color: var(--muted); font-size: 0.93rem; line-height: 1.7; }
@@ -2706,7 +2714,8 @@ textarea:focus-visible {
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); }
 .spec-table { width: 100%; border-collapse: collapse; min-width: 520px; }
 .spec-table caption { text-align: left; padding: 20px 24px 14px; font-size: 0.68rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); }
-.spec-table td { padding: 15px 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+.spec-table td { padding: 15px 24px; border: 1px solid var(--line);
+  border-radius: var(--radius); color: var(--muted); font-size: 0.95rem; }
 .spec-table td:last-child { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .note-block { color: var(--muted); font-size: 0.95rem; line-height: 1.8; max-width: 66ch; border-left: 1px solid var(--line-gold); padding-left: 20px; margin: 0; }
@@ -2718,7 +2727,8 @@ textarea:focus-visible {
 .wide-figure figcaption { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
 
 /* faq */
-.faq-list { border-top: 1px solid var(--line); }
+.faq-list { border: 1px solid var(--line);
+  border-radius: var(--radius); }
 .faq-list details { border-bottom: 1px solid var(--line); }
 .faq-list summary { cursor: pointer; list-style: none; padding: 22px 40px 22px 0; position: relative; font-size: 1.05rem; font-weight: 400; }
 .faq-list summary::-webkit-details-marker { display: none; }
@@ -2982,7 +2992,8 @@ textarea:focus-visible {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(28px, 3.5vw, 48px);
   padding: clamp(40px, 5vw, 64px) 0;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   border-bottom: 1px solid var(--line);
 }
 
@@ -3100,8 +3111,9 @@ textarea:focus-visible {
 }
 
 .airy-minimal-card {
-  padding: 28px 0 0;
-  border-top: 1px solid var(--line);
+  padding: 30px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -3390,7 +3402,8 @@ textarea:focus-visible {
   gap: 20px 28px;
   margin-top: 8px;
   padding-top: 16px;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .effector-step-item {
@@ -3521,7 +3534,8 @@ textarea:focus-visible {
   align-items: center;
   padding: 20px 0 0;
   border: 0;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: transparent;
   text-align: left;
   cursor: pointer;
@@ -3591,7 +3605,8 @@ textarea:focus-visible {
   gap: clamp(36px, 5.5vw, 84px);
   align-items: center;
   padding: clamp(28px, 4vw, 56px) 0;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   border-bottom: 1px solid var(--line);
   background:
     radial-gradient(circle at 26% 50%, rgba(143, 207, 196, 0.11), transparent 26rem);
@@ -3636,7 +3651,8 @@ textarea:focus-visible {
   margin: 0;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .spec-row {
@@ -3757,7 +3773,8 @@ textarea:focus-visible {
 .home-video-frame {
   position: relative;
   width: 100%;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   border-bottom: 1px solid var(--line);
   border-left: 0;
   border-right: 0;
@@ -3878,7 +3895,8 @@ textarea:focus-visible {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(20px, 3vw, 36px);
   padding: 32px 0;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   border-bottom: 1px solid var(--line);
 }
 
@@ -4439,7 +4457,8 @@ textarea:focus-visible {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   padding-top: 8px;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .os-step-card {
@@ -4505,7 +4524,8 @@ textarea:focus-visible {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px 24px;
   padding-top: 8px;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .os-layer-item {
@@ -7473,7 +7493,8 @@ body:has(.subpage) .quote-form textarea {
 .estimator-stage2 {
   margin-top: 8px;
   padding-top: 22px;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 @media (max-width: 900px) {
@@ -7493,7 +7514,8 @@ body:has(.subpage) .quote-form textarea {
 .compliance-footnote {
   margin: 0;
   padding-top: 18px;
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   font-size: 0.78rem;
   line-height: 1.55;
   color: var(--dim);
@@ -7501,7 +7523,8 @@ body:has(.subpage) .quote-form textarea {
 }
 
 .compact-accordion {
-  border-top: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   margin-top: 8px;
 }
 
