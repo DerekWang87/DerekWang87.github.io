@@ -23,7 +23,7 @@
         <a href="/en/experience/">Live in Berlin</a>
         <a href="/en/partner/">Partners</a>
         <a href="/en/why-us/">Company</a>
-        <a href="/en/contact/#demo" class="nav-cta">Book a Demo</a>
+        <a href="/en/contact/#demo" class="nav-cta" data-track="cta" data-track-id="nav_cta" data-track-pos="header">Book a Demo</a>
       </nav>
       <div class="language-switch" aria-label="Language switcher">
         <button type="button" class="lang-button active" data-lang="en" aria-pressed="true">EN</button>
@@ -36,7 +36,7 @@
         <header class="legal-doc-header">
           <p class="legal-kicker">Legal</p>
           <h1>Cookie Policy</h1>
-          <p class="legal-updated">Last updated: November 29, 2026</p>
+          <p class="legal-updated">Last updated: December 15, 2026</p>
           <p class="legal-lede">This Cookie Policy explains how Cedeno Technologies uses cookies and browser storage on <code>cedeno-tech.de</code>. We limit browser storage strictly to essential functional requirements — we do not use third-party advertising networks or cross-site marketing trackers.</p>
         </header>
 
@@ -58,6 +58,7 @@
           <ul>
             <li><strong>Essential Functionality:</strong> We use your browser’s <code>localStorage</code> to remember your language selection (English or German) and your privacy consent preference so you are not prompted on every page load.</li>
             <li><strong>Cookieless Media Delivery:</strong> All product demonstration videos on <code>cedeno-tech.de</code> are self-hosted directly on our domain and play without setting third-party video tracking cookies.</li>
+            <li><strong>Cookieless First-Party Measurement:</strong> We do not use analytics cookies or third-party tracking networks; we use cookieless, aggregated first-party measurement without storing tracking identifiers on your device.</li>
             <li><strong>No Advertising Networks:</strong> We do not drop retargeting pixels, social media tracking cookies, or third-party ad-network identifiers on your device.</li>
           </ul>
         </section>
@@ -88,6 +89,18 @@
                   <td>Stores your privacy and cookie preference selection so the banner stays dismissed.</td>
                   <td>Persistent until changed or cleared</td>
                 </tr>
+                <tr>
+                  <td><code>cedeno_attr_v1</code></td>
+                  <td>sessionStorage &middot; Functional / Session Attribution</td>
+                  <td>Holds non-personal campaign/referrer metadata for the current tab session only.</td>
+                  <td>Cleared when tab closes</td>
+                </tr>
+                <tr>
+                  <td><code>cedeno-analytics-optout</code></td>
+                  <td>localStorage &middot; Optional Opt-out Preference</td>
+                  <td>Only set if you manually activate opt-out (<code>?cedeno_optout=1</code>).</td>
+                  <td>Persistent until cleared</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -111,7 +124,7 @@
         <header class="legal-doc-header">
           <p class="legal-kicker">Rechtliches</p>
           <p class="legal-doc-title" role="heading" aria-level="1">Cookie-Richtlinie</p>
-          <p class="legal-updated">Zuletzt aktualisiert: 29. November 2026</p>
+          <p class="legal-updated">Zuletzt aktualisiert: 15. Dezember 2026</p>
           <p class="legal-lede">Diese Cookie-Richtlinie erläutert, wie Cedeno Technologies Cookies und lokalen Browser-Speicher auf <code>cedeno-tech.de</code> einsetzt. Wir beschränken die Speicherung strikt auf technisch notwendige Funktionen — wir verwenden keine Werbenetzwerke von Drittanbietern oder seitenübergreifendes Marketing-Tracking.</p>
         </header>
 
@@ -133,6 +146,7 @@
           <ul>
             <li><strong>Notwendige Grundfunktionen:</strong> Wir nutzen den <code>localStorage</code> Ihres Browsers, um Ihre gewählte Sprache (Englisch oder Deutsch) sowie Ihre Datenschutzauswahl zu speichern, damit das Banner nicht bei jedem Seitenaufruf erneut erscheint.</li>
             <li><strong>Videowiedergabe ohne Drittanbieter-Cookies:</strong> Alle Produktvideos auf <code>cedeno-tech.de</code> werden direkt über unsere eigene Domain bereitgestellt und setzen keine Tracking-Cookies externer Video-Plattformen.</li>
+            <li><strong>Cookiefreie First-Party-Messung:</strong> Wir setzen keine Analyse-Cookies oder Drittanbieter-Tracking-Netzwerke ein; wir verwenden eine cookiefreie, aggregierte First-Party-Reichweitenmessung ohne Speicherung von Tracking-IDs auf Ihrem Endgerät.</li>
             <li><strong>Keine Werbenetzwerke:</strong> Wir setzen keine Retargeting-Pixel, Social-Media-Tracker oder Werbe-IDs von Drittanbietern ein.</li>
           </ul>
         </section>
@@ -163,6 +177,18 @@
                   <td>Speichert Ihre Cookie- und Datenschutzauswahl auf dieser Website.</td>
                   <td>Dauerhaft bis zur Änderung/Löschung</td>
                 </tr>
+                <tr>
+                  <td><code>cedeno_attr_v1</code></td>
+                  <td>sessionStorage &middot; Funktional / Sitzungs-Attribution</td>
+                  <td>Hält nicht-personenbezogene Kampagnen-/Referrer-Metadaten nur für die aktuelle Tab-Sitzung vor.</td>
+                  <td>Wird beim Schließen des Tabs gelöscht</td>
+                </tr>
+                <tr>
+                  <td><code>cedeno-analytics-optout</code></td>
+                  <td>localStorage &middot; Optionale Opt-out-Einstellung</td>
+                  <td>Wird nur gesetzt, wenn Sie den Opt-out manuell aktivieren (<code>?cedeno_optout=1</code>).</td>
+                  <td>Dauerhaft bis zum Löschen</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -187,7 +213,7 @@
       <div class="consent-shell">
         <div class="consent-copy">
           <h2>Essential browser storage</h2>
-          <p>This website uses only essential browser storage (language selection and saving this notice). We do not use analytics or third-party tracking cookies. Details are available in our <a href="/cookies.html">cookie information</a> and <a href="/privacy.html">privacy policy</a>.</p>
+          <p>This website uses essential browser storage only; no analytics cookies or third-party trackers. Details are available in our <a href="/cookies.html">cookie information</a> and <a href="/privacy.html">privacy policy</a>.</p>
         </div>
         <div class="consent-actions">
           <button type="button" class="button consent-confirm" data-consent-action="necessary">Understood</button>
@@ -278,7 +304,8 @@
         </div>
       </div>
     </footer>
-    <script src="/script.js?v=20261215-contact-opt1" defer></script>
+    <script src="/analytics.js?v=20261215-1" defer></script>
+  <script src="/script.js?v=20261215-1" defer></script>
     <script src="/legal.js?v=20261214-copyopt" defer></script>
   </body>
 </html>

@@ -31,6 +31,14 @@
       website: clean(source.website),
       form_kind: clean(page.formKind || source.form_kind) || "contact",
       estimator: page.estimator || source.estimator || null,
+      attribution:
+        page.attribution ||
+        source.attribution ||
+        (typeof window !== "undefined" &&
+        window.CedenoAnalytics &&
+        typeof window.CedenoAnalytics.getAttributionSummary === "function"
+          ? window.CedenoAnalytics.getAttributionSummary()
+          : null),
       language: clean(page.language) === "de" ? "de" : "en",
       source: clean(page.source)
     };

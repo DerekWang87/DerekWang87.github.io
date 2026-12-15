@@ -277,7 +277,7 @@ const dictionary = {
     consent: {
       title: "Essential browser storage",
       text:
-        "This website uses only essential browser storage (language selection and saving this notice). We do not use analytics or third-party tracking cookies. Details are available in our cookie information and privacy policy.",
+        "This website uses essential browser storage only; no analytics cookies or third-party trackers. Details are available in our cookie information and privacy policy.",
       necessary: "Understood"
     }
   },
@@ -422,7 +422,7 @@ const dictionary = {
     consent: {
       title: "Technisch notwendige Speicherung",
       text:
-        "Diese Website nutzt ausschließlich technisch notwendige lokale Speicherung (Sprachauswahl und Speichern dieses Hinweises). Wir setzen keine Analyse- oder Tracking-Cookies ein. Details finden Sie in unseren Cookie-Hinweisen und der Datenschutzerklärung.",
+        "Diese Website nutzt ausschließlich technisch notwendige lokale Speicherung; keine Analyse-Cookies oder Drittanbieter-Tracker. Details finden Sie in unseren Cookie-Hinweisen und der Datenschutzerklärung.",
       necessary: "Verstanden"
     }
   }
@@ -801,12 +801,26 @@ applyLanguage(currentLang);
     }
   }
 
+  const EFFECTOR_KEYS = ["multiheat", "shockwave", "tuina", "vitacup"];
+
   nodes.forEach((node, idx) => {
-    node.addEventListener("click", () => selectHotspot(idx, true));
+    node.addEventListener("click", () => {
+      selectHotspot(idx, true);
+      window.CedenoAnalytics?.track("d2_hotspot_click", {
+        hotspot_idx: idx,
+        hotspot_key: EFFECTOR_KEYS[idx] || "unknown",
+      });
+    });
   });
 
   dots.forEach((dot, idx) => {
-    dot.addEventListener("click", () => selectHotspot(idx, true));
+    dot.addEventListener("click", () => {
+      selectHotspot(idx, true);
+      window.CedenoAnalytics?.track("d2_hotspot_click", {
+        hotspot_idx: idx,
+        hotspot_key: EFFECTOR_KEYS[idx] || "unknown",
+      });
+    });
   });
 
   prevBtn?.addEventListener("click", () => selectHotspot(current - 1, true));
@@ -887,10 +901,15 @@ applyLanguage(currentLang);
     }
   }
 
+  const CAROUSEL_KEYS = ["multiheat", "shockwave", "tuina", "vitacup"];
+
   tabs.forEach((tab, idx) => {
     tab.addEventListener("click", () => {
       showSlide(idx);
       startAutoPlay();
+      window.CedenoAnalytics?.track("d2_effector_select", {
+        effector_key: CAROUSEL_KEYS[idx] || "unknown",
+      });
     });
   });
 
@@ -899,6 +918,9 @@ applyLanguage(currentLang);
       const idx = Number(card.getAttribute("data-effector-jump") || 0);
       showSlide(idx);
       startAutoPlay();
+      window.CedenoAnalytics?.track("d2_effector_select", {
+        effector_key: CAROUSEL_KEYS[idx] || "unknown",
+      });
       carousel.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   });
@@ -1020,6 +1042,27 @@ applyLanguage(currentLang);
       video.play().catch(() => {});
     }
     syncState();
+    window.CedenoAnalytics?.track("video_sound_toggle", {
+      action: video.muted ? "mute" : "unmute",
+      video_id: "home_d2_showcase",
+      video_sec: Math.round(video.currentTime || 0),
+    });
+  });
+
+  const milestonesHit = new Set();
+  video.addEventListener("timeupdate", () => {
+    if (!video.duration || !isFinite(video.duration)) return;
+    const pct = (video.currentTime / video.duration) * 100;
+    [25, 50, 75, 100].forEach((m) => {
+      if (pct >= m && !milestonesHit.has(m)) {
+        milestonesHit.add(m);
+        window.CedenoAnalytics?.track("video_progress", {
+          video_id: "home_d2_showcase",
+          milestone: String(m),
+          is_muted: Boolean(video.muted),
+        });
+      }
+    });
   });
 
   video.addEventListener("volumechange", syncState);
@@ -1089,7 +1132,15 @@ leadForm?.addEventListener("submit", async (event) => {
     setFieldValidity(field);
     return !field.checkValidity();
   });
+  const invalidFields = Array.from(leadForm.querySelectorAll("input, select, textarea"))
+    .filter((field) => !field.checkValidity())
+    .map((field) => field.name || field.id)
+    .filter(Boolean);
   if (firstInvalid) {
+    window.CedenoAnalytics?.track("form_validation_error", {
+      form_kind: leadForm.dataset.formKind || "contact",
+      invalid_fields: invalidFields.join(","),
+    });
     firstInvalid.reportValidity();
     return;
   }
@@ -1101,6 +1152,14 @@ leadForm?.addEventListener("submit", async (event) => {
     language: currentLang,
     source: window.location.href
   });
+
+  window.CedenoAnalytics?.track("form_submit_attempt", {
+    form_kind: payload.form_kind || "contact",
+    org_type: data.type || "",
+    main_interest: data.product || "",
+    demo_type: data.demo_type || "",
+  });
+  const tStart = Date.now();
 
   if (button) {
     button.disabled = true;
@@ -1115,6 +1174,11 @@ leadForm?.addEventListener("submit", async (event) => {
 
   try {
     await window.CedenoLeadCapture.submitLead(payload);
+    window.CedenoAnalytics?.track("form_submit_result", {
+      form_kind: payload.form_kind || "contact",
+      result: "success",
+      latency_ms: Date.now() - tStart,
+    });
     if (formNote) {
       formNote.dataset.state = "success";
       formNote.textContent = copy.leadSaved(payload.name);
@@ -1127,6 +1191,19 @@ leadForm?.addEventListener("submit", async (event) => {
     leadForm.classList.add("submitted");
   } catch (error) {
     console.error("Lead submission failed", error);
+    const st = error && error.status;
+    const resType = st >= 500 ? "http_5xx" : st >= 400 ? "http_4xx" : "network_error";
+    window.CedenoAnalytics?.track("form_submit_result", {
+      form_kind: payload.form_kind || "contact",
+      result: resType,
+      latency_ms: Date.now() - tStart,
+    });
+    if (st === 400 && Array.isArray(error.fields) && error.fields.length) {
+      window.CedenoAnalytics?.track("form_validation_error", {
+        form_kind: payload.form_kind || "contact",
+        invalid_fields: error.fields.join(","),
+      });
+    }
     if (formNote) {
       formNote.dataset.state = "error";
       formNote.innerHTML = copy.leadErrorHtml;
@@ -1418,11 +1495,17 @@ leadForm?.addEventListener("submit", async (event) => {
   }
 
   toggleBtn.addEventListener("click", () => {
-    if (video.paused) {
+    const wasPaused = video.paused;
+    if (wasPaused) {
       video.play().catch(() => {});
     } else {
       video.pause();
     }
+    window.CedenoAnalytics?.track("video_progress", {
+      video_id: "home_hero_ambient",
+      milestone: wasPaused ? "ambient_play" : "ambient_pause",
+      is_muted: true,
+    });
   });
 
   video.addEventListener("play", syncUi);
@@ -1519,9 +1602,32 @@ leadForm?.addEventListener("submit", async (event) => {
       }
     }
 
+    let estTimer = null;
+    function getRevBucket(monthly) {
+      if (monthly < 5000) return "<5k";
+      if (monthly < 15000) return "5k-15k";
+      if (monthly < 30000) return "15k-30k";
+      return "30k+";
+    }
+    function scheduleEstTrack() {
+      window.clearTimeout(estTimer);
+      estTimer = window.setTimeout(() => {
+        const s = getSnapshot();
+        window.CedenoAnalytics?.markEstimatorTouched(s);
+        window.CedenoAnalytics?.track("estimator_adjust", {
+          vertical: venueEl?.value || "solutions",
+          price_eur: s.price,
+          sessions_day: s.sessions,
+          days_month: s.days,
+          units: s.units,
+          est_monthly_rev_bucket: getRevBucket(s.monthlyGross),
+        });
+      }, 800);
+    }
+
     [venueEl, priceEl, sessionsEl, daysEl, unitsEl, modelEl].forEach((el) => {
-      el?.addEventListener("input", () => render(true));
-      el?.addEventListener("change", () => render(true));
+      el?.addEventListener("input", () => { render(true); scheduleEstTrack(); });
+      el?.addEventListener("change", () => { render(true); scheduleEstTrack(); });
     });
 
     expandBtn?.addEventListener("click", () => {
@@ -1784,7 +1890,13 @@ leadForm?.addEventListener("submit", async (event) => {
       card.addEventListener("blur", () => {
         if (!locked) highlight(null);
       });
-      card.addEventListener("click", () => toggleLock(id));
+      card.addEventListener("click", () => {
+        toggleLock(id);
+        window.CedenoAnalytics?.track("room_footprint_interact", {
+          pin_id: id || "unknown",
+          action: locked === id ? "lock" : "click",
+        });
+      });
     });
 
     groups.forEach((group) => {
@@ -1795,7 +1907,13 @@ leadForm?.addEventListener("submit", async (event) => {
       group.addEventListener("mouseleave", () => {
         if (!locked) highlight(null);
       });
-      group.addEventListener("click", () => toggleLock(id));
+      group.addEventListener("click", () => {
+        toggleLock(id);
+        window.CedenoAnalytics?.track("room_footprint_interact", {
+          pin_id: id || "unknown",
+          action: locked === id ? "lock" : "click",
+        });
+      });
       group.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
