@@ -277,7 +277,7 @@ const dictionary = {
     consent: {
       title: "Essential browser storage",
       text:
-        "This website uses essential browser storage only; no analytics cookies or third-party trackers. Details are available in our cookie information and privacy policy.",
+        "This website uses strictly necessary browser storage only—no analytics cookies, no third-party trackers. Aggregated cookieless measurement can be disabled at any time in our cookie information and privacy policy.",
       necessary: "Understood"
     }
   },
@@ -422,7 +422,7 @@ const dictionary = {
     consent: {
       title: "Technisch notwendige Speicherung",
       text:
-        "Diese Website nutzt ausschließlich technisch notwendige lokale Speicherung; keine Analyse-Cookies oder Drittanbieter-Tracker. Details finden Sie in unseren Cookie-Hinweisen und der Datenschutzerklärung.",
+        "Diese Website nutzt ausschließlich technisch notwendige Browserspeicherung – keine Analyse-Cookies, keine Drittanbieter-Tracker. Die aggregierte cookiefreie Messung können Sie jederzeit in unseren Cookie-Hinweisen und der Datenschutzerklärung deaktivieren.",
       necessary: "Verstanden"
     }
   }

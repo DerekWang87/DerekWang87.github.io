@@ -58,18 +58,18 @@
           <p><strong>Website delivery.</strong> The site is hosted through GitHub Pages. Technical server logs may include IP address, request time, requested page, referrer, browser and device information. Processing is necessary to deliver and protect the website and is based on our legitimate interests under Article 6(1)(f) GDPR.</p>
           <p><strong>Commercial contact form.</strong> If you send an enquiry, the form processes your name, email address, venue/customer type, product interest, message, selected language and source page. The data is transmitted via Google Apps Script and stored in Google Sheets so Cedeno can respond to your enquiry and prepare a Cedeno D2 demo or proposal. The legal basis is Article 6(1)(b) GDPR for pre-contractual communication and Article 6(1)(f) GDPR for general B2B enquiries.</p>
           <p><strong>Back-contour mapping on Cedeno D2 (GDPR-Compliant Processing).</strong> Transient back-contour data is processed exclusively in local system RAM during the session and deleted immediately upon completion.</p>
-          <p><strong>Language &amp; cookie preferences.</strong> The site stores <code>cedeno-lang</code> and <code>cedeno-cookie-consent</code> in your browser's localStorage to remember your language and privacy choice. Essential storage supports the requested website function. Optional analytics would require explicit consent under Article 6(1)(a) GDPR.</p>
+          <p><strong>Language &amp; Privacy Preferences.</strong> The site stores <code>cedeno-lang</code> and <code>cedeno-cookie-consent</code> in your browser's <code>localStorage</code> solely to remember your selected language and notice preference (strictly necessary under &sect; 25(2) No. 2 TDDDG; Art. 6(1)(f) GDPR). Optional analytics cookies or other non-essential device storage would only be set with your prior explicit consent under &sect; 25(1) TDDDG and Art. 6(1)(a) GDPR. Our cookieless, aggregated first-party reach measurement without non-essential device storage is described in Section 2a below.</p>
         </section>
 
         <section class="legal-section">
-          <h2>2a. Anonymous Website Reach &amp; Conversion Measurement</h2>
-          <p>
-            We use a self-hosted, cookieless first-party measurement system on our own domain to understand aggregated B2B reach, page performance, and product interest. No analytics cookies are set, no third-party advertising or analytics networks are loaded, and no raw IP addresses are stored. Instead, a daily rotating anonymous hash is computed in EU-region edge infrastructure solely to distinguish aggregated sessions.
-          </p>
-          <p>
-            <strong>Legal basis &amp; attribution:</strong> Processing is based on our legitimate interest in technical optimization and non-personal B2B reach analysis (Art. 6(1)(f) GDPR). During a single browser tab session, non-personal campaign or referrer metadata may be held temporarily in <code>sessionStorage</code> (cleared automatically when the tab closes) and attached only if you voluntarily submit an inquiry form. You can opt out of this measurement at any time by appending <code>?cedeno_optout=1</code> to any page URL.
-          </p>
+          <h2>2a. Cookieless First-Party Reach &amp; Conversion Measurement</h2>
+          <p>We operate a self-hosted, cookieless first-party measurement system on our own domain to evaluate aggregated B2B reach, page performance, and product interest. No analytics cookies are set, no third-party advertising or analytics networks are loaded, and no tracking identifiers or attribution profiles are stored on your device. Raw IP addresses are never stored or logged; instead, technical request data is processed transiently in memory within EU-region edge infrastructure using a daily rotating random salt to generate a truncated one-way hash solely to distinguish aggregated sessions without identifying individuals or linking to inquiry form data.</p>
+          <p><strong>Legal basis &amp; inquiry attribution:</strong> Processing is based on our legitimate interest in technical optimization and non-personal B2B reach analysis (Art. 6(1)(f) GDPR). Only when you voluntarily submit a B2B inquiry form may non-personal campaign or referrer parameters present on the current page (such as URL UTM parameters) be transmitted together with your inquiry without writing attribution storage to your device.</p>
+          <p><strong>Right to object (Art. 21 GDPR):</strong> You may object to this measurement at any time with future effect by clicking the toggle button below or by appending <code>?cedeno_optout=1</code> to any page URL. Activating the opt-out stores only the technical preference key <code>cedeno-analytics-optout=1</code> in your browser's <code>localStorage</code> at your explicit request (&sect; 25(2) No. 2 TDDDG).</p>
+          <div class="legal-preference-actions"><button type="button" class="button secondary" data-analytics-optout-toggle data-optout-lang="en">Disable anonymous measurement</button><p class="legal-optout-status" data-analytics-optout-status data-optout-lang="en" aria-live="polite" style="margin-top:8px;font-size:0.9rem;opacity:0.85;"></p></div>
+        </section>
 
+        <section class="legal-section">
           <h2>3. Recipients &amp; Service Providers</h2>
           <p>Data may be processed by GitHub for website hosting and security, and by Google for the contact-form endpoint and Google Sheets storage. When you open external links to LinkedIn, Instagram, or YouTube, the selected platform processes data under its own privacy policy.</p>
         </section>
@@ -121,18 +121,18 @@
           <p><strong>Bereitstellung der Website.</strong> Die Website wird über GitHub Pages gehostet. Technische Server-Logs können IP-Adresse, Zeitpunkt, aufgerufene Seite, Referrer sowie Browser- und Geräteinformationen enthalten. Die Verarbeitung dient der sicheren Bereitstellung der Website gemäß Art. 6 Abs. 1 lit. f DSGVO.</p>
           <p><strong>Kontaktformular für Geschäftskunden.</strong> Bei einer Anfrage verarbeitet das Formular Name, E-Mail-Adresse, Standort-/Kundentyp, Produktinteresse, Nachricht, gewählte Sprache und Quellseite. Die Daten werden über Google Apps Script übertragen und in Google Sheets gespeichert, um Ihre Anfrage zu beantworten und eine Cedeno D2-Demo oder ein Angebot vorzubereiten (Art. 6 Abs. 1 lit. b und lit. f DSGVO).</p>
           <p><strong>Konturerfassung am Cedeno D2 (DSGVO-konforme Verarbeitung).</strong> Flüchtige Rückenkonturdaten werden während der Session ausschließlich im lokalen Arbeitsspeicher (RAM) verarbeitet und nach Abschluss sofort gelöscht — ohne dauerhafte Speicherung oder externen Upload.</p>
-          <p><strong>Sprach- &amp; Cookie-Einstellungen.</strong> Die Website speichert <code>cedeno-lang</code> und <code>cedeno-cookie-consent</code> im localStorage Ihres Browsers, um Ihre Sprach- und Datenschutzauswahl zu merken. Optionale Analyse-Cookies werden nur mit ausdrücklicher Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO gesetzt.</p>
+          <p><strong>Sprach- &amp; Datenschutzeinstellungen.</strong> Die Website speichert <code>cedeno-lang</code> und <code>cedeno-cookie-consent</code> im <code>localStorage</code> Ihres Browsers ausschließlich, um Ihre gewählte Sprache und Ihren Hinweisstatus zu speichern (technisch unbedingt erforderlich gemäß &sect; 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. f DSGVO). Optionale Analyse-Cookies oder sonstige nicht technisch erforderliche Speicherungen auf Ihrem Endgerät werden ausschließlich mit Ihrer vorherigen ausdrücklichen Einwilligung gemäß &sect; 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO eingesetzt. Unsere cookiefreie, aggregierte First-Party-Reichweitenmessung ohne nicht-erforderliche Endgerätespeicherung erläutern wir in Abschnitt 2a.</p>
         </section>
 
         <section class="legal-section">
-          <h2>2a. Anonyme Reichweiten- und Konversionsmessung</h2>
-          <p>
-            Wir nutzen ein selbst gehostetes, cookiefreies First-Party-Messsystem auf unserer eigenen Domain, um aggregierte B2B-Reichweiten, Seitenleistung und Produktinteresse auszuwerten. Es werden keine Analyse-Cookies gesetzt, keine Drittanbieter-Werbe- oder Analysenetzwerke geladen und keine Roh-IP-Adressen gespeichert. Stattdessen wird in EU-Edge-Infrastruktur täglich ein rotierender anonymer Hash berechnet, um aggregierte Sitzungen ohne Personenbezug zu unterscheiden.
-          </p>
-          <p>
-            <strong>Rechtsgrundlage &amp; Attribution:</strong> Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an der technischen Optimierung und nicht-personenbezogenen B2B-Reichweitenanalyse (Art. 6 Abs. 1 lit. f DSGVO). Während einer einzelnen Browser-Tab-Sitzung können nicht-personenbezogene Kampagnen- oder Referrer-Metadaten temporär im <code>sessionStorage</code> vorgehalten werden (automatische Löschung beim Schließen des Tabs) und werden nur dann übermittelt, wenn Sie freiwillig ein Anfrageformular absenden. Sie können dieser Messung jederzeit widersprechen, indem Sie <code>?cedeno_optout=1</code> an eine beliebige Seiten-URL anhängen.
-          </p>
+          <h2>2a. Cookiefreie First-Party-Reichweiten- und Konversionsmessung</h2>
+          <p>Wir betreiben ein selbst gehostetes, cookiefreies First-Party-Messsystem auf unserer eigenen Domain, um aggregierte B2B-Reichweiten, Seitenleistung und Produktinteresse auszuwerten. Es werden keine Analyse-Cookies gesetzt, keine Drittanbieter-Werbe- oder Analysenetzwerke geladen und keine Tracking-IDs oder Attributionsprofile auf Ihrem Endgerät gespeichert. Roh-IP-Adressen werden weder gespeichert noch protokolliert; stattdessen werden technische Anfragedaten ausschließlich flüchtig im Arbeitsspeicher einer EU-Edge-Infrastruktur mittels eines täglich rotierenden Zufallswerts (Salt) zu einem gekürzten Einweg-Hash verarbeitet, um aggregierte Sitzungen ohne Personenidentifizierung und ohne Verknüpfung mit Formulardaten zu unterscheiden.</p>
+          <p><strong>Rechtsgrundlage &amp; Anfrage-Attribution:</strong> Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an der technischen Optimierung und nicht-personenbezogenen B2B-Reichweitenanalyse (Art. 6 Abs. 1 lit. f DSGVO). Ausschließlich wenn Sie freiwillig ein B2B-Anfrageformular absenden, können nicht-personenbezogene Kampagnen- oder Referrer-Parameter der aktuell aufgerufenen Seite (z. B. URL-UTM-Parameter) ohne Endgerätespeicherung zusammen mit Ihrer Anfrage übermittelt werden.</p>
+          <p><strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Sie können dieser Messung jederzeit mit Wirkung für die Zukunft widersprechen, indem Sie auf die nachfolgende Schaltfläche klicken oder <code>?cedeno_optout=1</code> an eine beliebige Seiten-URL anhängen. Bei Aktivierung des Opt-outs wird auf Ihren ausdrücklichen Wunsch ausschließlich der technische Präferenzschlüssel <code>cedeno-analytics-optout=1</code> im <code>localStorage</code> Ihres Browsers gespeichert (&sect; 25 Abs. 2 Nr. 2 TDDDG).</p>
+          <div class="legal-preference-actions"><button type="button" class="button secondary" data-analytics-optout-toggle data-optout-lang="de">Anonyme Messung deaktivieren</button><p class="legal-optout-status" data-analytics-optout-status data-optout-lang="de" aria-live="polite" style="margin-top:8px;font-size:0.9rem;opacity:0.85;"></p></div>
+        </section>
 
+        <section class="legal-section">
           <h2>3. Empfänger &amp; Dienstleister</h2>
           <p>Daten können von GitHub für Hosting und Sicherheit sowie von Google für den Kontaktformular-Endpunkt und Google Sheets verarbeitet werden. Beim Öffnen externer Links zu LinkedIn, Instagram oder YouTube gelten die Datenschutzbestimmungen der jeweiligen Plattform.</p>
         </section>
@@ -163,7 +163,7 @@
       <div class="consent-shell">
         <div class="consent-copy">
           <h2>Essential browser storage</h2>
-          <p>This website uses essential browser storage only; no analytics cookies or third-party trackers. Details are available in our <a href="/cookies.html">cookie information</a> and <a href="/privacy.html">privacy policy</a>.</p>
+          <p>This website uses strictly necessary browser storage only—no analytics cookies, no third-party trackers. Aggregated cookieless measurement can be disabled at any time in our <a href="/cookies.html">cookie information</a> and <a href="/privacy.html">privacy policy</a>.</p>
         </div>
         <div class="consent-actions">
           <button type="button" class="button consent-confirm" data-consent-action="necessary">Understood</button>
@@ -254,8 +254,8 @@
         </div>
       </div>
     </footer>
-    <script src="/analytics.js?v=20261215-1" defer></script>
-  <script src="/script.js?v=20261215-1" defer></script>
+    <script src="/analytics.js?v=20261215-2" defer></script>
+  <script src="/script.js?v=20261215-2" defer></script>
     <script src="/legal.js?v=20261214-copyopt" defer></script>
   </body>
 </html>

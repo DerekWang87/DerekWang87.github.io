@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  var ATTR_KEY = "cedeno_attr_v1";
   var OPTOUT_KEY = "cedeno-analytics-optout";
   var ALLOWED = {
     page_view: 1,
@@ -143,16 +142,6 @@
   }
 
   function initAttribution() {
-    var existing = null;
-    try {
-      var raw = sessionStorage.getItem(ATTR_KEY);
-      if (raw) existing = JSON.parse(raw);
-    } catch (e) {}
-
-    if (existing && typeof existing === "object") {
-      return existing;
-    }
-
     var refHost = "";
     try {
       if (document.referrer) {
@@ -170,7 +159,7 @@
     var aiEngine = detectAiEngine(refHost);
     var channelGroup = classifyChannel(refHost, aiEngine, utmMedium);
 
-    var attr = {
+    return {
       entry_path: cleanStr(window.location.pathname || "/", 160),
       entry_lang: getLang(),
       referrer_domain: cleanStr(refHost, 120),
@@ -183,20 +172,9 @@
       touched_estimator: false,
       demo_type: "",
     };
-
-    try {
-      sessionStorage.setItem(ATTR_KEY, JSON.stringify(attr));
-    } catch (e) {}
-    return attr;
   }
 
   var attr = initAttribution();
-
-  function saveAttr() {
-    try {
-      sessionStorage.setItem(ATTR_KEY, JSON.stringify(attr));
-    } catch (e) {}
-  }
 
   var hudListEl = null;
   var hudCountEl = null;
@@ -329,7 +307,6 @@
   function markEstimatorTouched() {
     if (!attr.touched_estimator) {
       attr.touched_estimator = true;
-      saveAttr();
     }
   }
 
@@ -337,8 +314,53 @@
     var c = cleanStr(val, 40);
     if (c) {
       attr.demo_type = c;
-      saveAttr();
     }
+  }
+
+  function getOptOutState() {
+    return isOptedOut;
+  }
+
+  function refreshOptOutControls() {
+    var btns = document.querySelectorAll("[data-analytics-optout-toggle]");
+    for (var i = 0; i < btns.length; i++) {
+      var btn = btns[i];
+      var bLang = (btn.getAttribute("data-optout-lang") || getLang() || "en").toLowerCase().indexOf("de") === 0 ? "de" : "en";
+      btn.setAttribute("aria-pressed", isOptedOut ? "true" : "false");
+      if (bLang === "de") {
+        btn.textContent = isOptedOut ? "Anonyme Messung aktivieren" : "Anonyme Messung deaktivieren";
+      } else {
+        btn.textContent = isOptedOut ? "Enable anonymous measurement" : "Disable anonymous measurement";
+      }
+    }
+    var statuses = document.querySelectorAll("[data-analytics-optout-status]");
+    for (var j = 0; j < statuses.length; j++) {
+      var st = statuses[j];
+      var sLang = (st.getAttribute("data-optout-lang") || getLang() || "en").toLowerCase().indexOf("de") === 0 ? "de" : "en";
+      if (sLang === "de") {
+        st.textContent = isOptedOut
+          ? "Status: Opt-out aktiv (Messung in diesem Browser deaktiviert)."
+          : "Status: Die anonyme, cookiefreie Messung ist derzeit aktiv.";
+      } else {
+        st.textContent = isOptedOut
+          ? "Status: Opt-out active (measurement disabled in this browser)."
+          : "Status: Anonymous cookieless measurement is currently active.";
+      }
+    }
+  }
+
+  function setOptOut(flag) {
+    var next = Boolean(flag);
+    isOptedOut = next;
+    try {
+      if (next) {
+        localStorage.setItem(OPTOUT_KEY, "1");
+      } else {
+        localStorage.removeItem(OPTOUT_KEY);
+      }
+    } catch (e) {}
+    refreshOptOutControls();
+    return isOptedOut;
   }
 
   window.CedenoAnalytics = {
@@ -346,6 +368,8 @@
     getAttributionSummary: getAttributionSummary,
     markEstimatorTouched: markEstimatorTouched,
     setDemoType: setDemoType,
+    isOptedOut: getOptOutState,
+    setOptOut: setOptOut,
     mode: mode,
   };
 
@@ -413,6 +437,7 @@
   // --- DOM Ready & Delegated Listeners ---
   function onReady() {
     if (showDebugHud) mountDebugHud();
+    refreshOptOutControls();
     track("page_view", {
       is_entry: (window.CedenoAnalytics && window.__cedenoAnalyticsEvents.length === 0) || false,
       hash_intent: cleanStr((window.location.hash || "").replace(/^#/, ""), 60),
@@ -425,9 +450,57 @@
     onReady();
   }
 
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+
+  function propagateUtmsToLink(anchor) {
+    if (!anchor || !anchor.getAttribute) return;
+    var rawHref = anchor.getAttribute("href");
+    if (!rawHref) return;
+    var lower = rawHref.trim().toLowerCase();
+    if (lower.indexOf("mailto:") === 0 || lower.indexOf("tel:") === 0 || lower.indexOf("javascript:") === 0 || rawHref.charAt(0) === "#") {
+      return;
+    }
+    var hasUtm = false;
+    for (var i = 0; i < UTM_KEYS.length; i++) {
+      if (params.get(UTM_KEYS[i])) {
+        hasUtm = true;
+        break;
+      }
+    }
+    if (!hasUtm) return;
+    try {
+      var targetUrl = new URL(anchor.href, window.location.href);
+      if (targetUrl.origin !== window.location.origin) return;
+      if (targetUrl.pathname === window.location.pathname && targetUrl.hash && rawHref.indexOf("#") === 0) return;
+      var changed = false;
+      for (var j = 0; j < UTM_KEYS.length; j++) {
+        var k = UTM_KEYS[j];
+        var v = params.get(k);
+        if (v && !targetUrl.searchParams.has(k)) {
+          targetUrl.searchParams.set(k, v);
+          changed = true;
+        }
+      }
+      if (changed) {
+        anchor.href = targetUrl.toString();
+      }
+    } catch (err) {}
+  }
+
   document.addEventListener("click", function (e) {
     var target = e.target && e.target.closest ? e.target : null;
     if (!target) return;
+
+    var optoutBtn = target.closest("[data-analytics-optout-toggle]");
+    if (optoutBtn) {
+      setOptOut(!getOptOutState());
+      return;
+    }
+
+    var navLink = target.closest("a[href]");
+    if (navLink) {
+      propagateUtmsToLink(navLink);
+    }
 
     // E03: lang_switch
     var langBtn = target.closest(".language-switch .lang-button[data-lang]");

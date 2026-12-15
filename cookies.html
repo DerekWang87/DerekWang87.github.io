@@ -58,7 +58,7 @@
           <ul>
             <li><strong>Essential Functionality:</strong> We use your browser’s <code>localStorage</code> to remember your language selection (English or German) and your privacy consent preference so you are not prompted on every page load.</li>
             <li><strong>Cookieless Media Delivery:</strong> All product demonstration videos on <code>cedeno-tech.de</code> are self-hosted directly on our domain and play without setting third-party video tracking cookies.</li>
-            <li><strong>Cookieless First-Party Measurement:</strong> We do not use analytics cookies or third-party tracking networks; we use cookieless, aggregated first-party measurement without storing tracking identifiers on your device.</li>
+            <li><strong>Cookieless First-Party Measurement:</strong> We do not use analytics cookies, third-party tracking networks, or device-side attribution storage. We use cookieless, aggregated first-party measurement in EU-region edge infrastructure without storing tracking identifiers on your device. You can disable this measurement at any time using the opt-out control below or in our <a href="/privacy.html">Privacy Policy</a> (Section 2a).</li>
             <li><strong>No Advertising Networks:</strong> We do not drop retargeting pixels, social media tracking cookies, or third-party ad-network identifiers on your device.</li>
           </ul>
         </section>
@@ -90,16 +90,10 @@
                   <td>Persistent until changed or cleared</td>
                 </tr>
                 <tr>
-                  <td><code>cedeno_attr_v1</code></td>
-                  <td>sessionStorage &middot; Functional / Session Attribution</td>
-                  <td>Holds non-personal campaign/referrer metadata for the current tab session only.</td>
-                  <td>Cleared when tab closes</td>
-                </tr>
-                <tr>
                   <td><code>cedeno-analytics-optout</code></td>
-                  <td>localStorage &middot; Optional Opt-out Preference</td>
-                  <td>Only set if you manually activate opt-out (<code>?cedeno_optout=1</code>).</td>
-                  <td>Persistent until cleared</td>
+                  <td>localStorage &middot; Strictly necessary upon user request (§ 25(2) No. 2 TDDDG)</td>
+                  <td>Stored only if you actively disable anonymous measurement via the opt-out button or <code>?cedeno_optout=1</code>.</td>
+                  <td>Persistent until re-enabled or cleared</td>
                 </tr>
               </tbody>
             </table>
@@ -109,9 +103,11 @@
         <section class="legal-section">
           <h2>4. Managing Your Preferences</h2>
           <p>You can review or update your cookie consent choice on this website at any time, or clear stored preferences directly through your browser settings.</p>
-          <div class="legal-preference-actions">
+          <div class="legal-preference-actions" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
             <button type="button" class="button secondary" data-open-cookie-modal>Manage Cookie Preferences</button>
+            <button type="button" class="button secondary" data-analytics-optout-toggle data-optout-lang="en">Disable anonymous measurement</button>
           </div>
+          <p class="legal-optout-status" data-analytics-optout-status data-optout-lang="en" aria-live="polite" style="margin-top:8px;font-size:0.9rem;opacity:0.85;"></p>
         </section>
 
         <section class="legal-section">
@@ -146,7 +142,7 @@
           <ul>
             <li><strong>Notwendige Grundfunktionen:</strong> Wir nutzen den <code>localStorage</code> Ihres Browsers, um Ihre gewählte Sprache (Englisch oder Deutsch) sowie Ihre Datenschutzauswahl zu speichern, damit das Banner nicht bei jedem Seitenaufruf erneut erscheint.</li>
             <li><strong>Videowiedergabe ohne Drittanbieter-Cookies:</strong> Alle Produktvideos auf <code>cedeno-tech.de</code> werden direkt über unsere eigene Domain bereitgestellt und setzen keine Tracking-Cookies externer Video-Plattformen.</li>
-            <li><strong>Cookiefreie First-Party-Messung:</strong> Wir setzen keine Analyse-Cookies oder Drittanbieter-Tracking-Netzwerke ein; wir verwenden eine cookiefreie, aggregierte First-Party-Reichweitenmessung ohne Speicherung von Tracking-IDs auf Ihrem Endgerät.</li>
+            <li><strong>Cookiefreie First-Party-Messung:</strong> Wir setzen keine Analyse-Cookies, Drittanbieter-Tracking-Netzwerke oder geräteseitige Attributionsspeicherung ein. Wir verwenden eine cookiefreie, aggregierte First-Party-Reichweitenmessung in einer EU-Edge-Infrastruktur ohne Speicherung von Tracking-IDs auf Ihrem Endgerät. Sie können diese Messung jederzeit über die nachstehende Opt-out-Schaltfläche oder in unserer <a href="/privacy.html">Datenschutzerklärung</a> (Abschnitt 2a) deaktivieren.</li>
             <li><strong>Keine Werbenetzwerke:</strong> Wir setzen keine Retargeting-Pixel, Social-Media-Tracker oder Werbe-IDs von Drittanbietern ein.</li>
           </ul>
         </section>
@@ -178,16 +174,10 @@
                   <td>Dauerhaft bis zur Änderung/Löschung</td>
                 </tr>
                 <tr>
-                  <td><code>cedeno_attr_v1</code></td>
-                  <td>sessionStorage &middot; Funktional / Sitzungs-Attribution</td>
-                  <td>Hält nicht-personenbezogene Kampagnen-/Referrer-Metadaten nur für die aktuelle Tab-Sitzung vor.</td>
-                  <td>Wird beim Schließen des Tabs gelöscht</td>
-                </tr>
-                <tr>
                   <td><code>cedeno-analytics-optout</code></td>
-                  <td>localStorage &middot; Optionale Opt-out-Einstellung</td>
-                  <td>Wird nur gesetzt, wenn Sie den Opt-out manuell aktivieren (<code>?cedeno_optout=1</code>).</td>
-                  <td>Dauerhaft bis zum Löschen</td>
+                  <td>localStorage &middot; Technisch erforderlich auf Nutzerwunsch (§ 25 Abs. 2 Nr. 2 TDDDG)</td>
+                  <td>Wird nur gespeichert, wenn Sie die anonyme Messung aktiv über die Opt-out-Schaltfläche oder <code>?cedeno_optout=1</code> deaktivieren.</td>
+                  <td>Dauerhaft bis zur Reaktivierung oder Löschung</td>
                 </tr>
               </tbody>
             </table>
@@ -197,9 +187,11 @@
         <section class="legal-section">
           <h2>4. Verwaltung Ihrer Einstellungen</h2>
           <p>Sie können Ihre Cookie-Einstellungen auf dieser Website jederzeit überprüfen oder anpassen sowie gespeicherte Einträge direkt in Ihren Browser-Einstellungen löschen.</p>
-          <div class="legal-preference-actions">
+          <div class="legal-preference-actions" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
             <button type="button" class="button secondary" data-open-cookie-modal>Cookie-Einstellungen anpassen</button>
+            <button type="button" class="button secondary" data-analytics-optout-toggle data-optout-lang="de">Anonyme Messung deaktivieren</button>
           </div>
+          <p class="legal-optout-status" data-analytics-optout-status data-optout-lang="de" aria-live="polite" style="margin-top:8px;font-size:0.9rem;opacity:0.85;"></p>
         </section>
 
         <section class="legal-section">
@@ -213,7 +205,7 @@
       <div class="consent-shell">
         <div class="consent-copy">
           <h2>Essential browser storage</h2>
-          <p>This website uses essential browser storage only; no analytics cookies or third-party trackers. Details are available in our <a href="/cookies.html">cookie information</a> and <a href="/privacy.html">privacy policy</a>.</p>
+          <p>This website uses strictly necessary browser storage only—no analytics cookies, no third-party trackers. Aggregated cookieless measurement can be disabled at any time in our <a href="/cookies.html">cookie information</a> and <a href="/privacy.html">privacy policy</a>.</p>
         </div>
         <div class="consent-actions">
           <button type="button" class="button consent-confirm" data-consent-action="necessary">Understood</button>
@@ -304,8 +296,8 @@
         </div>
       </div>
     </footer>
-    <script src="/analytics.js?v=20261215-1" defer></script>
-  <script src="/script.js?v=20261215-1" defer></script>
+    <script src="/analytics.js?v=20261215-2" defer></script>
+  <script src="/script.js?v=20261215-2" defer></script>
     <script src="/legal.js?v=20261214-copyopt" defer></script>
   </body>
 </html>
