@@ -1779,7 +1779,7 @@ details p {
 
 .safety-figma-row {
   display: grid;
-  grid-template-columns: 128px 1px minmax(0, 1fr);
+  grid-template-columns: minmax(140px, 32%) 1px minmax(0, 1fr);
   align-items: center;
   gap: 20px;
   padding: 16px 20px;
@@ -1801,7 +1801,9 @@ details p {
   color: var(--gold);
   letter-spacing: -0.02em;
   line-height: 1;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .safety-figma-metric small {
