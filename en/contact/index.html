@@ -16,7 +16,7 @@
     <meta property="og:url" content="https://cedeno-tech.de/en/contact/" />
     <meta property="og:image" content="https://cedeno-tech.de/assets/hero-d2-session.jpg" />
     <link rel="icon" href="/favicon.ico" />
-    <link rel="stylesheet" href="/styles.css?v=20261215-contact-opt1" />
+    <link rel="stylesheet" href="/styles.css?v=20261215-demo-cards" />
   </head>
   <body>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -97,19 +97,31 @@
                 <p class="intent-desc">Hotels, spas, fitness clubs, beauty, and self-pay venues. Please tell us about your venue type, city, and room or project plans.</p>
               </div>
               <div id="intent-demo" class="intent-form-header active" role="tabpanel" aria-labelledby="tab-demo">
-                <p class="intent-desc">Select your preferred demo format:</p>
-                <div class="demo-radios">
-                  <label class="demo-radio-label">
-                    <input type="radio" name="demo_type" value="Product Introduction" checked>
-                    <span>15-min Video Intro</span>
+                <p class="demo-format-eyebrow">Preferred Demo Format</p>
+                <div class="demo-format-grid" role="radiogroup" aria-label="Preferred demo format">
+                  <label class="demo-format-card">
+                    <input class="sr-only" type="radio" name="demo_type" value="Product Introduction" />
+                    <span class="demo-format-top">
+                      <span class="demo-format-title">Video Intro</span>
+                      <span class="demo-format-dot" aria-hidden="true"></span>
+                    </span>
+                    <span class="demo-format-sub">15-min remote walkthrough</span>
                   </label>
-                  <label class="demo-radio-label">
-                    <input type="radio" name="demo_type" value="Berlin Demo">
-                    <span>Berlin &middot; Estrel Tower</span>
+                  <label class="demo-format-card">
+                    <input class="sr-only" type="radio" name="demo_type" value="Berlin Demo" checked />
+                    <span class="demo-format-top">
+                      <span class="demo-format-title">Berlin &middot; Estrel Tower</span>
+                      <span class="demo-format-dot" aria-hidden="true"></span>
+                    </span>
+                    <span class="demo-format-sub">In-person live demo</span>
                   </label>
-                  <label class="demo-radio-label">
-                    <input type="radio" name="demo_type" value="FIBO Meeting">
-                    <span>FIBO Hall 1 &middot; 1D50-05</span>
+                  <label class="demo-format-card">
+                    <input class="sr-only" type="radio" name="demo_type" value="FIBO Meeting" />
+                    <span class="demo-format-top">
+                      <span class="demo-format-title">FIBO Cologne</span>
+                      <span class="demo-format-dot" aria-hidden="true"></span>
+                    </span>
+                    <span class="demo-format-sub">Hall 1 &middot; Booth 1D50-05</span>
                   </label>
                 </div>
               </div>
