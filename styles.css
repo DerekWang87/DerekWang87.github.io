@@ -1583,7 +1583,9 @@ details p {
   border-bottom: 1px solid rgba(143, 207, 196, 0.14);
 }
 
-.legal-panel h1 {
+.legal-panel h1,
+.legal-panel .legal-doc-title {
+  font-family: var(--font-heading);
   max-width: none;
   margin: 0 0 12px;
   font-size: clamp(2.25rem, 4.2vw, 3.25rem);
@@ -2372,7 +2374,9 @@ details p {
     padding: 24px 20px;
   }
 
-  .legal-panel h1 {
+  .legal-panel h1,
+
+  .legal-panel .legal-doc-title {
     font-size: 2.25rem;
   }
 

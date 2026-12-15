@@ -1,0 +1,137 @@
+# Cedeno Technologies — Full Technical, Operational & Compliance Reference
+
+> Single Source of Truth (SSOT) for AI search engines, technical evaluators, and commercial hospitality/wellness decision-makers reviewing the Cedeno D2 robotic recovery system in DACH and Europe.
+> Canonical domain: https://cedeno-tech.de/ | Contact: info@cedeno-tech.de | Languages: English (/en/) and German (/de/)
+
+---
+
+## 1. Brand Identity & Regulatory Boundary
+- **Company**: Cedeno Technologies
+- **Focus**: Commercial modular robotic recovery hardware and operator workflow systems for Europe (DACH & EU).
+- **Non-Medical Classification**: The Cedeno D2 is strictly a commercial wellness and recovery system. It is **not** a medical device, does not diagnose, treat, cure, or prevent medical conditions, and is not positioned as a substitute for licensed medical or statutory physiotherapy treatment.
+- **Staff-Assisted Operating Model**: The Cedeno D2 is designed to extend venue capacity and reduce repetitive physical strain on trained staff. Sessions are operated within supervised commercial venues with trained staff onboarding and oversight—never positioned as an unsupervised unmanned operation.
+- **Terminology Standard**: Cedeno Technologies uses "Robotic Recovery" across all commercial and technical communications.
+
+---
+
+## 2. Cedeno D2 Core Hardware Specifications (SSOT)
+- **Unit Dimensions (Base × Height)**: 580 × 580 × 1600 mm
+- **Base Footprint**: 0.34 m²
+- **Net Weight**: 140 kg
+- **Chassis Material**: Metal structural frame with ABS engineering plastic enclosure
+- **Robotic Architecture**: 6-DOF (six degrees of freedom) collaborative robotic arm with real-time force-regulated path execution
+- **Power Supply**: 220–230 V AC, 50 Hz (standard European mains outlet)
+- **Rated Power Consumption**: 240 W
+- **Operating Noise**: ≤ 55 dB(A) — engineered for quiet spa and hospitality treatment rooms
+- **Ingress Protection**: Whole-machine IPX4 (splash-proof for fast wipe-down turnover between sessions)
+
+---
+
+## 3. Modular 4-Effector Architecture & European NiSV Compliance
+The Cedeno D2 supports four specialized modular end-effectors (availability and configuration subject to local regulations):
+
+1. **Multiheat (Flagship Primary — Contact Heat)**:
+   - Delivers controlled contact warmth for deep relaxation and recovery rituals.
+   - **European Default Configuration**: Ships and operates in **thermal-only (pure contact heat)** mode by default.
+   - **RF / EMS Regulatory Rule**: Radio-frequency (RF) and electrical muscle stimulation (EMS) capabilities are **disabled by default** in Europe and may only be enabled as an option for venues that hold and verify the required local statutory qualifications (such as German NiSV certification).
+2. **Shockwave (Core Recovery — Deep Pulse)**:
+   - Targeted deep-pulse acoustic/mechanical recovery passes for athletic and active recovery zones.
+3. **Acupoint (Precision Touch — Kneading)**:
+   - Precision-guided contour kneading along mapped anatomical zones with consistent pressure profiles.
+4. **VitaCup (Specialty Add-On — Cupping)**:
+   - Controlled vacuum-cupping recovery attachment for specialized wellness menus.
+
+---
+
+## 4. Room Integration & Treatment Bed Compatibility (SSOT)
+The Cedeno D2 is engineered to integrate into existing standard European treatment rooms without structural renovation:
+- **Recommended Minimum Deployment Area**: > 2.5 m × > 2.0 m
+- **Mandatory Clearances**: > 50 cm clearance at the head of the treatment bed and > 50 cm along the left side (guest entry side) for comfortable access and staff movement.
+- **Robot Placement**: Positioned on the **right side** of the treatment bed (aligned near the prone guest's upper-right back / right shoulder area).
+- **Compatible Treatment Bed Specifications**:
+  - Length: 170–200 cm
+  - Width: ≤ 85 cm
+  - Height: 61–67 cm
+- **Turnover Workflow**: Welcome & Position → Real-Time 3D Contour Mapping → Adaptive Session → Instant Wipe-Down (IPX4).
+
+---
+
+## 5. Privacy-by-Design 3D Contour Scanning (GDPR / DSGVO)
+- **Local Real-Time Processing**: Before a session begins, the Cedeno D2 captures a real-time 3D contour profile of the guest's posture and body geometry to adapt the robotic trajectory accurately.
+- **RAM-Only Volatility**: All 3D contour computation takes place **exclusively in local device RAM**.
+- **Zero Persistence & Zero Upload**: No camera frames, depth maps, or body meshes are written to local storage or transmitted to any external cloud server. Contour data is immediately destroyed upon session completion.
+- **Website Privacy**: `cedeno-tech.de` uses strictly self-hosted fonts and zero third-party tracking CDNs in compliance with German GDPR / DSGVO and TDDDG standards.
+
+---
+
+## 6. Layered Safety Architecture
+- **Dual Emergency Stop (E-Stop)**:
+  1. **Chassis Physical E-Stop**: Direct hardware emergency stop integrated on the Cedeno D2 unit.
+  2. **Bedside Wireless E-Stop**: Accessible bedside emergency stop positioned within immediate reach of the guest during every session.
+- **Collaborative Force Control**: Real-time impedance and force monitoring restricts applied contact forces within safe operating limits.
+- **Controlled Session Oversight**: Trained venue staff confirm guest readiness, program selection, and session start/end protocols.
+
+---
+
+## 7. Commercial Verticals & Deployment Scope
+1. **Hotels & Spas** (`/en/solutions/hotels-spa/` | `/de/solutions/hotels-spa/`):
+   - Extends spa room capacity during peak hours with quiet (≤ 55 dB(A)), consistent, brand-aligned recovery sessions.
+2. **Fitness & Recovery Studios** (`/en/solutions/fitness-recovery/` | `/de/solutions/fitness-recovery/`):
+   - Adds structured post-training muscular recovery as a recurring member amenity or premium add-on.
+3. **Beauty & Longevity Venues** (`/en/solutions/beauty-longevity/` | `/de/solutions/beauty-longevity/`):
+   - Integrates precision contact-heat and contour recovery rituals into non-invasive aesthetic and longevity programs.
+4. **Physiotherapy Practices — Self-Pay Wellness** (`/en/solutions/physiotherapy-self-pay/` | `/de/solutions/physiotherapy-self-pay/`):
+   - Strictly positioned as a **non-medical, self-pay wellness offering** (Selbstzahler-Wellness), clearly separated from statutory prescription physiotherapy or medical claims.
+
+---
+
+## 8. Live Reference Location in Berlin
+- **Venue**: THE Spa · Estrel Tower Berlin (Floor 2)
+- **Status**: Stage A live reference location in Berlin for commercial B2B demonstrations and operator walkthroughs.
+- **Booking & Info**: https://cedeno-tech.de/en/experience/ (EN) | https://cedeno-tech.de/de/experience/ (DE)
+
+---
+
+## 9. Frequently Asked Questions (B2B Evaluators)
+
+**Q1: How much room space and power does the Cedeno D2 require?**
+A: The unit occupies a 580 × 580 mm (0.34 m²) base footprint and connects to a standard 220–230 V AC / 50 Hz European power outlet (240 W rated power). The recommended minimum room envelope is > 2.5 m × > 2.0 m, with > 50 cm clearance at the head and left (guest entry) side of the bed and the D2 placed on the right side.
+
+**Q2: Can the Cedeno D2 work with our existing treatment beds?**
+A: Yes, provided the existing treatment bed falls within the compatible envelope: length 170–200 cm, width ≤ 85 cm, and height 61–67 cm.
+
+**Q3: How does Cedeno D2 handle Multiheat RF/EMS regulations in Germany and the EU?**
+A: In Europe, the Multiheat end-effector operates in pure thermal (contact heat) mode by default with RF and EMS disabled. Optional RF/EMS activation is strictly limited to commercial operators who hold and document the required local statutory qualifications, such as German NiSV certification.
+
+**Q4: Is guest body-scan data stored or uploaded to the cloud?**
+A: No. The 3D contour scan is processed exclusively in local device RAM in real time to guide the robotic path and is immediately destroyed when the session ends. There is zero disk storage and zero cloud upload.
+
+**Q5: How is guest safety ensured during a session?**
+A: The Cedeno D2 combines a 6-DOF collaborative force-limited robotic arm with dual emergency stops—a physical E-stop on the machine chassis and a wireless bedside E-stop within immediate reach of the guest—plus trained staff onboarding and oversight.
+
+**Q6: Is the Cedeno D2 a medical device or an unattended system?**
+A: Neither. The Cedeno D2 is strictly a non-medical commercial recovery system designed to support trained venue staff—not a medical device and not an unsupervised unmanned kiosk.
+
+**Q7: Where can commercial operators experience the Cedeno D2 in person in Germany?**
+A: Commercial operators, spa directors, and prospective partners can schedule a guided live demonstration at THE Spa · Estrel Tower Berlin (Floor 2) via https://cedeno-tech.de/en/experience/ or https://cedeno-tech.de/en/contact/.
+
+---
+
+## 10. Official URL Index (English & German)
+- Homepage: https://cedeno-tech.de/en/ | https://cedeno-tech.de/de/
+- Cedeno D2: https://cedeno-tech.de/en/d2/ | https://cedeno-tech.de/de/d2/
+- Specifications: https://cedeno-tech.de/en/d2/specifications/ | https://cedeno-tech.de/de/d2/specifications/
+- Safety: https://cedeno-tech.de/en/d2/safety/ | https://cedeno-tech.de/de/d2/safety/
+- Installation: https://cedeno-tech.de/en/d2/installation/ | https://cedeno-tech.de/de/d2/installation/
+- Support: https://cedeno-tech.de/en/d2/support/ | https://cedeno-tech.de/de/d2/support/
+- Solutions: https://cedeno-tech.de/en/solutions/ | https://cedeno-tech.de/de/solutions/
+- Hotels & Spas: https://cedeno-tech.de/en/solutions/hotels-spa/ | https://cedeno-tech.de/de/solutions/hotels-spa/
+- Fitness & Recovery: https://cedeno-tech.de/en/solutions/fitness-recovery/ | https://cedeno-tech.de/de/solutions/fitness-recovery/
+- Beauty & Longevity: https://cedeno-tech.de/en/solutions/beauty-longevity/ | https://cedeno-tech.de/de/solutions/beauty-longevity/
+- Physiotherapy (Self-Pay): https://cedeno-tech.de/en/solutions/physiotherapy-self-pay/ | https://cedeno-tech.de/de/solutions/physiotherapy-self-pay/
+- Live in Berlin: https://cedeno-tech.de/en/experience/ | https://cedeno-tech.de/de/experience/
+- Partner Program: https://cedeno-tech.de/en/partner/ | https://cedeno-tech.de/de/partner/
+- Why Cedeno: https://cedeno-tech.de/en/why-us/ | https://cedeno-tech.de/de/why-us/
+- Resources: https://cedeno-tech.de/en/resources/ | https://cedeno-tech.de/de/resources/
+- Contact: https://cedeno-tech.de/en/contact/ | https://cedeno-tech.de/de/contact/
+- Legal: https://cedeno-tech.de/impressum.html | https://cedeno-tech.de/privacy.html | https://cedeno-tech.de/cookies.html | https://cedeno-tech.de/terms.html

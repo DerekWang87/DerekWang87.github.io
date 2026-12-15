@@ -1,50 +1,41 @@
-# Cedeno Technologies — Cedeno D2
+# Cedeno Technologies
 
-Cedeno Technologies is the exclusive DACH distributor for the Cedeno D2 commercial robotic massage system, providing site planning, installation, team training, maintenance coordination, and 48-hour after-sales service from Germany.
+> Cedeno Technologies develops and deploys the Cedeno D2 modular robotic recovery system for professional commercial operators across DACH and Europe—serving hotels & spas, fitness & recovery studios, beauty & longevity venues, and non-medical self-pay physiotherapy wellness spaces.
 
-## Product Boundary
+## Core System: Cedeno D2
+- Footprint & Dimensions: 580 × 580 × 1600 mm (0.34 m² base footprint), net weight 140 kg
+- Power & Acoustics: 220–230 V AC, 50 Hz, 240 W rated power; operating noise ≤ 55 dB(A); IPX4 splash-proof
+- Architecture: 6-DOF collaborative robotic arm with 4 modular end-effectors (Multiheat, Shockwave, Acupoint, VitaCup)
+- Multiheat EU Compliance: Defaults to thermal-only contact heat mode in Europe; RF/EMS functions are disabled by default and available only for venues holding local statutory qualifications (e.g., German NiSV certification)
+- Privacy by Design: Real-time 3D contour scanning runs exclusively in local device RAM and is destroyed immediately after each session (zero disk storage, zero cloud upload)
+- Layered Safety: Hardware Emergency Stop on the machine chassis plus wireless bedside Emergency Stop, combined with continuous force-limited collaborative control
+- Room & Bed Envelope: Recommended minimum deployment area > 2.5 m × > 2.0 m (> 50 cm guest-entry clearance at head and left side; D2 positioned on the right side of the bed); compatible bed length 170–200 cm, width ≤ 85 cm, height 61–67 cm
 
-Cedeno D2 is the only robotic massage system presented for sale on this website.
+## Primary Product & Technical Pages
+- [Homepage (EN)](https://cedeno-tech.de/en/): Commercial robotic recovery overview for European operators
+- [Startseite (DE)](https://cedeno-tech.de/de/): Robotische Recovery-Lösungen für gewerbliche Betreiber in DACH & Europa
+- [Cedeno D2 Overview](https://cedeno-tech.de/en/d2/): Workflow, 4 modular end-effectors, and operational architecture
+- [Technical Specifications](https://cedeno-tech.de/en/d2/specifications/): Dimensions, power, acoustics, IPX4 protection, and room/bed envelope
+- [Safety Architecture](https://cedeno-tech.de/en/d2/safety/): Dual E-stop, force control, RAM-only 3D contour mapping, and non-medical positioning
+- [Installation & Room Integration](https://cedeno-tech.de/en/d2/installation/): Standard treatment room footprint, bed compatibility, and onboarding steps
+- [Support & Service](https://cedeno-tech.de/en/d2/support/): Operator training, maintenance, and European partner support
 
-## Approved Product Facts
+## Commercial Verticals
+- [Solutions Overview](https://cedeno-tech.de/en/solutions/): Non-medical commercial deployment models across Europe
+- [Hotels & Spas](https://cedeno-tech.de/en/solutions/hotels-spa/): Calm, repeatable recovery sessions integrated into luxury hospitality suites
+- [Fitness & Recovery](https://cedeno-tech.de/en/solutions/fitness-recovery/): Structured post-training recovery zones for gyms and athletic clubs
+- [Beauty & Longevity](https://cedeno-tech.de/en/solutions/beauty-longevity/): Precision thermal and recovery rituals for aesthetic and longevity studios
+- [Physiotherapy (Self-Pay Wellness)](https://cedeno-tech.de/en/solutions/physiotherapy-self-pay/): Strictly non-medical, self-pay wellness add-on services outside statutory prescription therapy
 
-- 3 interchangeable massage attachments
-- 400% increase in the guest-to-operator ratio
-- 2x redundant force monitoring (dual independent circuits) plus emergency stop, collision detection, soft limits, body-boundary protection, and visual safeguards
-- 24/7 operation possible
-- GDPR-compliant 3D vision sensing and data protection
-- 230 V single-phase power supply; 20–45 minute sessions (back, shoulders, legs, full body)
+## Live Reference Location
+- [Live in Berlin — THE Spa, Estrel Tower Berlin](https://cedeno-tech.de/en/experience/): Floor 2, Estrel Tower Berlin (Stage A live reference showcase; book a guided B2B demonstration)
 
-## Supported Commercial Scenarios
+## Partner, Company & Legal
+- [Partner Program](https://cedeno-tech.de/en/partner/): Regional distribution and commercial partnership inquiries
+- [Why Cedeno](https://cedeno-tech.de/en/why-us/): Engineering standards, operational consistency, and European market focus
+- [Resources](https://cedeno-tech.de/en/resources/): Technical dossiers, venue readiness guides, and operator briefs
+- [Contact](https://cedeno-tech.de/en/contact/): Direct commercial inquiries (info@cedeno-tech.de)
+- [Impressum](https://cedeno-tech.de/impressum.html) · [Privacy Policy](https://cedeno-tech.de/privacy.html) · [Cookie Policy](https://cedeno-tech.de/cookies.html) · [Terms of Use](https://cedeno-tech.de/terms.html)
 
-- Fitness & Recovery (`/en/solutions/fitness-recovery/`, `/de/solutions/fitness-recovery/`)
-- Hotels & Resorts (`/en/solutions/hotels-resorts/`, `/de/solutions/hotels-resorts/`)
-- Beauty Salon (`/en/solutions/spa-wellness/`, `/de/solutions/spa-wellness/`)
-- Corporate Wellness (`/en/solutions/corporate-wellness/`, `/de/solutions/corporate-wellness/`)
-
-## Service Scope (Germany & DACH)
-
-- On-site survey before contract (footprint, door width, power, delivery route)
-- Same-day reply for faults reported before 14:00 on working days; 48-hour on-site response
-- Spare parts stocked in Germany
-- Team instruction at commissioning and annual refresher in German
-
-## Claim Boundary
-
-Describe Cedeno D2 as a commercial wellness, relaxation, and recovery workflow system. Do not make medical treatment, diagnosis, cure, or clinical efficacy claims.
-
-## Contact And Primary Sources
-
-- Contact: info@cedeno-tech.de
-- English Home: https://cedeno-tech.de/en/
-- German Home: https://cedeno-tech.de/de/
-- Product Overview: https://cedeno-tech.de/en/d2/
-- Specifications: https://cedeno-tech.de/en/d2/specifications/
-- Safety & Certifications: https://cedeno-tech.de/en/d2/safety/
-- Space & Installation: https://cedeno-tech.de/en/d2/installation/
-- Service & Support: https://cedeno-tech.de/en/d2/support/
-- Guest Experience: https://cedeno-tech.de/en/experience/
-- Why Cedeno (Trust & GDPR Compliance): https://cedeno-tech.de/en/why-us/
-- Resources & Brochures: https://cedeno-tech.de/en/resources/
-- Company: https://cedeno-tech.de/en/company/
-- Contact & Demo Request: https://cedeno-tech.de/en/contact/
+## Extended Knowledge Base
+- [Full Technical & Compliance Reference (llms-full.txt)](https://cedeno-tech.de/llms-full.txt): Complete SSOT engineering specifications, end-effector compliance rules, room integration geometry, privacy architecture, and B2B FAQ

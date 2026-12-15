@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cedeno Technologies | Robotische Recovery für gewerbliche Betreiber in DACH &amp; Europa</title>
-    <meta name="description" content="Cedeno bietet robotische Recovery-Lösungen für Hotels &amp; Spa, Fitness &amp; Recovery, Beauty &amp; Longevity sowie nicht-medizinische Selbstzahler-Wellness in DACH und Europa." />
+    <title>Cedeno Technologies | Robotische Recovery für DACH &amp; Europa</title>
+    <meta name="description" content="Modulare robotische Recovery-Lösungen für Hotels &amp; Spa, Fitness, Beauty &amp; Longevity sowie nicht-medizinische Selbstzahler-Wellness in DACH &amp; Europa." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://cedeno-tech.de/de/" />
     <link rel="alternate" hreflang="en" href="https://cedeno-tech.de/en/" />
     <link rel="alternate" hreflang="de" href="https://cedeno-tech.de/de/" />
     <link rel="alternate" hreflang="x-default" href="https://cedeno-tech.de/en/" />
-    <meta property="og:title" content="Cedeno Technologies | Robotische Recovery für gewerbliche Betreiber in DACH &amp; Europa" />
-    <meta property="og:description" content="Cedeno bietet robotische Recovery-Lösungen für Hotels &amp; Spa, Fitness &amp; Recovery, Beauty &amp; Longevity sowie nicht-medizinische Selbstzahler-Wellness in DACH und Europa." />
+    <meta property="og:title" content="Cedeno Technologies | Robotische Recovery für DACH &amp; Europa" />
+    <meta property="og:description" content="Modulare robotische Recovery-Lösungen für Hotels &amp; Spa, Fitness, Beauty &amp; Longevity sowie nicht-medizinische Selbstzahler-Wellness in DACH &amp; Europa." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://cedeno-tech.de/de/" />
     <meta property="og:image" content="https://cedeno-tech.de/assets/hero-ambient-poster.jpg?v=20261203-4" />
@@ -23,10 +23,32 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "https://cedeno-tech.de/#organization",
       "name": "Cedeno Technologies",
       "url": "https://cedeno-tech.de/",
       "email": "info@cedeno-tech.de",
       "logo": "https://cedeno-tech.de/assets/cedeno-logo-full.png",
+      "areaServed": [
+        "DE",
+        "AT",
+        "CH",
+        "EU"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "info@cedeno-tech.de",
+        "availableLanguage": [
+          "en",
+          "de"
+        ],
+        "areaServed": [
+          "DE",
+          "AT",
+          "CH",
+          "EU"
+        ]
+      },
       "sameAs": [
         "https://www.instagram.com/cedeno_technologies/",
         "https://www.linkedin.com/company/cedeno-technologies/",
@@ -34,14 +56,97 @@
       ]
     },
     {
+      "@type": "WebSite",
+      "@id": "https://cedeno-tech.de/#website",
+      "name": "Cedeno Technologies",
+      "url": "https://cedeno-tech.de/",
+      "inLanguage": [
+        "en",
+        "de"
+      ],
+      "publisher": {
+        "@id": "https://cedeno-tech.de/#organization"
+      }
+    },
+    {
       "@type": "Product",
+      "@id": "https://cedeno-tech.de/de/d2/#product",
       "name": "Cedeno D2",
-      "description": "Modulares robotisches Recovery-System für Hotels & Spa, Fitness & Recovery, Beauty & Longevity sowie nicht-medizinische Selbstzahler-Wellness in DACH und Europa.",
-      "brand": {"@type": "Brand", "name": "Cedeno Technologies"},
+      "category": "Gewerbliches robotisches Recovery-System",
+      "description": "Modulares 6-DOF-Kollaborationsroboter-System für Hotels & Spa, Fitness & Recovery, Beauty & Longevity sowie nicht-medizinische Selbstzahler-Wellness in DACH und Europa.",
+      "image": "https://cedeno-tech.de/assets/hero-d2-session.jpg",
+      "brand": {
+        "@type": "Brand",
+        "name": "Cedeno Technologies"
+      },
+      "manufacturer": {
+        "@id": "https://cedeno-tech.de/#organization"
+      },
       "additionalProperty": [
-        {"@type": "PropertyValue", "name": "Effektoren", "value": "Modulare Effektor-Plattform (konfigurationsabhängig)"},
-        {"@type": "PropertyValue", "name": "Betrieb", "value": "Sensorgesteuerte robotische Recovery mit geschultem Team"}
+        {
+          "@type": "PropertyValue",
+          "name": "Abmessungen (Standfläche × H)",
+          "value": "580 × 580 × 1600 mm (0,34 m² Standfläche)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Nettogewicht",
+          "value": "140 kg"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Nennleistung",
+          "value": "240 W (220–230 V AC, 50 Hz)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Betriebsgeräusch",
+          "value": "≤ 55 dB(A)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Schutzart",
+          "value": "IPX4 (spritzwassergeschützt)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Roboterarchitektur",
+          "value": "Kollaborativer 6-DOF-Roboterarm mit Kraftregelung"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Effektoren",
+          "value": "4 modulare Effektoren: Multiheat (EU-Standard reiner Wärmemodus; RF/EMS deaktiviert, nur optional für Betriebe mit gesetzlicher Qualifikation wie deutscher NiSV), Shockwave, Acupoint, VitaCup"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Datenschutz-Architektur",
+          "value": "Echtzeit-3D-Konturscan ausschließlich im lokalen Geräte-RAM; sofortige Löschung nach der Sitzung (keine Speicherung, kein Cloud-Upload)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Sicherheitsarchitektur",
+          "value": "Physischer Not-Aus am Gerät + kabelloser Not-Aus an der Liege + kontinuierliche Kraftbegrenzung"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Raum- & Liegenkompatibilität",
+          "value": "Min. > 2,5 m × > 2,0 m (> 50 cm Freiraum am Kopfende & links für Gästeeinstieg; D2 rechts); Liege L 170–200 cm, B ≤ 85 cm, H 61–67 cm"
+        }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Cedeno D2 Robotisches Recovery-System Showcase (DE)",
+      "description": "38-Sekunden-Einblick in das modulare 6-DOF-Recovery-System Cedeno D2 mit VitaCup-Detail, physischem Not-Aus und Referenzstandort THE Spa · Estrel Tower Berlin.",
+      "thumbnailUrl": "https://cedeno-tech.de/assets/cedeno-d2-showcase-poster-de.jpg",
+      "contentUrl": "https://cedeno-tech.de/assets/cedeno-d2-showcase-de.mp4",
+      "uploadDate": "2026-12-14",
+      "duration": "PT38S",
+      "inLanguage": "de",
+      "publisher": {
+        "@id": "https://cedeno-tech.de/#organization"
+      }
     }
   ]
 }
@@ -51,7 +156,7 @@
     <div class="cursor-glow" aria-hidden="true"></div>
     <header class="site-header">
       <a class="brand" href="/de/" aria-label="Cedeno Startseite">
-        <span class="brand-mark"><img src="/assets/cedeno-logo-mark.png?v=20261129-1" alt="" /></span>
+        <span class="brand-mark"><img src="/assets/cedeno-logo-mark.png?v=20261129-1" alt="" width="512" height="512" /></span>
         <span><strong>Cedeno Technologies</strong></span>
       </a>
       <button class="nav-toggle" type="button" aria-label="Navigation öffnen">Menü</button>
@@ -186,14 +291,14 @@
           <div class="berlin-live-media">
             <figure class="berlin-photo-main">
               <span class="berlin-live-badge"><span class="berlin-live-dot" aria-hidden="true"></span>THE Spa &middot; Estrel Tower</span>
-              <img src="/assets/experience/step-01-checkin.jpg" alt="Cedeno D2 robotisches Recovery-System in einer privaten Spa-Suite in Berlin" loading="lazy" />
+              <img src="/assets/experience/step-01-checkin.jpg" alt="Cedeno D2 robotisches Recovery-System in einer privaten Spa-Suite in Berlin" loading="lazy" width="1200" height="900" />
             </figure>
             <div class="berlin-photo-stack">
               <figure>
-                <img src="/assets/berlin/berlin-thespa-acupoint.jpg" alt="Cedeno D2 Acupoint-Effektor während einer privaten Recovery-Session" loading="lazy" />
+                <img src="/assets/berlin/berlin-thespa-acupoint.jpg" alt="Cedeno D2 Acupoint-Effektor während einer privaten Recovery-Session" loading="lazy" width="933" height="1400" />
               </figure>
               <figure>
-                <img src="/assets/d2/d2-multiheat-macro.jpg" alt="Cedeno D2 modularer Multiheat-Effektor mit sanfter Kontaktwärme" loading="lazy" />
+                <img src="/assets/d2/d2-multiheat-macro.jpg" alt="Cedeno D2 modularer Multiheat-Effektor mit sanfter Kontaktwärme" loading="lazy" width="933" height="1400" />
               </figure>
             </div>
           </div>
@@ -217,10 +322,10 @@
             <a class="link-more" href="/de/solutions/">Alle Lösungen ansehen &rarr;</a>
           </div>
           <div class="scenarios-rail" aria-label="Vier Einsatzbereiche für Betreiber">
-            <article class="solution-card"><a href="/de/solutions/hotels-spa/"><img src="/assets/scenes/hotel.jpg?v=20261127-5" alt="Hotels und Spa" loading="lazy" /><div><h3>Hotels &amp; Spa</h3><p>Mehr buchbare Recovery-Kapazität ohne zusätzliches Fachpersonal.</p><div class="solution-micro-specs"><span>Bestehendes Team</span><span>Nebenzeiten</span></div></div></a></article>
-            <article class="solution-card"><a href="/de/solutions/fitness-recovery/"><img src="/assets/scenes/fitness-center.jpg?v=20261127-6" alt="Fitness und Recovery" loading="lazy" /><div><h3>Fitness &amp; Recovery</h3><p>Post-Workout-Recovery direkt im Mitgliederbereich buchbar machen.</p><div class="solution-micro-specs"><span>Mitgliederfluss</span><span>Hoher Durchsatz</span></div></div></a></article>
-            <article class="solution-card"><a href="/de/solutions/beauty-longevity/"><img src="/assets/scenes/wellness-center.jpg?v=20261127-3" alt="Beauty und Longevity" loading="lazy" /><div><h3>Beauty &amp; Longevity</h3><p>Reproduzierbares High-Tech-Körpererlebnis für Premium-Suites.</p><div class="solution-micro-specs"><span>Konstanter Ablauf</span><span>Private Suite</span></div></div></a></article>
-            <article class="solution-card"><a href="/de/solutions/physiotherapy-self-pay/"><img src="/assets/scenes/community-service-center.jpg?v=20261127-3" alt="Physio-Selbstzahler" loading="lazy" /><div><h3>Physio-Selbstzahler</h3><p>Klares, nicht-medizinisches Selbstzahler-Angebot neben der Praxis.</p><div class="solution-micro-specs"><span>Selbstzahler</span><span>Nicht-medizinisch</span></div></div></a></article>
+            <article class="solution-card"><a href="/de/solutions/hotels-spa/"><img src="/assets/scenes/hotel.jpg?v=20261127-5" alt="Hotels und Spa" loading="lazy" width="1024" height="754" /><div><h3>Hotels &amp; Spa</h3><p>Mehr buchbare Recovery-Kapazität ohne zusätzliches Fachpersonal.</p><div class="solution-micro-specs"><span>Bestehendes Team</span><span>Nebenzeiten</span></div></div></a></article>
+            <article class="solution-card"><a href="/de/solutions/fitness-recovery/"><img src="/assets/scenes/fitness-center.jpg?v=20261127-6" alt="Fitness und Recovery" loading="lazy" width="756" height="580" /><div><h3>Fitness &amp; Recovery</h3><p>Post-Workout-Recovery direkt im Mitgliederbereich buchbar machen.</p><div class="solution-micro-specs"><span>Mitgliederfluss</span><span>Hoher Durchsatz</span></div></div></a></article>
+            <article class="solution-card"><a href="/de/solutions/beauty-longevity/"><img src="/assets/scenes/wellness-center.jpg?v=20261127-3" alt="Beauty und Longevity" loading="lazy" width="1600" height="685" /><div><h3>Beauty &amp; Longevity</h3><p>Reproduzierbares High-Tech-Körpererlebnis für Premium-Suites.</p><div class="solution-micro-specs"><span>Konstanter Ablauf</span><span>Private Suite</span></div></div></a></article>
+            <article class="solution-card"><a href="/de/solutions/physiotherapy-self-pay/"><img src="/assets/scenes/community-service-center.jpg?v=20261127-3" alt="Physio-Selbstzahler" loading="lazy" width="1600" height="900" /><div><h3>Physio-Selbstzahler</h3><p>Klares, nicht-medizinisches Selbstzahler-Angebot neben der Praxis.</p><div class="solution-micro-specs"><span>Selbstzahler</span><span>Nicht-medizinisch</span></div></div></a></article>
           </div>
         </div>
       </section>
