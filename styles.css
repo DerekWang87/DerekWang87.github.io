@@ -10514,3 +10514,23 @@ html[lang="de"] .estimator-slider-label {
 }
 
 #enquiry { scroll-margin-top: 96px; }
+
+.quote-form .demo-radio-label {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 8px 14px;
+}
+.quote-form .demo-radio-label input[type="radio"] {
+  width: auto;
+  min-height: auto;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+}
