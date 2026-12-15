@@ -10364,3 +10364,25 @@ html[lang="de"] .estimator-slider-label {
     letter-spacing: 0.01em;
   }
 }
+
+/* Secondary booking link for Estrel Tower */
+.estrel-booking-link {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: rgba(226, 196, 130, 0.88);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease, opacity 0.2s ease;
+  align-self: flex-start;
+}
+.estrel-booking-link:hover {
+  color: var(--ink, #f7f5f0);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.live-location-actions .estrel-booking-link {
+  flex-basis: 100%;
+  margin-top: 2px;
+}
