@@ -488,17 +488,6 @@
       });
     }
 
-    // E18: estimator_form_open
-    var estOpenBtn = target.closest("[data-estimator-toggle], .est-toggle-btn");
-    if (estOpenBtn) {
-      var vertical = cleanStr(estOpenBtn.getAttribute("data-vertical") || getPageGroup(window.location.pathname), 40);
-      track("estimator_form_open", {
-        vertical: vertical,
-        est_monthly_rev_bucket: cleanStr(estOpenBtn.getAttribute("data-rev-bucket") || "", 20),
-        units: Number(estOpenBtn.getAttribute("data-units") || 1) || 1,
-      });
-    }
-
     // E19a: contact_intent_select (intent tab)
     var intentTab = target.closest("[data-intent]");
     if (intentTab) {

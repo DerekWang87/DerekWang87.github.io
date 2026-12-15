@@ -1636,6 +1636,13 @@ leadForm?.addEventListener("submit", async (event) => {
       stage2Panel.hidden = !isHidden;
       expandBtn.setAttribute("aria-expanded", String(isHidden));
       if (isHidden) {
+        const s = getSnapshot();
+        window.CedenoAnalytics?.markEstimatorTouched(s);
+        window.CedenoAnalytics?.track("estimator_form_open", {
+          vertical: s.venue || "solutions",
+          est_monthly_rev_bucket: getRevBucket(s.monthlyGross),
+          units: s.units,
+        });
         stage2Panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     });
@@ -1649,6 +1656,14 @@ leadForm?.addEventListener("submit", async (event) => {
         return !f.checkValidity();
       });
       if (firstInvalid) {
+        const invalidFields = fields
+          .filter((f) => !f.checkValidity())
+          .map((f) => f.name || f.id)
+          .filter(Boolean);
+        window.CedenoAnalytics?.track("form_validation_error", {
+          form_kind: "estimator",
+          invalid_fields: invalidFields.join(","),
+        });
         firstInvalid.reportValidity();
         return;
       }
@@ -1669,6 +1684,14 @@ leadForm?.addEventListener("submit", async (event) => {
         }
       );
 
+      window.CedenoAnalytics?.track("form_submit_attempt", {
+        form_kind: "estimator",
+        org_type: snap.venue || "",
+        main_interest: "Business Case Estimate",
+        demo_type: "",
+      });
+      const tStart = Date.now();
+
       const btn = stage2Form.querySelector('button[type="submit"]');
       const copy = dictionary[currentLang];
       if (btn) {
@@ -1684,6 +1707,11 @@ leadForm?.addEventListener("submit", async (event) => {
 
       try {
         await window.CedenoLeadCapture.submitLead(payload);
+        window.CedenoAnalytics?.track("form_submit_result", {
+          form_kind: "estimator",
+          result: "success",
+          latency_ms: Date.now() - tStart,
+        });
         if (stage2Note) {
           stage2Note.dataset.state = "success";
           stage2Note.textContent = copy.leadSaved(payload.name);
@@ -1695,6 +1723,19 @@ leadForm?.addEventListener("submit", async (event) => {
         stage2Form.reset();
       } catch (err) {
         console.error("Estimator lead submission failed", err);
+        const st = err && err.status;
+        const resType = st >= 500 ? "http_5xx" : st >= 400 ? "http_4xx" : "network_error";
+        window.CedenoAnalytics?.track("form_submit_result", {
+          form_kind: "estimator",
+          result: resType,
+          latency_ms: Date.now() - tStart,
+        });
+        if (st === 400 && Array.isArray(err.fields) && err.fields.length) {
+          window.CedenoAnalytics?.track("form_validation_error", {
+            form_kind: "estimator",
+            invalid_fields: err.fields.join(","),
+          });
+        }
         if (stage2Note) {
           stage2Note.dataset.state = "error";
           stage2Note.innerHTML = copy.leadErrorHtml;
